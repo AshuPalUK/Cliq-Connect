@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AnswerController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\QuestionController;
@@ -16,3 +17,6 @@ use App\Http\Controllers\Api\QuestionController;
 */
 
 Route::get('questions', [QuestionController::class, 'index']);
+Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
+
+Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
