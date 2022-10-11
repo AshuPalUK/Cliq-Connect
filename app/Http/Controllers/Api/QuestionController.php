@@ -21,11 +21,7 @@ class QuestionController extends ApiController
         $questions = $this->questionRepository->questions($filter);
         $data = QuestionResource::collection($questions);
 
-        return response()->json([
-            'status' => 'success',
-            'code' => 200,
-            'data' => $data
-        ]);
+        return $this->sendResponse($data, 'Question list');
     }
 
     public function saveAnswers(Request $request)
@@ -36,10 +32,6 @@ class QuestionController extends ApiController
 
         $this->questionRepository->saveAnswers($questions, $user_id);
 
-        return response()->json([
-            'status' => 'success',
-            'code' => 200,
-            'data' => "Answers added successfully."
-        ]);
+        return $this->sendResponse(null, 'Answers added successfully.');
     }
 }

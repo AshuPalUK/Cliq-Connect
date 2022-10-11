@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AnswerController;
+use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
@@ -18,13 +19,12 @@ use App\Http\Controllers\Api\QuestionController;
 |
 */
 
-Route::get('questions', [QuestionController::class, 'index']);
-Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
-
-Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
-// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-//     return $request->user();
-// });
-
 Route::post('user/sign-in', [SignInController::class, 'login']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
+
+Route::get('questions', [QuestionController::class, 'index']);
+Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
+Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
+
+Route::get('interests', [InterestController::class, 'index']);
+Route::post('save-user-interest', [InterestController::class, 'saveUserInterest']);

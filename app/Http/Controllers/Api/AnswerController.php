@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\Request;
 use App\Http\Resources\AnswerResource;
 use App\Repositories\AnswerRepository;
 
-class AnswerController extends Controller
+class AnswerController extends ApiController
 {
     public function __construct(AnswerRepository $answerRepository)
     {
@@ -21,10 +21,6 @@ class AnswerController extends Controller
         $questions = $this->answerRepository->fetchUserAnswers($user_id);
         $data = AnswerResource::collection($questions);
 
-        return response()->json([
-            'status' => 'success',
-            'code' => 200,
-            'data' => $data
-        ]);
+        return $this->sendResponse($data, 'User answers');
     }
 }
