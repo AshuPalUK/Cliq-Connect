@@ -14,6 +14,39 @@ class InterestController extends ApiController
         $this->interestRepository = $interestRepository;
     }
 
+    /**
+     * @OA\Post(
+     *  path="/interests",
+     *  operationId="allInterests",
+     *  tags={"Interest"},
+     *  summary="Get list of interests",
+     *  description="Returns list of all interests",
+     *  @OA\RequestBody(
+     *      description="Filter interests",
+     *      @OA\JsonContent(
+     *          required={"filter"},
+     *          @OA\Property(
+     *              property="filter",
+     *              type="array",
+     *              @OA\Items(
+     *                  type="string"
+     *              ),
+     *              description="Interest filter by type"
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function index(Request $request)
     {
         $request = $request->all();
@@ -23,6 +56,38 @@ class InterestController extends ApiController
 
         return $this->sendResponse($data, 'Interest list');
     }
+
+    /**
+     * @OA\Post(
+     *  path="/save-user-interest",
+     *  operationId="saveUserInterest",
+     *  tags={"Interest"},
+     *  summary="Save user Interest",
+     *  description="Save Interest",
+     *  @OA\RequestBody(
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer"),
+     *          @OA\Property(
+     *              property="interests",
+     *              type="array",
+     *              @OA\Items(
+     *                  type="string"
+     *              ),
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
 
     public function saveUserInterest(Request $request)
     {

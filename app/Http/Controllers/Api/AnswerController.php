@@ -14,6 +14,35 @@ class AnswerController extends ApiController
         $this->answerRepository = $answerRepository;
     }
 
+    /**
+     * @OA\Post(
+     *  path="/fetch-user-answers",
+     *  operationId="userAnswers",
+     *  tags={"Answer"},
+     *  summary="Get user answers",
+     *  description="Returns user answers",
+     *  @OA\RequestBody(
+     *      description="User ID",
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(
+     *              property="user_id",
+     *              type="integer"
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function fetchUserAnswers(Request $request)
     {
         $user_id = $request->all()['user_id'];

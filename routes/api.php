@@ -29,10 +29,10 @@ Route::post('mobile/sendOTP', [UserController::class, 'create']);
 Route::post('mobile/verify', [UserController::class, 'verify']);
 
 //Question
-Route::get('questions', [QuestionController::class, 'index']);
+Route::post('questions', [QuestionController::class, 'index']);
 Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
-Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
+Route::post('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 
 //Interest
-Route::get('interests', [InterestController::class, 'index']);
+Route::post('interests', [InterestController::class, 'index']);
 Route::post('save-user-interest', [InterestController::class, 'saveUserInterest']);

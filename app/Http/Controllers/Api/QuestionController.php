@@ -14,6 +14,39 @@ class QuestionController extends ApiController
         $this->questionRepository = $questionRepository;
     }
 
+    /**
+     * @OA\Post(
+     *  path="/questions",
+     *  operationId="allQuestions",
+     *  tags={"Question"},
+     *  summary="Get list of questions",
+     *  description="Returns list of all questions",
+     *  @OA\RequestBody(
+     *      description="Filter questions",
+     *      @OA\JsonContent(
+     *          required={"filter"},
+     *          @OA\Property(
+     *              property="filter",
+     *              type="array",
+     *              @OA\Items(
+     *                  type="string"
+     *              ),
+     *              description="Question filter by type"
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function index(Request $request)
     {
         $request = $request->all();
@@ -23,6 +56,38 @@ class QuestionController extends ApiController
 
         return $this->sendResponse($data, 'Question list');
     }
+
+    /**
+     * @OA\Post(
+     *  path="/save-answers",
+     *  operationId="saveAnswers",
+     *  tags={"Question"},
+     *  summary="Save user answers",
+     *  description="Save Answers",
+     *  @OA\RequestBody(
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer"),
+     *          @OA\Property(
+     *              property="questions",
+     *              type="array",
+     *              @OA\Items(
+     *                  type="string"
+     *              ),
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
 
     public function saveAnswers(Request $request)
     {
