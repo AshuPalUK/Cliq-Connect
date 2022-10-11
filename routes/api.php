@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\QuestionController;
+use App\Http\Controllers\Api\TwilioController;
+use App\Http\Controllers\Api\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,3 +30,7 @@ Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 
 Route::post('user/sign-in', [SignInController::class, 'login']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
+
+//Twilio
+Route::post('mobile/sendOTP', [UserController::class, 'create']);
+Route::post('mobile/verify', [UserController::class, 'verify']);

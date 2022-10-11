@@ -1,0 +1,128 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Cliq Connect API",
+        "description": "Cliq Connect API",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:84/api/",
+            "description": "Cliq Connect API server"
+        }
+    ],
+    "paths": {
+        "/mobile/sendOTP": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Mobile Verification ",
+                "description": "Send verification code to registered mobile",
+                "operationId": "mobileVerification",
+                "requestBody": {
+                    "description": "Mobile number with country code",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "mobile"
+                                ],
+                                "properties": {
+                                    "mobile": {
+                                        "type": "string",
+                                        "example": "+910123456789"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/mobile/verify": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Verify mobile number by OTP code",
+                "description": "Verify Mobile number",
+                "operationId": "mobileVerify",
+                "requestBody": {
+                    "description": "Mobile number with country code",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "mobile"
+                                ],
+                                "properties": {
+                                    "mobile": {
+                                        "type": "string",
+                                        "example": "+910123456789"
+                                    },
+                                    "otp_code": {
+                                        "type": "string",
+                                        "example": "1223456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
