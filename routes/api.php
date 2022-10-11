@@ -7,6 +7,8 @@ use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\QuestionController;
+use App\Http\Controllers\Api\TwilioController;
+use App\Http\Controllers\Api\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,9 +24,15 @@ use App\Http\Controllers\Api\QuestionController;
 Route::post('user/sign-in', [SignInController::class, 'login']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
 
+//Twilio
+Route::post('mobile/sendOTP', [UserController::class, 'create']);
+Route::post('mobile/verify', [UserController::class, 'verify']);
+
+//Question
 Route::get('questions', [QuestionController::class, 'index']);
 Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
 Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 
+//Interest
 Route::get('interests', [InterestController::class, 'index']);
 Route::post('save-user-interest', [InterestController::class, 'saveUserInterest']);

@@ -73,4 +73,10 @@ class UserRepository
         $user = User::all()->where('email', $email)->first();
         return $user;
     }
+    public function updateVerifyMobile(array $data)
+    {
+        $user = User::where('mobile', $data['mobile'])->update(['isVerifiyMobile' => true]);
+
+        return $user;
+    }
 }

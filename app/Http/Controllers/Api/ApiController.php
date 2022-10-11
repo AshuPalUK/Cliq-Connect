@@ -4,6 +4,18 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 
+/**
+ * @OA\Info(
+ *     version="1.0",
+ *     title="Cliq Connect API",
+ *     description="Cliq Connect API",
+ * )
+ * @OA\Server(
+ *     url="http://localhost:84/api/",
+ *     description="Cliq Connect API server"
+ * )
+ */
+
 class ApiController extends Controller
 {
     /**

@@ -16,7 +16,6 @@ class SignUpController extends ApiController
         $this->userRepository = $userRepository;
     }
 
-
     public function register(UserRequest $request)
     {
         $user = $this->userRepository->requestUser($request->all());
