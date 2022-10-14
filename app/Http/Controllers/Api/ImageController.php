@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class ImageController extends ApiController
+{
+    //
+    public function create(Request $request)
+    {
+        $user = Auth::user();
+        if ($request->hasFile('avatar')) {
+            $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar');
+            return $this->sendResponse($photoInstance, "Profile Image Uploaded successfully");
+        }
+        return $this->sendError("file not found");
+    }
+
+    public function store(Request $request)
+    {
+        $user = Auth::user();
+        if ($request->hasFile('photos')) {
+            $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
+                ->each(function ($fileAdder) {
+                    $fileAdder->toMediaCollection('photos');
+                });
+            return $this->sendResponse($fileAdders, "Images upload successfully");
+        }
+        return $this->sendError("images not found");
+    }
+
+    public function show(Request $request)
+    {
+        $user = Auth::user();
+        $avatar = $user->getMedia('avatar');
+        return $this->sendResponse($avatar, "Success");
+    }
+
+    public function index(Request $request)
+    {
+        $user = Auth::user();
+        $photos = $user->getMedia('photos');
+        return $this->sendResponse($photos, "Success");
+    }
+}
