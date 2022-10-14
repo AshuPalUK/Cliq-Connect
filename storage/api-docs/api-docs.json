@@ -64,6 +64,60 @@
                 }
             }
         },
+        "/user/profile/avatar": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Upload User Profile Picture",
+                "description": "Upload User Profile Picture",
+                "operationId": "profileAvatar",
+                "requestBody": {
+                    "description": "Upload User Profile Picture",
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "avatar"
+                                ],
+                                "properties": {
+                                    "avatar": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/interests": {
             "post": {
                 "tags": [
@@ -177,6 +231,124 @@
                 }
             }
         },
+        "/user-preference": {
+            "get": {
+                "tags": [
+                    "Preference"
+                ],
+                "summary": "Get list of user preference",
+                "description": "Returns list of user preference",
+                "operationId": "userPreference",
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/save-user-preference": {
+            "post": {
+                "tags": [
+                    "Preference"
+                ],
+                "summary": "Save user Preference",
+                "description": "Save Preference",
+                "operationId": "saveUserPreference",
+                "requestBody": {
+                    "description": "User Preference",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "mode",
+                                    "ageRange",
+                                    "distance",
+                                    "current_lat",
+                                    "current_long",
+                                    "interested_in",
+                                    "show_more"
+                                ],
+                                "properties": {
+                                    "mode": {
+                                        "type": "string",
+                                        "example": "friendship"
+                                    },
+                                    "ageRange": {
+                                        "type": "string",
+                                        "example": "18-30"
+                                    },
+                                    "distance": {
+                                        "type": "string",
+                                        "example": "20"
+                                    },
+                                    "current_lat": {
+                                        "type": "string",
+                                        "example": "21"
+                                    },
+                                    "current_long": {
+                                        "type": "string",
+                                        "example": "2"
+                                    },
+                                    "interested_in": {
+                                        "type": "string",
+                                        "example": "male"
+                                    },
+                                    "show_more": {
+                                        "type": "boolean",
+                                        "example": "true"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/questions": {
             "post": {
                 "tags": [
@@ -257,6 +429,137 @@
                                         "items": {
                                             "type": "string"
                                         }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/sign-in": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "User Login",
+                "description": "User login",
+                "operationId": "SignIn",
+                "requestBody": {
+                    "description": "User login with email and password",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "abc@test.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/sign-up": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "User SignUp",
+                "description": "User registration",
+                "operationId": "SignUp",
+                "requestBody": {
+                    "description": "User Registration",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password",
+                                    "confirm_password"
+                                ],
+                                "properties": {
+                                    "first_name": {
+                                        "type": "string",
+                                        "example": "first name"
+                                    },
+                                    "last_name": {
+                                        "type": "string",
+                                        "example": "last name"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "example": "abc@test.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password"
+                                    },
+                                    "confirm_password": {
+                                        "type": "string",
+                                        "example": "password"
                                     }
                                 },
                                 "type": "object"

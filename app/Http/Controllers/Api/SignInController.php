@@ -18,6 +18,34 @@ class SignInController extends ApiController
         $this->userRepository = $userRepository;
     }
 
+    /**
+     * @OA\Post(
+     *  path="/user/sign-in",
+     *  operationId="SignIn",
+     *  tags={"User"},
+     *  summary="User Login",
+     *  description="User login",
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User login with email and password",
+     *      @OA\JsonContent(
+     *          required={"email","password"},
+     *          @OA\Property(property="email", type="string", example="abc@test.com"),
+     *          @OA\Property(property="password", type="string", example="password"),
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function login(Request $request)
     {
         try {

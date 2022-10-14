@@ -9,7 +9,37 @@ use Illuminate\Support\Facades\Auth;
 
 class ImageController extends ApiController
 {
-    //
+
+    /**
+     * @OA\Post(
+     *  path="/user/profile/avatar",
+     *  operationId="profileAvatar",
+     *  tags={"User"},
+     *  summary="Upload User Profile Picture",
+     *  description="Upload User Profile Picture",
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="Upload User Profile Picture",
+     *      @OA\MediaType(
+     *          mediaType="multipart/form-data",
+     *          @OA\Schema(
+     *              required={"avatar"},
+     *              @OA\Property(property="avatar", type="string", format="binary"),
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function create(Request $request)
     {
         $user = Auth::user();
