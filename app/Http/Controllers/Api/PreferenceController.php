@@ -44,6 +44,39 @@ class PreferenceController extends ApiController
         return $this->sendResponse($data, 'User preferences');
     }
 
+    /**
+     * @OA\Post(
+     *  path="/save-user-preference",
+     *  operationId="saveUserPreference",
+     *  tags={"Preference"},
+     *  summary="Save user Preference",
+     *  description="Save Preference",
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User Preference",
+     *      @OA\JsonContent(
+     *          required={"mode", "ageRange", "distance", "current_lat", "current_long", "interested_in", "show_more"},
+     *          @OA\Property(property="mode", type="string", example="friendship"),
+     *          @OA\Property(property="ageRange", type="string", example="18-30"),
+     *          @OA\Property(property="distance", type="string", example="20"),
+     *          @OA\Property(property="current_lat", type="string", example="21"),
+     *          @OA\Property(property="current_long", type="string", example="2"),
+     *          @OA\Property(property="interested_in", type="string", example="male"),
+     *          @OA\Property(property="show_more", type="boolean", example="true")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function saveUserPreference(PreferenceRequest $request)
     {
         $explodeAgeRange = explode('-', $request['ageRange']);
