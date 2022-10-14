@@ -24,10 +24,6 @@ use App\Http\Controllers\Api\UserController;
 |
 */
 
-Route::get('questions', [QuestionController::class, 'index']);
-Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
-
-Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
 // });
