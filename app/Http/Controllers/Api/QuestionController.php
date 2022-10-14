@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\Request;
 use App\Repositories\QuestionRepository;
 use App\Http\Resources\QuestionResource;
+use Illuminate\Support\Facades\Auth;
 
 class QuestionController extends ApiController
 {
@@ -93,10 +94,9 @@ class QuestionController extends ApiController
     {
         $input = $request->all();
         $questions = $input ? $input['questions'] : [];
-        $user_id = $input['user_id'];
+        $user_id = Auth::user()->id;
 
         $this->questionRepository->saveAnswers($questions, $user_id);
-
         return $this->sendResponse(null, 'Answers added successfully.');
     }
 }

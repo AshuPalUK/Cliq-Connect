@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AnswerController;
 use App\Http\Controllers\Api\InterestController;
+use App\Http\Controllers\Api\PreferenceController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
@@ -28,11 +29,17 @@ Route::post('user/sign-up', [SignUpController::class, 'register']);
 Route::post('mobile/sendOTP', [UserController::class, 'create']);
 Route::post('mobile/verify', [UserController::class, 'verify']);
 
-//Question
-Route::post('questions', [QuestionController::class, 'index']);
-Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
-Route::post('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
+Route::middleware('auth:api')->group(function () {
+    //Question
+    Route::post('questions', [QuestionController::class, 'index']);
+    Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
+    Route::post('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 
-//Interest
-Route::post('interests', [InterestController::class, 'index']);
-Route::post('save-user-interest', [InterestController::class, 'saveUserInterest']);
+    //Interest
+    Route::post('interests', [InterestController::class, 'index']);
+    Route::post('save-user-interest', [InterestController::class, 'saveUserInterest']);
+
+    //User preference
+    Route::get('user-preference', [PreferenceController::class, 'index']);
+    Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
+});
