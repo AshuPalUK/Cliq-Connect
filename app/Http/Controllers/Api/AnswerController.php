@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\Request;
 use App\Http\Resources\AnswerResource;
 use App\Repositories\AnswerRepository;
+use Illuminate\Support\Facades\Auth;
 
 class AnswerController extends ApiController
 {
@@ -45,8 +46,7 @@ class AnswerController extends ApiController
 
     public function fetchUserAnswers(Request $request)
     {
-        $user_id = $request->all()['user_id'];
-
+        $user_id = Auth::user()->id;
         $questions = $this->answerRepository->fetchUserAnswers($user_id);
         $data = AnswerResource::collection($questions);
 

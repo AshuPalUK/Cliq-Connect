@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Repositories\PreferenceRepository;
+use App\Http\Resources\PreferenceResource;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\PreferenceRequest;
+
+class PreferenceController extends ApiController
+{
+    public function __construct(PreferenceRepository $preferenceRepository)
+    {
+        $this->preferenceRepository = $preferenceRepository;
+    }
+
+    /**
+     * @OA\Get(
+     *  path="/user-preference",
+     *  operationId="userPreference",
+     *  tags={"Preference"},
+     *  summary="Get list of user preference",
+     *  description="Returns list of user preference",
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function index()
+    {
+        $user_id = Auth::user()->id;
+        $preferences = $this->preferenceRepository->userPreferences($user_id);
+        $data = $preferences ? new PreferenceResource($preferences) : null;
+
+        return $this->sendResponse($data, 'User preferences');
+    }
+
+    /**
+     * @OA\Post(
+     *  path="/save-user-preference",
+     *  operationId="saveUserPreference",
+     *  tags={"Preference"},
+     *  summary="Save user Preference",
+     *  description="Save Preference",
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User Preference",
+     *      @OA\JsonContent(
+     *          required={"mode", "ageRange", "distance", "current_lat", "current_long", "interested_in", "show_more"},
+     *          @OA\Property(property="mode", type="string", example="friendship"),
+     *          @OA\Property(property="ageRange", type="string", example="18-30"),
+     *          @OA\Property(property="distance", type="string", example="20"),
+     *          @OA\Property(property="current_lat", type="string", example="21"),
+     *          @OA\Property(property="current_long", type="string", example="2"),
+     *          @OA\Property(property="interested_in", type="string", example="male"),
+     *          @OA\Property(property="show_more", type="boolean", example="true")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function saveUserPreference(PreferenceRequest $request)
+    {
+        $explodeAgeRange = explode('-', $request['ageRange']);
+        $minAge = $explodeAgeRange[0];
+        $maxAge = $explodeAgeRange[1];
+
+        $data = [
+            'user_id' => Auth::user()->id,
+            'mode' => $request['mode'],
+            'min_age' => $minAge,
+            'max_age' => $maxAge,
+            'distance' => $request['distance'],
+            'current_lat' => $request['current_lat'],
+            'current_long' => $request['current_long'],
+            'interested_in' => $request['interested_in'],
+            'show_more' => $request['show_more']
+        ];
+
+        $this->preferenceRepository->saveCliqMode($data);
+        return $this->sendResponse(null, 'CliQ-mode added successfully.');
+    }
+}

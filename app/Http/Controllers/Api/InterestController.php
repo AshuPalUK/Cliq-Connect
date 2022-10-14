@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\Request;
 use App\Repositories\InterestRepository;
 use App\Http\Resources\InterestResource;
+use Illuminate\Support\Facades\Auth;
 
 class InterestController extends ApiController
 {
@@ -93,10 +94,9 @@ class InterestController extends ApiController
     {
         $input = $request->all();
         $interests = $input ? $input['interests'] : [];
-        $user_id = $input['user_id'];
+        $user_id = Auth::user()->id;
 
         $this->interestRepository->saveUserInterest($interests, $user_id);
-
         return $this->sendResponse(null, 'Interest added successfully.');
     }
 }
