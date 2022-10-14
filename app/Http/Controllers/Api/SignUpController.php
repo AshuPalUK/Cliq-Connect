@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\ApiController;
 use App\Http\Requests\UserRequest;
 use App\Repositories\UserRepository;
+use Exception;
 
 class SignUpController extends ApiController
 {
@@ -16,14 +17,50 @@ class SignUpController extends ApiController
         $this->userRepository = $userRepository;
     }
 
+
+    /**
+     * @OA\Post(
+     *  path="/user/sign-up",
+     *  operationId="SignUp",
+     *  tags={"User"},
+     *  summary="User SignUp",
+     *  description="User registration",
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User Registration",
+     *      @OA\JsonContent(
+     *          required={"email","password","confirm_password"},
+     *          @OA\Property(property="first_name", type="string", example="first name"),
+     *          @OA\Property(property="last_name", type="string", example="last name"),
+     *          @OA\Property(property="email", type="string", example="abc@test.com"),
+     *          @OA\Property(property="password", type="string", example="password"),
+     *          @OA\Property(property="confirm_password", type="string", example="password")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function register(UserRequest $request)
     {
-        $user = $this->userRepository->requestUser($request->all());
-        $token = $user->createToken('token')->accessToken;
-        $success = [
-            'token' => $token,
-            'user' => $user
-        ];
-        return $this->sendResponse($success, 'User Created');
+        try {
+            $user = $this->userRepository->requestUser($request->all());
+            $token = $user->createToken('token')->accessToken;
+            $success = [
+                'token' => $token,
+                'user' => $user
+            ];
+            return $this->sendResponse($success, 'User Created');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 }

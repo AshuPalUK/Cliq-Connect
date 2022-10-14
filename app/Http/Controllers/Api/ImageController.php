@@ -33,14 +33,14 @@ class ImageController extends ApiController
         return $this->sendError("images not found");
     }
 
-    public function show(Request $request)
+    public function show()
     {
         $user = Auth::user();
         $avatar = $user->getMedia('avatar');
         return $this->sendResponse($avatar, "Success");
     }
 
-    public function index(Request $request)
+    public function index()
     {
         $user = Auth::user();
         $photos = $user->getMedia('photos');

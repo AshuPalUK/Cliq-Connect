@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\AnswerController;
 use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\PreferenceController;
+use App\Http\Controllers\Api\ForgotController;
+use App\Http\Controllers\Api\ImageController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
@@ -22,9 +24,17 @@ use App\Http\Controllers\Api\UserController;
 |
 */
 
+Route::get('questions', [QuestionController::class, 'index']);
+Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
+
+Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
+
 Route::post('user/sign-in', [SignInController::class, 'login']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
-
+Route::post('user/forgot', [ForgotController::class, 'forgot']);
 //Twilio
 Route::post('mobile/sendOTP', [UserController::class, 'create']);
 Route::post('mobile/verify', [UserController::class, 'verify']);
@@ -43,3 +53,30 @@ Route::middleware('auth:api')->group(function () {
     Route::get('user-preference', [PreferenceController::class, 'index']);
     Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
 });
+// Route::post('mobile/sendOTP', [UserController::class, 'create']);
+// Route::post('mobile/verify', [UserController::class, 'verify']);
+
+Route::group(
+    [
+        'prefix' => 'mobile',
+        'as' => 'mobile.',
+        'middleware' => ['auth:api']
+    ],
+    function () {
+        Route::post('/sendOTP', [UserController::class, 'create']);
+        Route::post('/verify', [UserController::class, 'verify']);
+    }
+);
+Route::group(
+    [
+        'prefix' => 'user',
+        'as' => 'profile.',
+        'middleware' => ['auth:api']
+    ],
+    function () {
+        Route::post('profile/avatar', [ImageController::class, 'create'])->name('create');
+        Route::get('profile/avatar', [ImageController::class, 'show'])->name('index');
+        Route::post('profile/photos', [ImageController::class, 'store'])->name('store');
+        Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
+    }
+);
