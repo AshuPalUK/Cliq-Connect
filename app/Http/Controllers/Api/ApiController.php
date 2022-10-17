@@ -11,7 +11,7 @@ use App\Http\Controllers\Controller;
  *     description="Cliq Connect API",
  * )
  * @OA\Server(
- *     url="http://localhost:84/api/",
+ *     url=L5_SWAGGER_CONST_HOST,
  *     description="Cliq Connect API server"
  * )
  */
