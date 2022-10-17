@@ -22,6 +22,7 @@ class InterestController extends ApiController
      *  tags={"Interest"},
      *  summary="Get list of interests",
      *  description="Returns list of all interests",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      description="Filter interests",
      *      @OA\JsonContent(
