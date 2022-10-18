@@ -23,6 +23,7 @@ class QuestionController extends ApiController
      *  tags={"Build a profile"},
      *  summary="Get list of questions",
      *  description="Returns list of all questions",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      description="Filter questions",
      *      @OA\JsonContent(
@@ -70,6 +71,7 @@ class QuestionController extends ApiController
      *  tags={"Build a profile"},
      *  summary="Save user answers",
      *  description="Save Answers",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
      *          required={"user_id"},

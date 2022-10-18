@@ -56,6 +56,7 @@ class UserController extends ApiController
      *  tags={"User"},
      *  summary="Verify mobile number by OTP code",
      *  description="Verify Mobile number",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      required=true,
      *      description="Mobile number with country code",
