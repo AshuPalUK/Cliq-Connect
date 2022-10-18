@@ -1,17 +1,18 @@
 <?php
 
-use App\Http\Controllers\Api\AnswerController;
-use App\Http\Controllers\Api\InterestController;
-use App\Http\Controllers\Api\PreferenceController;
-use App\Http\Controllers\Api\ForgotController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ImageController;
+use App\Http\Controllers\Api\AnswerController;
+use App\Http\Controllers\Api\ForgotController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\QuestionController;
 use App\Http\Controllers\Api\TwilioController;
-use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\InterestController;
+use App\Http\Controllers\Api\QuestionController;
+use App\Http\Controllers\Api\PreferenceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,8 +33,8 @@ Route::post('user/sign-in', [SignInController::class, 'login']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
 Route::post('user/forgot', [ForgotController::class, 'forgot']);
 //Twilio
-Route::post('mobile/sendOTP', [UserController::class, 'create']);
-Route::post('mobile/verify', [UserController::class, 'verify']);
+// Route::post('mobile/sendOTP', [UserController::class, 'create']);
+// Route::post('mobile/verify', [UserController::class, 'verify']);
 
 Route::middleware('auth:api')->group(function () {
     //Question
@@ -76,3 +77,8 @@ Route::group(
         Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
     }
 );
+// Route::middleware('auth:api')->group(function () {
+//     Route::get('email/verify/{id}', 'VerificationController@verify')->name('verification.verify');
+//     Route::get('email/resend', 'VerificationController@resend')->name('verification.resend');
+// });
+// Auth::routes(['verify' => true]); ask for the laravel/ui packages install

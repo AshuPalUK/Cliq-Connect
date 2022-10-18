@@ -174,7 +174,7 @@
                 },
                 "security": [
                     {
-                        "api_key_security_example": []
+                        "api_key_security": []
                     }
                 ]
             }
@@ -652,7 +652,7 @@
                 },
                 "security": [
                     {
-                        "apiAuth": []
+                        "api_key_security": []
                     }
                 ]
             }
@@ -718,7 +718,7 @@
     },
     "components": {
         "securitySchemes": {
-            "api_key_security_example": {
+            "api_key_security": {
                 "type": "http",
                 "description": "A short description for security scheme",
                 "scheme": "bearer",

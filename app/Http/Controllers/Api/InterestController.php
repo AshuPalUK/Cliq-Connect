@@ -66,6 +66,7 @@ class InterestController extends ApiController
      *  tags={"Interest"},
      *  summary="Save user Interest",
      *  description="Save Interest",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
      *          required={"user_id"},

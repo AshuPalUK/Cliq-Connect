@@ -26,6 +26,7 @@ class UserRepository
     public function requestUser(array $data)
     {
         $user = User::create($data);
+        // $user->sendEmailVerificationNotification();
         return $user;
     }
 

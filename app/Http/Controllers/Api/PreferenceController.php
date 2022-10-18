@@ -23,6 +23,7 @@ class PreferenceController extends ApiController
      *  tags={"Preference"},
      *  summary="Get list of user preference",
      *  description="Returns list of user preference",
+     *  security={{ "api_key_security": {} }},
      *  @OA\Response(
      *       response=200,
      *       description="Response",
