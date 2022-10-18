@@ -8,9 +8,8 @@ use App\Models\{
     Question,
     QuestionOption
 };
-use Carbon\Carbon;
 
-class Questions extends Seeder
+class QuestionSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -43,8 +42,12 @@ class Questions extends Seeder
                         'order' => 2
                     ],
                     [
-                        'title' => 'Other',
+                        'title' => 'Non-Binary',
                         'order' => 3
+                    ],
+                    [
+                        'title' => 'Other',
+                        'order' => 4
                     ]
                 ]
             ],
@@ -53,12 +56,20 @@ class Questions extends Seeder
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
-                        'title' => 'Married',
+                        'title' => 'Single',
                         'order' => 1
                     ],
                     [
-                        'title' => 'Unmarried',
+                        'title' => 'In a Relationship',
                         'order' => 2
+                    ],
+                    [
+                        'title' => 'Married',
+                        'order' => 3
+                    ],
+                    [
+                        'title' => 'Its Complicated',
+                        'order' => 4
                     ]
                 ]
             ],
@@ -81,12 +92,20 @@ class Questions extends Seeder
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
-                        'title' => 'Yes',
+                        'title' => 'Never',
                         'order' => 1
                     ],
                     [
-                        'title' => 'No',
+                        'title' => 'Socially',
                         'order' => 2
+                    ],
+                    [
+                        'title' => 'Weekly',
+                        'order' => 3
+                    ],
+                    [
+                        'title' => 'Daily',
+                        'order' => 4
                     ]
                 ]
             ],
@@ -95,12 +114,20 @@ class Questions extends Seeder
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
-                        'title' => 'Yes',
+                        'title' => 'Never',
                         'order' => 1
                     ],
                     [
-                        'title' => 'No',
+                        'title' => 'Socially',
                         'order' => 2
+                    ],
+                    [
+                        'title' => 'Weekly',
+                        'order' => 3
+                    ],
+                    [
+                        'title' => 'Daily',
+                        'order' => 4
                     ]
                 ]
             ],
@@ -109,12 +136,20 @@ class Questions extends Seeder
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
-                        'title' => 'Yes',
+                        'title' => 'Never',
                         'order' => 1
                     ],
                     [
-                        'title' => 'No',
+                        'title' => 'Socially',
                         'order' => 2
+                    ],
+                    [
+                        'title' => 'Weekly',
+                        'order' => 3
+                    ],
+                    [
+                        'title' => 'Daily',
+                        'order' => 4
                     ]
                 ]
             ]

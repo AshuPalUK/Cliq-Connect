@@ -31,6 +31,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'age',
+        'ndis_number'
     ];
 
     /**
@@ -62,5 +64,15 @@ class User extends Authenticatable
         if (trim($value) != '') {
             $this->attributes['password'] = Hash::make(trim($value));
         }
+    }
+
+    public function preference()
+    {
+        return $this->belongsTo(UserPreference::class, 'id', 'user_id');
+    }
+
+    public function interest()
+    {
+        return $this->hasMany(UserInterest::class);
     }
 }

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Repositories\InterestRepository;
 use App\Http\Resources\InterestResource;
 use Illuminate\Support\Facades\Auth;
+use Exception;
 
 class InterestController extends ApiController
 {
@@ -50,12 +51,16 @@ class InterestController extends ApiController
 
     public function index(Request $request)
     {
-        $request = $request->all();
-        $filter = $request ? $request['filter'] : [];
-        $interests = $this->interestRepository->interests($filter);
-        $data = InterestResource::collection($interests);
+        try {
+            $request = $request->all();
+            $filter = $request ? $request['filter'] : [];
+            $interests = $this->interestRepository->interests($filter);
+            $data = InterestResource::collection($interests);
 
-        return $this->sendResponse($data, 'Interest list');
+            return $this->sendResponse($data, 'Interest list');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 
     /**
@@ -92,11 +97,15 @@ class InterestController extends ApiController
 
     public function saveUserInterest(Request $request)
     {
-        $input = $request->all();
-        $interests = $input ? $input['interests'] : [];
-        $user_id = Auth::user()->id;
+        try {
+            $input = $request->all();
+            $interests = $input ? $input['interests'] : [];
+            $user_id = Auth::user()->id;
 
-        $this->interestRepository->saveUserInterest($interests, $user_id);
-        return $this->sendResponse(null, 'Interest added successfully.');
+            $this->interestRepository->saveUserInterest($interests, $user_id);
+            return $this->sendResponse(null, 'Interest added successfully.');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 }

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Resources\AnswerResource;
 use App\Repositories\AnswerRepository;
 use Illuminate\Support\Facades\Auth;
+use Exception;
 
 class AnswerController extends ApiController
 {
@@ -46,10 +47,14 @@ class AnswerController extends ApiController
 
     public function fetchUserAnswers(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $questions = $this->answerRepository->fetchUserAnswers($user_id);
-        $data = AnswerResource::collection($questions);
+        try {
+            $user_id = Auth::user()->id;
+            $questions = $this->answerRepository->fetchUserAnswers($user_id);
+            $data = AnswerResource::collection($questions);
 
-        return $this->sendResponse($data, 'User answers');
+            return $this->sendResponse($data, 'User answers');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 }

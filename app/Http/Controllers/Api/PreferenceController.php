@@ -8,6 +8,7 @@ use App\Repositories\PreferenceRepository;
 use App\Http\Resources\PreferenceResource;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\PreferenceRequest;
+use Exception;
 
 class PreferenceController extends ApiController
 {
@@ -37,11 +38,15 @@ class PreferenceController extends ApiController
 
     public function index()
     {
-        $user_id = Auth::user()->id;
-        $preferences = $this->preferenceRepository->userPreferences($user_id);
-        $data = $preferences ? new PreferenceResource($preferences) : null;
+        try {
+            $user_id = Auth::user()->id;
+            $preferences = $this->preferenceRepository->userPreferences($user_id);
+            $data = $preferences ? new PreferenceResource($preferences) : null;
 
-        return $this->sendResponse($data, 'User preferences');
+            return $this->sendResponse($data, 'User preferences');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 
     /**
@@ -79,23 +84,27 @@ class PreferenceController extends ApiController
 
     public function saveUserPreference(PreferenceRequest $request)
     {
-        $explodeAgeRange = explode('-', $request['ageRange']);
-        $minAge = $explodeAgeRange[0];
-        $maxAge = $explodeAgeRange[1];
+        try {
+            $explodeAgeRange = explode('-', $request['ageRange']);
+            $minAge = $explodeAgeRange[0];
+            $maxAge = $explodeAgeRange[1];
 
-        $data = [
-            'user_id' => Auth::user()->id,
-            'mode' => $request['mode'],
-            'min_age' => $minAge,
-            'max_age' => $maxAge,
-            'distance' => $request['distance'],
-            'current_lat' => $request['current_lat'],
-            'current_long' => $request['current_long'],
-            'interested_in' => $request['interested_in'],
-            'show_more' => $request['show_more']
-        ];
+            $data = [
+                'user_id' => Auth::user()->id,
+                'mode' => $request['mode'],
+                'min_age' => $minAge,
+                'max_age' => $maxAge,
+                'distance' => $request['distance'],
+                'current_lat' => $request['current_lat'],
+                'current_long' => $request['current_long'],
+                'interested_in' => $request['interested_in'],
+                'show_more' => $request['show_more']
+            ];
 
-        $this->preferenceRepository->saveCliqMode($data);
-        return $this->sendResponse(null, 'CliQ-mode added successfully.');
+            $this->preferenceRepository->saveCliqMode($data);
+            return $this->sendResponse(null, 'CliQ-mode added successfully.');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 }

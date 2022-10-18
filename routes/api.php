@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\PreferenceController;
 use App\Http\Controllers\Api\ForgotController;
 use App\Http\Controllers\Api\ImageController;
+use App\Http\Controllers\Api\MatchController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
 use Illuminate\Http\Request;
@@ -48,6 +49,9 @@ Route::middleware('auth:api')->group(function () {
     //User preference
     Route::get('user-preference', [PreferenceController::class, 'index']);
     Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
+
+    //matches
+    Route::get('view-matches', [MatchController::class, 'index']);
 });
 // Route::post('mobile/sendOTP', [UserController::class, 'create']);
 // Route::post('mobile/verify', [UserController::class, 'verify']);
