@@ -31,7 +31,8 @@ class SuperAdminSeeder extends Seeder
         if (!$user) {
             $user = User::create(
                 [
-                    'name' => 'Cliq Admin',
+                    'first_name' => 'Cliq',
+                    'last_name' => 'Admin',
                     'email' => 'admin@cliq.com',
                     'password' => 'Rspl123#',
                     'remember_token' => Str::random(60),

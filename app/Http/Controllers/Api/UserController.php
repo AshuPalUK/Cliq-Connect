@@ -22,6 +22,7 @@ class UserController extends ApiController
      *  tags={"User"},
      *  summary="Mobile Verification ",
      *  description="Send verification code to registered mobile",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      required=true,
      *      description="Mobile number with country code",
