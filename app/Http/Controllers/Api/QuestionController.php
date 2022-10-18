@@ -20,7 +20,7 @@ class QuestionController extends ApiController
      * @OA\Post(
      *  path="/questions",
      *  operationId="allQuestions",
-     *  tags={"Question"},
+     *  tags={"Build a profile"},
      *  summary="Get list of questions",
      *  description="Returns list of all questions",
      *  @OA\RequestBody(
@@ -67,7 +67,7 @@ class QuestionController extends ApiController
      * @OA\Post(
      *  path="/save-answers",
      *  operationId="saveAnswers",
-     *  tags={"Question"},
+     *  tags={"Build a profile"},
      *  summary="Save user answers",
      *  description="Save Answers",
      *  @OA\RequestBody(

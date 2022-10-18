@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Repositories\MatchRepository;
 use Illuminate\Support\Facades\Auth;
 use Exception;
+use App\Http\Resources\MatchResource;
 
 class MatchController extends ApiController
 {
@@ -20,8 +21,9 @@ class MatchController extends ApiController
         try {
             $user_id = Auth::user()->id;
             $matches = $this->matchRepository->viewMatches($user_id);
+            $data = MatchResource::collection($matches);
 
-            return $this->sendResponse($matches, 'User matches');
+            return $this->sendResponse($data, 'View matches');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }

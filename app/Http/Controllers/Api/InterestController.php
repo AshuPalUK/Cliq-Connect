@@ -20,7 +20,7 @@ class InterestController extends ApiController
      * @OA\Post(
      *  path="/interests",
      *  operationId="allInterests",
-     *  tags={"Interest"},
+     *  tags={"Build a profile"},
      *  summary="Get list of interests",
      *  description="Returns list of all interests",
      *  security={{ "api_key_security": {} }},
@@ -68,7 +68,7 @@ class InterestController extends ApiController
      * @OA\Post(
      *  path="/save-user-interest",
      *  operationId="saveUserInterest",
-     *  tags={"Interest"},
+     *  tags={"Build a profile"},
      *  summary="Save user Interest",
      *  description="Save Interest",
      *  @OA\RequestBody(

@@ -3,10 +3,14 @@
 namespace App\Repositories;
 
 use App\Models\{
+    Answer,
+    Question,
+    QuestionOption,
     UserPreference,
     User
 };
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MatchRepository
 {
@@ -20,20 +24,49 @@ class MatchRepository
     public function viewMatches($user_id)
     {
         $user = User::where('id', $user_id)->with('interest', 'preference')->first();
+        $genderQuestionId = Question::where('title', 'Gender')->first()->id;
+        $userInterestIds = $user->interest->pluck('interest_id')->toArray();
+        $showMorePeople = $user->preference->show_more;
+        $in = '(' . implode(',', $userInterestIds) . ')';
 
-        $matchingUser = User::where('gender', $user->preference->interested_in)
-            ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
-            ->with('preference', function ($query) use ($user) {
-                $query->where('mode', $user->preference->mode);
-            })
-            ->get();
+        $distanceRaw = DB::raw('( 111.045 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
+                * cos( radians( user_preferences.current_lat ) ) 
+                * cos( radians( user_preferences.current_long ) 
+                - radians(' . $user->preference->current_long  . ') ) 
+                + sin( radians(' . $user->preference->current_lat  . ') ) 
+                * sin( radians( user_preferences.current_lat ) ) ) )');
 
-        return $matchingUser;
+        $interestRaw = DB::raw("(select COUNT(user_interests.interest_id) from user_interests where interest_id IN $in AND user_interests.user_id=users.id GROUP BY users.id)");
 
-        if ($user->preference->mode == 'friendship') {
-            //
+        $query =  DB::table('users')
+            ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id')
+            ->leftjoin('answers', 'answers.user_id', 'users.id')
+            ->leftjoin('question_options', 'question_options.id', 'answers.answer_id');
+
+        $query = $query->select('users.*');
+
+        $query = $query->selectRaw("{$distanceRaw} AS distance");
+
+        if (count($userInterestIds) > 0) {
+            $query = $query->selectRaw("{$interestRaw} AS interests");
         } else {
-            //
+            $query = $query->selectRaw("0 AS interests");
         }
+
+        $query = $query->where('answers.question_id', $genderQuestionId)
+            ->where('question_options.title', $user->preference->interested_in)
+            ->where('user_preferences.mode', $user->preference->mode)
+            ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age]);
+
+        if (!$showMorePeople) {
+            $query = $query->havingRaw('distance <= ' . $user->preference->distance);
+        }
+
+        if ($user->preference->mode == 'dating') {
+            $query = $query->havingRaw('interests >= 1');
+        }
+
+        $query = $query->get();
+        return $query;
     }
 }

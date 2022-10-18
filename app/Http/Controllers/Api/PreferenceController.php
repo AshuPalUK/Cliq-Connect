@@ -21,7 +21,7 @@ class PreferenceController extends ApiController
      * @OA\Get(
      *  path="/user-preference",
      *  operationId="userPreference",
-     *  tags={"Preference"},
+     *  tags={"CliQ mode"},
      *  summary="Get list of user preference",
      *  description="Returns list of user preference",
      *  @OA\Response(
@@ -53,7 +53,7 @@ class PreferenceController extends ApiController
      * @OA\Post(
      *  path="/save-user-preference",
      *  operationId="saveUserPreference",
-     *  tags={"Preference"},
+     *  tags={"CliQ mode"},
      *  summary="Save user Preference",
      *  description="Save Preference",
      *  @OA\RequestBody(

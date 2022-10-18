@@ -20,7 +20,7 @@ class AnswerController extends ApiController
      * @OA\Post(
      *  path="/fetch-user-answers",
      *  operationId="userAnswers",
-     *  tags={"Answer"},
+     *  tags={"Build a profile"},
      *  summary="Get user answers",
      *  description="Returns user answers",
      *  @OA\RequestBody(
