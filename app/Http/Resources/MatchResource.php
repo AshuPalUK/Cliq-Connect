@@ -23,7 +23,8 @@ class MatchResource extends JsonResource
             "ndis_number" => $this->ndis_number,
             "age" => $this->age,
             "distance" => round($this->distance, 2),
-            "matchedInterest" => $this->interests
+            "matchedInterest" => $this->interests,
+            "cliQmode" => $this->cliQmode
         ];
     }
 }

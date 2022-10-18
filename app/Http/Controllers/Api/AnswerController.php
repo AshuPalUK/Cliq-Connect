@@ -17,22 +17,13 @@ class AnswerController extends ApiController
     }
 
     /**
-     * @OA\Post(
+     * @OA\Get(
      *  path="/fetch-user-answers",
-     *  operationId="userAnswers",
+     *  operationId="userProfileAnswers",
      *  tags={"Build a profile"},
-     *  summary="Get user answers",
-     *  description="Returns user answers",
-     *  @OA\RequestBody(
-     *      description="User ID",
-     *      @OA\JsonContent(
-     *          required={"user_id"},
-     *          @OA\Property(
-     *              property="user_id",
-     *              type="integer"
-     *          )
-     *      )
-     *  ),
+     *  summary="Get user profile answers",
+     *  description="Returns user profile answers",
+     *  security={{ "api_key_security": {} }},
      *  @OA\Response(
      *       response=200,
      *       description="Response",
@@ -45,7 +36,7 @@ class AnswerController extends ApiController
      *  )
      */
 
-    public function fetchUserAnswers(Request $request)
+    public function fetchUserAnswers()
     {
         try {
             $user_id = Auth::user()->id;

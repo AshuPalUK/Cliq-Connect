@@ -19,10 +19,10 @@ class InterestController extends ApiController
     /**
      * @OA\Post(
      *  path="/interests",
-     *  operationId="allInterests",
+     *  operationId="allBuildProfileInterests",
      *  tags={"Build a profile"},
-     *  summary="Get list of interests",
-     *  description="Returns list of all interests",
+     *  summary="Get list of profile interests",
+     *  description="Returns list of profile interests",
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      description="Filter interests",
@@ -34,7 +34,6 @@ class InterestController extends ApiController
      *              @OA\Items(
      *                  type="string"
      *              ),
-     *              description="Interest filter by type"
      *          )
      *      )
      *  ),
@@ -67,15 +66,13 @@ class InterestController extends ApiController
     /**
      * @OA\Post(
      *  path="/save-user-interest",
-     *  operationId="saveUserInterest",
+     *  operationId="saveUserInterests",
      *  tags={"Build a profile"},
-     *  summary="Save user Interest",
-     *  description="Save Interest",
+     *  summary="Save user interest",
+     *  description="Save use interest",
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
-     *          required={"user_id"},
-     *          @OA\Property(property="user_id", type="integer"),
      *          @OA\Property(
      *              property="interests",
      *              type="array",

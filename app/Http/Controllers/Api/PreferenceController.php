@@ -55,8 +55,9 @@ class PreferenceController extends ApiController
      *  path="/save-user-preference",
      *  operationId="saveUserPreference",
      *  tags={"CliQ mode"},
-     *  summary="Save user Preference",
-     *  description="Save Preference",
+     *  summary="Save user preference",
+     *  description="Save user preference",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      required=true,
      *      description="User Preference",
@@ -67,7 +68,7 @@ class PreferenceController extends ApiController
      *          @OA\Property(property="distance", type="string", example="20"),
      *          @OA\Property(property="current_lat", type="string", example="21"),
      *          @OA\Property(property="current_long", type="string", example="2"),
-     *          @OA\Property(property="interested_in", type="string", example="male"),
+     *          @OA\Property(property="interested_in", type="string", example="Male"),
      *          @OA\Property(property="show_more", type="boolean", example="true")
      *      )
      *  ),

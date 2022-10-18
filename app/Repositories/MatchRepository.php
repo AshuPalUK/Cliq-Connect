@@ -45,7 +45,7 @@ class MatchRepository
 
         $query = $query->select('users.*');
 
-        $query = $query->selectRaw("{$distanceRaw} AS distance");
+        $query = $query->selectRaw("{$distanceRaw} AS distance, '" . $user->preference->mode . "' as cliQmode ");
 
         if (count($userInterestIds) > 0) {
             $query = $query->selectRaw("{$interestRaw} AS interests");

@@ -19,10 +19,10 @@ class QuestionController extends ApiController
     /**
      * @OA\Post(
      *  path="/questions",
-     *  operationId="allQuestions",
+     *  operationId="allBuildProfileQuestions",
      *  tags={"Build a profile"},
-     *  summary="Get list of questions",
-     *  description="Returns list of all questions",
+     *  summary="Get list of build profile questions",
+     *  description="Returns list of build profile questions",
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      description="Filter questions",
@@ -34,7 +34,6 @@ class QuestionController extends ApiController
      *              @OA\Items(
      *                  type="string"
      *              ),
-     *              description="Question filter by type"
      *          )
      *      )
      *  ),
@@ -67,15 +66,13 @@ class QuestionController extends ApiController
     /**
      * @OA\Post(
      *  path="/save-answers",
-     *  operationId="saveAnswers",
+     *  operationId="saveBuildProfileAnswers",
      *  tags={"Build a profile"},
-     *  summary="Save user answers",
-     *  description="Save Answers",
+     *  summary="Save user profile answers",
+     *  description="Save user profile answers",
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
-     *          required={"user_id"},
-     *          @OA\Property(property="user_id", type="integer"),
      *          @OA\Property(
      *              property="questions",
      *              type="array",

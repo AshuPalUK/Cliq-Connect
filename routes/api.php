@@ -38,7 +38,7 @@ Route::middleware('auth:api')->group(function () {
     //Question
     Route::post('questions', [QuestionController::class, 'index']);
     Route::post('save-answers', [QuestionController::class, 'saveAnswers']);
-    Route::post('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
+    Route::get('fetch-user-answers', [AnswerController::class, 'fetchUserAnswers']);
 
     //Interest
     Route::post('interests', [InterestController::class, 'index']);
@@ -48,8 +48,8 @@ Route::middleware('auth:api')->group(function () {
     Route::get('user-preference', [PreferenceController::class, 'index']);
     Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
 
-    //matches
-    Route::get('view-matches', [MatchController::class, 'index']);
+    //recommendations
+    Route::get('view-recommendations', [MatchController::class, 'index']);
 });
 
 Route::group(
