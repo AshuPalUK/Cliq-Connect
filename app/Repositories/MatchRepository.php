@@ -23,9 +23,9 @@ class MatchRepository
 
     public function viewMatches($user_id)
     {
-        $user = User::where('id', $user_id)->with('interest', 'preference')->first();
+        $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
-        $userInterestIds = $user->interest->pluck('interest_id')->toArray();
+        $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();
         $showMorePeople = $user->preference->show_more;
         $in = '(' . implode(',', $userInterestIds) . ')';
 
@@ -38,22 +38,12 @@ class MatchRepository
 
         $interestRaw = DB::raw("(select COUNT(user_interests.interest_id) from user_interests where interest_id IN $in AND user_interests.user_id=users.id GROUP BY users.id)");
 
-        $query =  DB::table('users')
+        $query = User::selectRaw("users.*, {$distanceRaw} AS distance, '" . $user->preference->mode . "' as cliQmode, {$interestRaw} AS interests")
+            ->with('userInterest.interest', 'preference', 'answers.question')
             ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id')
             ->leftjoin('answers', 'answers.user_id', 'users.id')
-            ->leftjoin('question_options', 'question_options.id', 'answers.answer_id');
-
-        $query = $query->select('users.*');
-
-        $query = $query->selectRaw("{$distanceRaw} AS distance, '" . $user->preference->mode . "' as cliQmode ");
-
-        if (count($userInterestIds) > 0) {
-            $query = $query->selectRaw("{$interestRaw} AS interests");
-        } else {
-            $query = $query->selectRaw("0 AS interests");
-        }
-
-        $query = $query->where('answers.question_id', $genderQuestionId)
+            ->leftjoin('question_options', 'question_options.id', 'answers.answer_id')
+            ->where('answers.question_id', $genderQuestionId)
             ->where('question_options.title', $user->preference->interested_in)
             ->where('user_preferences.mode', $user->preference->mode)
             ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age]);

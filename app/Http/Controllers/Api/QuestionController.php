@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\ApiController;
+use App\Http\Requests\AnswerRequest;
 use Illuminate\Http\Request;
 use App\Repositories\QuestionRepository;
 use App\Http\Resources\QuestionResource;
@@ -73,11 +74,12 @@ class QuestionController extends ApiController
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
+     *          required={"questions"},
      *          @OA\Property(
      *              property="questions",
      *              type="array",
      *              @OA\Items(
-     *                  type="string"
+     *                  type="object"
      *              ),
      *          )
      *      )
@@ -94,7 +96,7 @@ class QuestionController extends ApiController
      *  )
      */
 
-    public function saveAnswers(Request $request)
+    public function saveAnswers(AnswerRequest $request)
     {
         try {
             $input = $request->all();

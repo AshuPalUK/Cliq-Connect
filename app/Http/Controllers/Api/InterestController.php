@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\ApiController;
+use App\Http\Requests\InterestRequest;
 use Illuminate\Http\Request;
 use App\Repositories\InterestRepository;
 use App\Http\Resources\InterestResource;
@@ -32,7 +33,7 @@ class InterestController extends ApiController
      *              property="filter",
      *              type="array",
      *              @OA\Items(
-     *                  type="string"
+     *                  type="integer"
      *              ),
      *          )
      *      )
@@ -73,11 +74,12 @@ class InterestController extends ApiController
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      @OA\JsonContent(
+     *          required={"interests"},
      *          @OA\Property(
      *              property="interests",
      *              type="array",
      *              @OA\Items(
-     *                  type="string"
+     *                  type="object"
      *              ),
      *          )
      *      )
@@ -94,7 +96,7 @@ class InterestController extends ApiController
      *  )
      */
 
-    public function saveUserInterest(Request $request)
+    public function saveUserInterest(InterestRequest $request)
     {
         try {
             $input = $request->all();

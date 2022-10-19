@@ -13,4 +13,9 @@ class UserInterest extends Model
         'user_id',
         'interest_id'
     ];
+
+    public function interest()
+    {
+        return $this->belongsTo(Interest::class);
+    }
 }

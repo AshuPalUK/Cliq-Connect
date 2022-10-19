@@ -50,6 +50,10 @@ Route::middleware('auth:api')->group(function () {
 
     //recommendations
     Route::get('view-recommendations', [MatchController::class, 'index']);
+
+    //location
+    Route::get('location', [PreferenceController::class, 'location']);
+    Route::post('save-location', [PreferenceController::class, 'saveLocation']);
 });
 
 Route::group(

@@ -51,4 +51,23 @@ class PreferenceRepository
 
         return true;
     }
+
+    public function saveLocation($request)
+    {
+        $check = $this->userPreference->where('user_id', $request['user_id'])->first();
+
+        if (!$check) {
+            UserPreference::create([
+                'user_id' => $request['user_id'],
+                'current_lat' => $request['current_lat'],
+                'current_long' => $request['current_long']
+            ]);
+        } else {
+            $check->current_lat = $request['current_lat'];
+            $check->current_long = $request['current_long'];
+            $check->save();
+        }
+
+        return true;
+    }
 }

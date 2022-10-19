@@ -70,8 +70,13 @@ class User extends Authenticatable
         return $this->belongsTo(UserPreference::class, 'id', 'user_id');
     }
 
-    public function interest()
+    public function userInterest()
     {
         return $this->hasMany(UserInterest::class);
+    }
+
+    public function answers()
+    {
+        return $this->hasMany(Answer::class);
     }
 }
