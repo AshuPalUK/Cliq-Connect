@@ -6,6 +6,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\UserInterestResource;
 use App\Http\Resources\PreferenceResource;
 use App\Http\Resources\AnswerResource;
+use App\Http\Resources\AvatarResource;
 
 class MatchResource extends JsonResource
 {
@@ -30,7 +31,8 @@ class MatchResource extends JsonResource
             "cliQmode" => $this->cliQmode,
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
-            'questionsAnswer' => AnswerResource::collection($this->answers)
+            'questionsAnswer' => AnswerResource::collection($this->answers),
+            'avatar' => AvatarResource::collection($this->media)
         ];
     }
 }

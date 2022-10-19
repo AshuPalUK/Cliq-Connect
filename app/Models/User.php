@@ -82,4 +82,12 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     {
         return $this->hasMany(Answer::class);
     }
+
+    public function getFullUrlMediaAttribute()
+    {
+        return $this->getMedia()->map(function ($mediaObject) {
+            $mediaObject->full_url = $mediaObject->getFullUrl();
+            return $mediaObject;
+        });
+    }
 }
