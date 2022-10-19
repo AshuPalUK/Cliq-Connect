@@ -24,12 +24,12 @@ class UserRequest extends FormRequest
     public function rules()
     {
         return [
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => 'required|max:50',
+            'last_name' => 'required|max:50',
             'email' => request()->route('user')
                 ? 'required|email|max:255|unique:users,email,' . request()->route('user')
                 : 'required|email|max:255|unique:users,email',
-            'password' => 'required',
+            'password' => 'required|min:6',
             'confirm_password' => 'required|same:password',
         ];
     }

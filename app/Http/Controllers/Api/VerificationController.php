@@ -4,12 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use Illuminate\Auth\Events\Verified;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 class VerificationController extends ApiController
 {
-    public function verify($user_id, Request $request)
+    public function __construct()
     {
+        // $this->middleware('auth');
+        // $this->middleware('signed')->only('verify');
+        // $this->middleware('throttle:6,1')->only('verify', 'resend');
+    }
+    public function verifyEmail($user_id, Request $request)
+    {
+
         if (!$request->hasValidSignature()) {
             return response()->json(["msg" => "Invalid/Expired url provided."], 401);
         }
@@ -18,9 +26,13 @@ class VerificationController extends ApiController
 
         if (!$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
+            event(new Verified($request->user()));
         }
+        // return redirect()->to('verifyEmail');
 
-        return redirect()->to('/');
+        // return redirect($this->redirectPath())->with('verified', true);
+        // return redirect()->away('app://open'); // The deep link
+        return $this->sendResponse($user->email, "User email is verified.Please open mobile app and login");
     }
 
     public function resend()

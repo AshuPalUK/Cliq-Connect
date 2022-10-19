@@ -8,6 +8,7 @@ use App\Http\Requests\UserRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Auth\Events\Registered;
 
 class UserRepository
 {
@@ -16,7 +17,8 @@ class UserRepository
 
     public function getUserById($id)
     {
-        $user = User::find($id);
+
+        $user = User::findOrFail($id);
         return $user;
     }
 
@@ -26,7 +28,9 @@ class UserRepository
     public function requestUser(array $data)
     {
         $user = User::create($data);
-        // $user->sendEmailVerificationNotification();
+        // event(new Registered($user));
+        // Auth::login($user);
+        $user->sendEmailVerificationNotification();
         return $user;
     }
 
@@ -40,7 +44,7 @@ class UserRepository
 
     public function checkUserByEmail($email)
     {
-        $user = User::all()->where('email', $email)->first();
+        $user = User::all()->where('email', $email)->first(); // need to verify email_verify_at not null
         return $user;
     }
     public function updateVerifyMobile(array $data)

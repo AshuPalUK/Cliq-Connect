@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\TwilioController;
 use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\QuestionController;
 use App\Http\Controllers\Api\PreferenceController;
+use App\Http\Controllers\Api\VerificationController;
+use Twilio\Rest\Verify\V2\Service\VerificationContext;
 
 /*
 |--------------------------------------------------------------------------
@@ -70,6 +72,7 @@ Route::group(
         'middleware' => ['auth:api']
     ],
     function () {
+        Route::get('profile', [UserController::class, 'show'])->name('show');
         Route::post('profile/avatar', [ImageController::class, 'create'])->name('create');
         Route::get('profile/avatar', [ImageController::class, 'show'])->name('index');
         Route::post('profile/photos', [ImageController::class, 'store'])->name('store');
@@ -77,7 +80,6 @@ Route::group(
     }
 );
 // Route::middleware('auth:api')->group(function () {
-//     Route::get('email/verify/{id}', 'VerificationController@verify')->name('verification.verify');
-//     Route::get('email/resend', 'VerificationController@resend')->name('verification.resend');
+Route::get('email/verify/{id}', [VerificationController::class, 'verifyEmail'])->name('verification.verify');
+Route::get('email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
 // });
-// Auth::routes(['verify' => true]); ask for the laravel/ui packages install

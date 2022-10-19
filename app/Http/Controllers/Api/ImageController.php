@@ -42,6 +42,7 @@ class ImageController extends ApiController
 
     public function create(Request $request)
     {
+
         $user = Auth::user();
         if ($request->hasFile('avatar')) {
             $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar');

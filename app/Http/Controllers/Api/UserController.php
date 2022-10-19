@@ -2,17 +2,22 @@
 
 namespace App\Http\Controllers\Api;
 
+use Exception;
 use App\Manager\UserManager;
-use App\Services\TwilioSMSService;
 use Illuminate\Http\Request;
+use App\Services\TwilioSMSService;
+use App\Repositories\UserRepository;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends ApiController
 {
     public $userManager;
     public $response;
-    public function __construct()
+    public $userRepository;
+    public function __construct(UserRepository $userRepository)
     {
         $this->response = null;
+        $this->userRepository = $userRepository;
     }
 
     /**
@@ -85,5 +90,35 @@ class UserController extends ApiController
             return $this->sendResponse($this->response['user'], $this->response['message']);
         }
         return $this->sendError($this->response['message']);
+    }
+
+    /**
+     * @OA\Get(
+     *  path="/user/profile",
+     *  operationId="userProfile",
+     *  tags={"User"},
+     *  summary="Fetch user details",
+     *  description="User Details",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+    public function show()
+    {
+        try {
+            $user = Auth::user();
+            $this->response['user_details'] = $user;
+            return $this->sendResponse($this->response, 'User details');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
     }
 }
