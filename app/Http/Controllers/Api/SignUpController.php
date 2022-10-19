@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Api\ApiController;
+use Exception;
 use App\Http\Requests\UserRequest;
 use App\Repositories\UserRepository;
-use Exception;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Api\ApiController;
 
 class SignUpController extends ApiController
 {
