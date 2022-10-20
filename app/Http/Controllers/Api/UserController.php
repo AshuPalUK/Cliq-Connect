@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Requests\UserUpdateRequest;
 use Exception;
 use App\Manager\UserManager;
 use Illuminate\Http\Request;
@@ -117,6 +118,45 @@ class UserController extends ApiController
             $user = Auth::user();
             $this->response['user_details'] = $user;
             return $this->sendResponse($this->response, 'User details');
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
+        }
+    }
+
+    /**
+     * @OA\Post(
+     *  path="/update-user",
+     *  operationId="updateUser",
+     *  tags={"User"},
+     *  summary="Update user detail",
+     *  description="Update user detail",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      @OA\JsonContent(
+     *          required={"mobile"},
+     *          @OA\Property(property="ndis_number", type="number")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function updateUser(UserUpdateRequest $request)
+    {
+        try {
+            $user_id = Auth::user()->id;
+            $data = $request->all();
+
+            $response = $this->userRepository->updateUser($data, $user_id);
+            return $this->sendResponse($response, 'User updated successfully.');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }

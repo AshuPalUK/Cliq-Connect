@@ -17,6 +17,7 @@ class ImageController extends ApiController
      *  tags={"User"},
      *  summary="Upload User Profile Picture",
      *  description="Upload User Profile Picture",
+     *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
      *      required=true,
      *      description="Upload User Profile Picture",

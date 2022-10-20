@@ -20,4 +20,9 @@ class Answer extends Model
     {
         return $this->belongsTo(Question::class);
     }
+
+    public function questionOption()
+    {
+        return $this->belongsTo(QuestionOption::class, 'answer_id', 'id');
+    }
 }

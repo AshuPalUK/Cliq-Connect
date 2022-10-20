@@ -56,6 +56,9 @@ Route::middleware('auth:api')->group(function () {
     //location
     Route::get('location', [PreferenceController::class, 'location']);
     Route::post('save-location', [PreferenceController::class, 'saveLocation']);
+
+    //user update
+    Route::post('update-user', [UserController::class, 'updateUser']);
 });
 
 Route::group(

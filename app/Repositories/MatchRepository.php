@@ -56,7 +56,7 @@ class MatchRepository
             $query = $query->havingRaw('interests >= 1');
         }
 
-        $query = $query->get()->append('full_url_media');
+        $query = $query->get();
         return $query;
     }
 }
