@@ -33,6 +33,7 @@ use Twilio\Rest\Verify\V2\Service\VerificationContext;
 // });
 
 Route::post('user/sign-in', [SignInController::class, 'login']);
+// Route::post('user/sign-in', [SignInController::class, 'login'])->middleware(['verified']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
 Route::post('user/forgot', [ForgotController::class, 'forgot']);
 
@@ -83,7 +84,3 @@ Route::group(
         Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
     }
 );
-// Route::middleware('auth:api')->group(function () {
-Route::get('email/verify/{id}', [VerificationController::class, 'verifyEmail'])->name('verification.verify');
-Route::get('email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
-// });
