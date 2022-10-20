@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
-class VerificationController extends ApiController
+class VerificationController extends Controller
 {
     public function __construct()
     {
@@ -28,13 +28,13 @@ class VerificationController extends ApiController
             $user->markEmailAsVerified();
             event(new Verified($request->user()));
         }
-        // return redirect()->to('verifyEmail');
+
+        return view("mails.verifyEmail", compact('user'));
 
         // return redirect($this->redirectPath())->with('verified', true);
         // return redirect()->away('app://open'); // The deep link
-        return $this->sendResponse($user->email, "User email is verified.Please open mobile app and login");
+        // return $this->sendResponse($user->email, "User email is verified.Please open mobile app and login");
     }
-
     public function resend()
     {
         if (auth()->user()->hasVerifiedEmail()) {
