@@ -18,9 +18,11 @@ class VerificationController extends Controller
     public function verifyEmail($user_id, Request $request)
     {
 
-        if (!$request->hasValidSignature()) {
-            return response()->json(["msg" => "Invalid/Expired url provided."], 401);
-        }
+        $linkexpired = $request->hasValidSignature();
+        // if (!$linkexpired) {
+        //     return view("mails.verifyEmail", compact('linkexpired'));
+        //     // return response()->json(["msg" => "Invalid/Expired url provided."], 401);
+        // }
 
         $user = User::findOrFail($user_id);
 
@@ -28,8 +30,8 @@ class VerificationController extends Controller
             $user->markEmailAsVerified();
             event(new Verified($request->user()));
         }
-
-        return view("mails.verifyEmail", compact('user'));
+        $verified = $user->hasVerifiedEmail();
+        return view("mails.verifyEmail", compact(['user', 'verified', 'linkexpired']));
 
         // return redirect($this->redirectPath())->with('verified', true);
         // return redirect()->away('app://open'); // The deep link

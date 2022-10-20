@@ -3,12 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\User;
-use App\Interfaces\UserInterface;
-use App\Http\Requests\UserRequest;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Auth\Events\Registered;
 
 class UserRepository
 {
@@ -27,6 +23,8 @@ class UserRepository
     */
     public function requestUser(array $data)
     {
+        $years = Carbon::parse($data['birthdate'])->age; // get age from the birthdate
+        $data['age'] = $years;
         $user = User::create($data);
         // event(new Registered($user));
         // Auth::login($user);

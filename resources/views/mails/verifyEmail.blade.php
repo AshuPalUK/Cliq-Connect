@@ -405,10 +405,19 @@
 </head>
 
 <body class="antialiased">
-    <div class="mt-2 text-lg">
+    @if (Route::has('verification.resend'))
+    @if (!$linkexpired)
+    <a href="{{ route('verification.resend') }}" class="text-sm text-gray-700 dark:text-gray-500 underline">Resend</a>
+    @endif
+    @endif
 
+    @if (Route::has('verification.verify'))
+    @if($verified)
+    <div class="mt-2 text-lg">
         <p><b>User email {{$user->email}} </b> is verified successfully. Please open mobile app and try to login.</p>
     </div>
+    @endif
+    @endif
 </body>
 
 </html>

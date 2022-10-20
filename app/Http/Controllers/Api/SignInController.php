@@ -58,9 +58,12 @@ class SignInController extends ApiController
             if (!$user) {
                 return $this->sendError('User does not exist', ['email' => $request->email], 401);
             }
+            if (!$user->hasVerifiedEmail()) {
+                return $this->sendError("Please verify your email address by clicking the link in the email sent.", ['email' => $user->email], 401);
+            }
             $credentials = request(['email', 'password']);
             if (!Auth::attempt($credentials)) {
-                return $this->sendError('Unauthorized', $credentials, 401);
+                return $this->sendError('Invalid credentials', $credentials, 401);
             }
             if (!Hash::check($request->password, $user->password, [])) {
                 throw new \Exception('Error in Login');
