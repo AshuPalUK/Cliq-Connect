@@ -7,37 +7,19 @@
     },
     "servers": [
         {
-            "url": "http://localhost:84/api/",
+            "url": "http://localhost:8000/api/",
             "description": "Cliq Connect API server"
         }
     ],
     "paths": {
         "/fetch-user-answers": {
-            "post": {
+            "get": {
                 "tags": [
-                    "Answer"
+                    "Build a profile"
                 ],
-                "summary": "Get user answers",
-                "description": "Returns user answers",
-                "operationId": "userAnswers",
-                "requestBody": {
-                    "description": "User ID",
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "required": [
-                                    "user_id"
-                                ],
-                                "properties": {
-                                    "user_id": {
-                                        "type": "integer"
-                                    }
-                                },
-                                "type": "object"
-                            }
-                        }
-                    }
-                },
+                "summary": "Get user profile answers",
+                "description": "Returns user profile answers",
+                "operationId": "userProfileAnswers",
                 "responses": {
                     "200": {
                         "description": "Response",
@@ -61,7 +43,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/user/profile/avatar": {
@@ -115,17 +102,22 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/interests": {
             "post": {
                 "tags": [
-                    "Interest"
+                    "Build a profile"
                 ],
-                "summary": "Get list of interests",
-                "description": "Returns list of all interests",
-                "operationId": "allInterests",
+                "summary": "Get list of profile interests",
+                "description": "Returns list of profile interests",
+                "operationId": "allBuildProfileInterests",
                 "requestBody": {
                     "description": "Filter interests",
                     "content": {
@@ -136,10 +128,9 @@
                                 ],
                                 "properties": {
                                     "filter": {
-                                        "description": "Interest filter by type",
                                         "type": "array",
                                         "items": {
-                                            "type": "string"
+                                            "type": "integer"
                                         }
                                     }
                                 },
@@ -182,26 +173,23 @@
         "/save-user-interest": {
             "post": {
                 "tags": [
-                    "Interest"
+                    "Build a profile"
                 ],
-                "summary": "Save user Interest",
-                "description": "Save Interest",
-                "operationId": "saveUserInterest",
+                "summary": "Save user interest",
+                "description": "Save use interest",
+                "operationId": "saveUserInterests",
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
                                 "required": [
-                                    "user_id"
+                                    "interests"
                                 ],
                                 "properties": {
-                                    "user_id": {
-                                        "type": "integer"
-                                    },
                                     "interests": {
                                         "type": "array",
                                         "items": {
-                                            "type": "string"
+                                            "type": "object"
                                         }
                                     }
                                 },
@@ -233,13 +221,57 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/view-recommendations": {
+            "get": {
+                "tags": [
+                    "CliQ mode"
+                ],
+                "summary": "Get list of recommendations",
+                "description": "Returns list of recommendations",
+                "operationId": "viewRecommendations",
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/user-preference": {
             "get": {
                 "tags": [
-                    "Preference"
+                    "CliQ mode"
                 ],
                 "summary": "Get list of user preference",
                 "description": "Returns list of user preference",
@@ -267,16 +299,21 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/save-user-preference": {
             "post": {
                 "tags": [
-                    "Preference"
+                    "CliQ mode"
                 ],
-                "summary": "Save user Preference",
-                "description": "Save Preference",
+                "summary": "Save user preference",
+                "description": "Save user preference",
                 "operationId": "saveUserPreference",
                 "requestBody": {
                     "description": "User Preference",
@@ -288,8 +325,6 @@
                                     "mode",
                                     "ageRange",
                                     "distance",
-                                    "current_lat",
-                                    "current_long",
                                     "interested_in",
                                     "show_more"
                                 ],
@@ -306,17 +341,9 @@
                                         "type": "string",
                                         "example": "20"
                                     },
-                                    "current_lat": {
-                                        "type": "string",
-                                        "example": "21"
-                                    },
-                                    "current_long": {
-                                        "type": "string",
-                                        "example": "2"
-                                    },
                                     "interested_in": {
                                         "type": "string",
-                                        "example": "male"
+                                        "example": "Male"
                                     },
                                     "show_more": {
                                         "type": "boolean",
@@ -351,17 +378,125 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/location": {
+            "get": {
+                "tags": [
+                    "Location"
+                ],
+                "summary": "Get user location",
+                "description": "Returns user location",
+                "operationId": "userLocation",
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/save-location": {
+            "post": {
+                "tags": [
+                    "Location"
+                ],
+                "summary": "Save user location",
+                "description": "Save user location",
+                "operationId": "saveLocation",
+                "requestBody": {
+                    "description": "User location",
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "current_lat",
+                                    "current_long"
+                                ],
+                                "properties": {
+                                    "current_lat": {
+                                        "type": "string",
+                                        "example": "21"
+                                    },
+                                    "current_long": {
+                                        "type": "string",
+                                        "example": "2"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/questions": {
             "post": {
                 "tags": [
-                    "Question"
+                    "Build a profile"
                 ],
-                "summary": "Get list of questions",
-                "description": "Returns list of all questions",
-                "operationId": "allQuestions",
+                "summary": "Get list of build profile questions",
+                "description": "Returns list of build profile questions",
+                "operationId": "allBuildProfileQuestions",
                 "requestBody": {
                     "description": "Filter questions",
                     "content": {
@@ -372,7 +507,6 @@
                                 ],
                                 "properties": {
                                     "filter": {
-                                        "description": "Question filter by type",
                                         "type": "array",
                                         "items": {
                                             "type": "string"
@@ -407,32 +541,34 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/save-answers": {
             "post": {
                 "tags": [
-                    "Question"
+                    "Build a profile"
                 ],
-                "summary": "Save user answers",
-                "description": "Save Answers",
-                "operationId": "saveAnswers",
+                "summary": "Save user profile answers",
+                "description": "Save user profile answers",
+                "operationId": "saveBuildProfileAnswers",
                 "requestBody": {
                     "content": {
                         "application/json": {
                             "schema": {
                                 "required": [
-                                    "user_id"
+                                    "questions"
                                 ],
                                 "properties": {
-                                    "user_id": {
-                                        "type": "integer"
-                                    },
                                     "questions": {
                                         "type": "array",
                                         "items": {
-                                            "type": "string"
+                                            "type": "object"
                                         }
                                     }
                                 },
@@ -464,7 +600,12 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         },
         "/user/sign-in": {
@@ -712,7 +853,107 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/user/profile": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Fetch user details",
+                "description": "User Details",
+                "operationId": "userProfile",
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/update-user": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Update user detail",
+                "description": "Update user detail",
+                "operationId": "updateUser",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "mobile"
+                                ],
+                                "properties": {
+                                    "ndis_number": {
+                                        "type": "number"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
             }
         }
     },

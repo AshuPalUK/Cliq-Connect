@@ -9,16 +9,9 @@ use App\Models\{
 
 class QuestionRepository
 {
-    public $question;
-
-    public function __construct(Question $question)
-    {
-        $this->question = $question;
-    }
-
     public function questions($filter)
     {
-        $query = $this->question->with('options');
+        $query = Question::with('options');
         if (!empty($filter)) {
             foreach ($filter as $key => $type) {
                 $query = $query->orWhere('type', $type);

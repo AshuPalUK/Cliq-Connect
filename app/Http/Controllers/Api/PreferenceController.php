@@ -64,12 +64,10 @@ class PreferenceController extends ApiController
      *      required=true,
      *      description="User Preference",
      *      @OA\JsonContent(
-     *          required={"mode", "ageRange", "distance", "current_lat", "current_long", "interested_in", "show_more"},
+     *          required={"mode", "ageRange", "distance", "interested_in", "show_more"},
      *          @OA\Property(property="mode", type="string", example="friendship"),
      *          @OA\Property(property="ageRange", type="string", example="18-30"),
      *          @OA\Property(property="distance", type="string", example="20"),
-     *          @OA\Property(property="current_lat", type="string", example="21"),
-     *          @OA\Property(property="current_long", type="string", example="2"),
      *          @OA\Property(property="interested_in", type="string", example="Male"),
      *          @OA\Property(property="show_more", type="boolean", example="true")
      *      )

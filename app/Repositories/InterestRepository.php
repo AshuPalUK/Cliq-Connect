@@ -9,16 +9,9 @@ use App\Models\{
 
 class InterestRepository
 {
-    public $interest;
-
-    public function __construct(Interest $interest)
-    {
-        $this->interest = $interest;
-    }
-
     public function interests($filter)
     {
-        $query = $this->interest;
+        $query = Interest::orderBy('id', 'asc');
         if (!empty($filter)) {
             foreach ($filter as $key => $type) {
                 $query = $query->orWhere('type', $type);

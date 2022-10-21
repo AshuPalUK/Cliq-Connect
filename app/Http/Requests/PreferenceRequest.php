@@ -27,8 +27,6 @@ class PreferenceRequest extends FormRequest
             'mode' => 'required',
             'ageRange' => 'required',
             'distance' => 'required|numeric|max:100',
-            'current_lat' => 'required',
-            'current_long' => 'required',
             'interested_in' => 'required',
             'show_more' => 'required'
         ];

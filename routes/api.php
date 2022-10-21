@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\ImageController;
 use App\Http\Controllers\Api\MatchController;
 use App\Http\Controllers\Api\AnswerController;
+use App\Http\Controllers\Api\ConnectionController;
 use App\Http\Controllers\Api\ForgotController;
 use App\Http\Controllers\Api\SignInController;
 use App\Http\Controllers\Api\SignUpController;
@@ -60,6 +61,9 @@ Route::middleware('auth:api')->group(function () {
 
     //user update
     Route::post('update-user', [UserController::class, 'updateUser']);
+
+    //user connect
+    Route::post('user-connect', [ConnectionController::class, 'userConnect']);
 });
 
 Route::group(

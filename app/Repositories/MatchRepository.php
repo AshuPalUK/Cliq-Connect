@@ -3,10 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\{
-    Answer,
     Question,
-    QuestionOption,
-    UserPreference,
     User
 };
 use Illuminate\Support\Facades\Auth;
@@ -14,13 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class MatchRepository
 {
-    public $userPreference;
-
-    public function __construct(UserPreference $userPreference)
-    {
-        $this->userPreference = $userPreference;
-    }
-
     public function viewMatches($user_id)
     {
         $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
