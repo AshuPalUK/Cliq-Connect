@@ -53,8 +53,9 @@ class UserRepository
         return $user;
     }
 
-    public function updateUser(array $data, $user_id)
+    public function updateUser(array $data)
     {
+        $user_id = Auth::user()->id;
         $user = User::where('id', $user_id)->update($data);
         return $user;
     }
