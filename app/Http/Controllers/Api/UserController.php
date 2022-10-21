@@ -85,10 +85,15 @@ class UserController extends ApiController
      */
     public function verify(Request $request, UserManager $userManager)
     {
-        $this->userManager = $userManager;
-        $this->response = $this->userManager->verify($request->all());
-        if ($this->response['valid']) {
-            return $this->sendResponse($this->response['user'], $this->response['message']);
+        try {
+            $this->userManager = $userManager;
+            $this->response = $this->userManager->verify($request->all());
+            if ($this->response['valid']) {
+                $this->userRepository->updateUser(['mobile' => $request->mobile]);
+                return $this->sendResponse($this->response['user'], $this->response['message']);
+            }
+        } catch (Exception $exception) {
+            $this->sendError($exception->getMessage());
         }
         return $this->sendError($this->response['message']);
     }
@@ -152,10 +157,8 @@ class UserController extends ApiController
     public function updateUser(UserUpdateRequest $request)
     {
         try {
-            $user_id = Auth::user()->id;
             $data = $request->all();
-
-            $response = $this->userRepository->updateUser($data, $user_id);
+            $response = $this->userRepository->updateUser($data);
             return $this->sendResponse($response, 'User updated successfully.');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
