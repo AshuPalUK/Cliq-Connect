@@ -42,8 +42,7 @@ class PreferenceController extends ApiController
     public function index()
     {
         try {
-            $user_id = Auth::user()->id;
-            $preferences = $this->preferenceRepository->userPreferences($user_id);
+            $preferences = $this->preferenceRepository->userPreferences();
             $data = $preferences ? new PreferenceResource($preferences) : null;
 
             return $this->sendResponse($data, 'User preferences');
@@ -133,8 +132,7 @@ class PreferenceController extends ApiController
     public function location()
     {
         try {
-            $user_id = Auth::user()->id;
-            $location = $this->preferenceRepository->userPreferences($user_id);
+            $location = $this->preferenceRepository->userPreferences();
             $data = $location ? new LocationResource($location) : null;
 
             return $this->sendResponse($data, 'User location');

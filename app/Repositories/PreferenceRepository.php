@@ -5,11 +5,13 @@ namespace App\Repositories;
 use App\Models\{
     UserPreference
 };
+use Illuminate\Support\Facades\Auth;
 
 class PreferenceRepository
 {
-    public function userPreferences($user_id)
+    public function userPreferences()
     {
+        $user_id = Auth::user()->id;
         $query = UserPreference::where('user_id', $user_id)->first();
         return $query;
     }

@@ -39,8 +39,7 @@ class AnswerController extends ApiController
     public function fetchUserAnswers()
     {
         try {
-            $user_id = Auth::user()->id;
-            $questions = $this->answerRepository->fetchUserAnswers($user_id);
+            $questions = $this->answerRepository->fetchUserAnswers();
             $data = AnswerResource::collection($questions);
 
             return $this->sendResponse($data, 'User answers');

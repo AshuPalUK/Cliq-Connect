@@ -6,6 +6,7 @@ use App\Models\{
     Interest,
     UserInterest
 };
+use Illuminate\Support\Facades\Auth;
 
 class InterestRepository
 {
@@ -21,8 +22,9 @@ class InterestRepository
         return $query->get();
     }
 
-    public function saveUserInterest($interests, $user_id)
+    public function saveUserInterest($interests)
     {
+        $user_id = Auth::user()->id;
         foreach ($interests as $key => $interest) {
             $check = UserInterest::where(['user_id' => $user_id, 'interest_id' => $interest['id']])->first();
 

@@ -6,6 +6,7 @@ use App\Models\{
     Question,
     Answer
 };
+use Illuminate\Support\Facades\Auth;
 
 class QuestionRepository
 {
@@ -21,8 +22,9 @@ class QuestionRepository
         return $query->get();
     }
 
-    public function saveAnswers($questions, $user_id)
+    public function saveAnswers($questions)
     {
+        $user_id = Auth::user()->id;
         foreach ($questions as $key => $question) {
             $check = Answer::where(['user_id' => $user_id, 'question_id' => $question['id']])->first();
 

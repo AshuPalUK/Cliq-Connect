@@ -20,10 +20,10 @@ return new class extends Migration
             $table->unsignedBigInteger('to_user_id');
             $table->foreign('to_user_id')->references('id')->on('users');
             $table->integer('user_prefercne_id')->default(0);
-            $table->string('accepted_at')->nullable();
+            $table->dateTime('accepted_at')->nullable();
             $table->string('status')->nullable();
             $table->integer('disconnected_from')->default(0);
-            $table->string('disconnected_at')->nullable();
+            $table->dateTime('disconnected_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

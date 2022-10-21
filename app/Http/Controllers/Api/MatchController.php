@@ -39,8 +39,7 @@ class MatchController extends ApiController
     public function index()
     {
         try {
-            $user_id = Auth::user()->id;
-            $matches = $this->matchRepository->viewMatches($user_id);
+            $matches = $this->matchRepository->viewMatches();
             $data = MatchResource::collection($matches);
 
             return $this->sendResponse($data, 'View recommendations');

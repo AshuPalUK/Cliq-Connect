@@ -16,7 +16,35 @@ class ConnectionController extends ApiController
         $this->connectionRepository = $connectionRepository;
     }
 
-    public function userConnect(ConnectionRequest $request)
+    /**
+     * @OA\Post(
+     *  path="/connect-request",
+     *  operationId="userConnectRequest",
+     *  tags={"CliQ mode"},
+     *  summary="Connect request",
+     *  description="Save user Connect request",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User connect request",
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function connectRequest(ConnectionRequest $request)
     {
         try {
             $data = [
@@ -24,7 +52,7 @@ class ConnectionController extends ApiController
                 "to_user_id" => $request['user_id']
             ];
 
-            $connect = $this->connectionRepository->userConnect($data);
+            $connect = $this->connectionRepository->connectRequest($data);
 
             return $this->sendResponse($connect, 'Connection request sent');
         } catch (Exception $exception) {

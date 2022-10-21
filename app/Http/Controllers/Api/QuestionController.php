@@ -101,9 +101,8 @@ class QuestionController extends ApiController
         try {
             $input = $request->all();
             $questions = $input ? $input['questions'] : [];
-            $user_id = Auth::user()->id;
 
-            $this->questionRepository->saveAnswers($questions, $user_id);
+            $this->questionRepository->saveAnswers($questions);
             return $this->sendResponse(null, 'Answers added successfully.');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());

@@ -101,9 +101,8 @@ class InterestController extends ApiController
         try {
             $input = $request->all();
             $interests = $input ? $input['interests'] : [];
-            $user_id = Auth::user()->id;
 
-            $this->interestRepository->saveUserInterest($interests, $user_id);
+            $this->interestRepository->saveUserInterest($interests);
             return $this->sendResponse(null, 'Interest added successfully.');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());

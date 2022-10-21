@@ -63,7 +63,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('update-user', [UserController::class, 'updateUser']);
 
     //user connect
-    Route::post('user-connect', [ConnectionController::class, 'userConnect']);
+    Route::post('connect-request', [ConnectionController::class, 'connectRequest']);
 });
 
 Route::group(

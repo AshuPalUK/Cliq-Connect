@@ -10,7 +10,7 @@ use Carbon\Carbon;
 
 class ConnectionRepository
 {
-    public function userConnect($data)
+    public function connectRequest($data)
     {
         $check = UserConnection::where(['from_user_id' => $data['from_user_id'], 'to_user_id' => $data['to_user_id']])->orWhere(['from_user_id' => $data['to_user_id'], 'to_user_id' => $data['from_user_id']])->first();
 
