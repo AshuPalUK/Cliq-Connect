@@ -167,6 +167,32 @@ class UserController extends ApiController
             $this->sendError($exception->getMessage());
         }
     }
+
+    /**
+     * @OA\Post(
+     *  path="/user/forgot-password",
+     *  operationId="forgotPassword",
+     *  tags={"User"},
+     *  summary="Forgot Password",
+     *  description="Forgot Password",
+     *  @OA\RequestBody(
+     *      @OA\JsonContent(
+     *          required={"email"},
+     *          @OA\Property(property="email", type="string")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function forgot(ForgotRequest $request)
     {
         $email = $request->input('email');
@@ -179,16 +205,5 @@ class UserController extends ApiController
         if ($status == Password::RESET_LINK_SENT) {
             return $this->sendResponse($email, "Reset Link has been sent to your email");
         }
-        //send mail
-
-
-        // try {
-        //     DB::table('password_resets')->insert([
-        //         'email' => $email,
-        //         'token' => $token
-        //     ]);
-        // } catch (Exception $exception) {
-        //     $this->sendError($exception->getMessage());
-        // }
     }
 }
