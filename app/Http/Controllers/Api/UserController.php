@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Requests\UserUpdateRequest;
 use Exception;
+use App\Models\User;
 use App\Manager\UserManager;
 use Illuminate\Http\Request;
 use App\Services\TwilioSMSService;
+use App\Http\Requests\ForgotRequest;
 use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\UserUpdateRequest;
+use Illuminate\Support\Facades\Password;
 
 class UserController extends ApiController
 {
@@ -163,5 +166,29 @@ class UserController extends ApiController
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }
+    }
+    public function forgot(ForgotRequest $request)
+    {
+        $email = $request->input('email');
+        if (User::where('email', $email)->doesntExist()) {
+            return $this->sendError('User does not exists');
+        }
+        $status = Password::sendResetLink(
+            $request->only('email')
+        );
+        if ($status == Password::RESET_LINK_SENT) {
+            return $this->sendResponse($email, "Reset Link has been sent to your email");
+        }
+        //send mail
+
+
+        // try {
+        //     DB::table('password_resets')->insert([
+        //         'email' => $email,
+        //         'token' => $token
+        //     ]);
+        // } catch (Exception $exception) {
+        //     $this->sendError($exception->getMessage());
+        // }
     }
 }

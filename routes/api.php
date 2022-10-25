@@ -36,7 +36,7 @@ use Twilio\Rest\Verify\V2\Service\VerificationContext;
 Route::post('user/sign-in', [SignInController::class, 'login']);
 // Route::post('user/sign-in', [SignInController::class, 'login'])->middleware(['verified']);
 Route::post('user/sign-up', [SignUpController::class, 'register']);
-Route::post('user/forgot', [ForgotController::class, 'forgot']);
+Route::post('user/forgot-password', [UserController::class, 'forgot']);
 
 Route::middleware('auth:api')->group(function () {
     //Question
