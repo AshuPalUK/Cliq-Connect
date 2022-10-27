@@ -15,7 +15,7 @@ class ImageController extends ApiController
      *  path="/user/profile/avatar",
      *  operationId="profileAvatar",
      *  tags={"User"},
-     *  summary="Upload User Profile Picture",
+     *  summary="Add or Change User Profile Picture",
      *  description="Upload User Profile Picture",
      *  security={{ "api_key_security": {} }},
      *  @OA\RequestBody(
@@ -46,11 +46,53 @@ class ImageController extends ApiController
 
         $user = Auth::user();
         if ($request->hasFile('avatar')) {
+
+            if ($user->getFirstMedia('avatar')) {
+                $user->clearMediaCollection('avatar');
+            }
             $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar');
             return $this->sendResponse($photoInstance, "Profile Image Uploaded successfully");
         }
         return $this->sendError("file not found");
     }
+
+    /**
+     * @OA\Post(
+     *  path="/user/profile/photos",
+     *  operationId="UploadProfilePhotos",
+     *  tags={"User"},
+     *  summary="Upload User Photos",
+     *  description="Upload User Photos",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="Upload User Photos",
+     *      @OA\MediaType(
+     *          mediaType="multipart/form-data",
+     *          @OA\Schema(
+     *              required={"photos"},
+     *              @OA\Property(
+     *                  property="photos",
+     *                  type="array",
+     *                  @OA\Items(
+     *                      type="string",
+     *                      format="binary"
+     *                  )
+     *              ),
+     *          )
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
 
     public function store(Request $request)
     {
@@ -64,6 +106,25 @@ class ImageController extends ApiController
         }
         return $this->sendError("images not found");
     }
+    /**
+     * @OA\GET(
+     *  path="/user/profile/avatar",
+     *  operationId="getProfileAvatar",
+     *  tags={"User"},
+     *  summary="Fetch User Profile Picture",
+     *  description="Fetch User Profile Picture",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
 
     public function show()
     {
@@ -72,6 +133,25 @@ class ImageController extends ApiController
         return $this->sendResponse($avatar, "Success");
     }
 
+    /**
+     * @OA\GET(
+     *  path="/user/profile/photos",
+     *  operationId="profilePhotos",
+     *  tags={"User"},
+     *  summary="Fetch User Photos",
+     *  description="Fetch User Photos",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
     public function index()
     {
         $user = Auth::user();
