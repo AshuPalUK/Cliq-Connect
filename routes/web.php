@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ResetPasswordController;
 use Illuminate\Support\Facades\Auth;
@@ -32,3 +33,8 @@ Route::get('password/reset/{token}', [ResetPasswordController::class, 'showReset
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/profile', [UserController::class, 'profile'])->name('profile');
+
+Route::get('/changePassword', [UserController::class, 'changePassword'])->name('changePassword');
+Route::post('/changePassword', [UserController::class, 'changePasswordStore'])->name('changePasswordStore');
