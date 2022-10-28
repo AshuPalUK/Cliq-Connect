@@ -59,4 +59,13 @@ class UserRepository
         $user = User::where('id', $user_id)->update($data);
         return $user;
     }
+
+    public function userProfile()
+    {
+        $user_id = Auth::user()->id;
+
+        $query = User::with('userInterest.interest', 'preference', 'answers.question')->where('id', $user_id)->first();
+
+        return $query;
+    }
 }
