@@ -27,15 +27,17 @@ class MatchResource extends JsonResource
             "birthdate" => $this->birthdate,
             "ndis_number" => $this->ndis_number,
             "age" => $this->age,
-            "distance" => round($this->distance, 2),
-            "matchedInterest" => $this->interests,
-            "cliQmode" => $this->cliQmode,
+            "email_verified_at" => $this->email_verified_at,
+            "isVerifiyMobile" => $this->isVerifiyMobile,
+            // "distance" => round($this->distance, 2),
+            // "matchedInterest" => $this->interests,
+            // "cliQmode" => $this->cliQmode,
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
             'questionsAnswer' => AnswerResource::collection($this->answers),
             'avatar' => AvatarResource::collection($this->getMedia('avatar')),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
-            'connectionStatus' => $this->connectionStatus
+            // 'connectionStatus' => $this->connectionStatus
         ];
     }
 }
