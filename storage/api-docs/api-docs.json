@@ -7,7 +7,7 @@
     },
     "servers": [
         {
-            "url": "http://localhost:84/api/",
+            "url": "http://localhost:8000/api/",
             "description": "Cliq Connect API server"
         }
     ],
