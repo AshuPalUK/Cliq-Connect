@@ -50,7 +50,7 @@ class ImageController extends ApiController
             if ($user->getFirstMedia('avatar')) {
                 $user->clearMediaCollection('avatar');
             }
-            $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar');
+            $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar', 'azure');
             return $this->sendResponse($photoInstance, "Profile Image Uploaded successfully");
         }
         return $this->sendError("file not found");
@@ -100,7 +100,7 @@ class ImageController extends ApiController
         if ($request->hasFile('photos')) {
             $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
                 ->each(function ($fileAdder) {
-                    $fileAdder->toMediaCollection('photos');
+                    $fileAdder->toMediaCollection('photos', 'azure');
                 });
             return $this->sendResponse($fileAdders, "Images upload successfully");
         }
