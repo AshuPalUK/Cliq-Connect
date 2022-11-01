@@ -3,37 +3,143 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Rules\MatchOldPassword;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\AdminUpdateUserRequest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use App\Repositories\Admin\UserRepository;
+use Exception;
 use App\Models\User;
 
 class UserController extends Controller
 {
-    public function profile()
+    public function __construct(UserRepository $userRepository)
     {
-        return view('profile');
+        $this->userRepository = $userRepository;
     }
 
-    public function changePassword()
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
     {
-        return view('changePassword');
+        try {
+            $users = $this->userRepository->allUsers();
+            return view('admin.users', compact('users'));
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
     }
 
-    public function changePasswordStore(Request $request)
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
     {
-        $request->validate([
-            'current_password' => ['required', new MatchOldPassword],
-            'new_password' => ['required'],
-            'confirm_password' => ['same:new_password'],
-        ]);
+        //
+    }
 
-        User::find(Auth::user()->id)->update(['password' =>  $request->new_password]);
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
 
-        Session::flash('message', 'Password updated successfully!');
-        Session::flash('alert-class', 'alert-success');
-        return redirect()->back();
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        try {
+            $user = $this->userRepository->findUserById($id);
+            return view('admin.userView', compact('user'));
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        try {
+            $user = $this->userRepository->findUserById($id);
+            $statusList = [
+                'TRAIL_STATUS' => User::TRAIL_STATUS,
+                'SUSPENDED_STATUS' => User::SUSPENDED_STATUS,
+                'BLOCKED_STATUS' => User::BLOCKED_STATUS,
+                'ON_HOLD_STATUS' => User::ON_HOLD_STATUS,
+                'ACTIVE_STATUS' => User::ACTIVE_STATUS,
+            ];
+
+            return view('admin.userEdit', compact('user', 'statusList'));
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(AdminUpdateUserRequest $request, $id)
+    {
+        try {
+            $input = $request->all();
+            $this->userRepository->updateUser($input, $id);
+
+            Session::flash('message', 'User updated successfully!');
+            Session::flash('alert-class', 'alert-success');
+            return redirect()->back();
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        try {
+            $this->userRepository->deleteUser($id);
+
+            Session::flash('message', 'User deleted successfully!');
+            Session::flash('alert-class', 'alert-success');
+            return redirect()->back();
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
     }
 }

@@ -7,8 +7,11 @@
 @stop
 
 @section('content')
-<h3>{{ Auth::user()->first_name ." " . Auth::user()->last_name }}</h3>
-<p class="title">{{ Auth::user()->email }}</p>
+
+<div>
+    <p><strong>Name:</strong> {{ Auth::user()->first_name ." " . Auth::user()->last_name }} </p>
+    <p><strong>Email:</strong> {{ Auth::user()->email }} </p>
+</div>
 @stop
 
 @section('css')

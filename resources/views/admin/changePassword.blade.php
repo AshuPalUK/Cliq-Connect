@@ -11,36 +11,29 @@
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
 @endif
 
-{!! Form::open(array('route' => 'changePasswordStore','method'=>'POST')) !!}
-
+{!! Form::open(array('route' => 'admin.changePasswordStore','method'=>'POST')) !!}
 <div class="row">
-
     <div class="col-xs-12 col-sm-12 col-md-12">
         <div class="form-group">
-            <strong>Current Password:</strong>
-
+            {{ Form::label('Current Password') }}
             {!! Form::password('current_password', null, array('placeholder' => 'Current Password','class' => 'form-control')) !!}
         </div>
         @error('current_password')
         <div class="text-danger">{{ $message }}</div>
         @enderror
     </div>
-
     <div class="col-xs-12 col-sm-12 col-md-12">
         <div class="form-group">
-            <strong>New Password:</strong>
-
+            {{ Form::label('New Password') }}
             {!! Form::password('new_password', null, array('placeholder' => 'New Password','class' => 'form-control')) !!}
         </div>
         @error('new_password')
         <div class="text-danger">{{ $message }}</div>
         @enderror
     </div>
-
     <div class="col-xs-12 col-sm-12 col-md-12">
         <div class="form-group">
-            <strong>Confirm Password:</strong>
-
+            {{ Form::label('Confirm Password') }}
             {!! Form::password('confirm_password', null, array('placeholder' => 'Confirm Password','class' => 'form-control')) !!}
         </div>
         @error('confirm_password')
@@ -48,12 +41,10 @@
         @enderror
     </div>
 
-    <div class="col-xs-12 col-sm-12 col-md-12">
+    <div class="col-xs-12 col-sm-12 col-md-12 text-center">
         <button type="submit" class="btn btn-primary">Submit</button>
     </div>
-
 </div>
-
 {!! Form::close() !!}
 @stop
 
