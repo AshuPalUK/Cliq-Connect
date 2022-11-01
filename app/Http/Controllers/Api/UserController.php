@@ -11,6 +11,7 @@ use App\Http\Requests\ForgotRequest;
 use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\UserUpdateRequest;
+use App\Http\Resources\MatchResource;
 use Illuminate\Support\Facades\Password;
 
 class UserController extends ApiController
@@ -123,9 +124,10 @@ class UserController extends ApiController
     public function show()
     {
         try {
-            $user = Auth::user();
-            $this->response['user_details'] = $user;
-            return $this->sendResponse($this->response, 'User details');
+            $response = $this->userRepository->userProfile();
+            $data = new MatchResource($response);
+
+            return $this->sendResponse($data, 'User details');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }
