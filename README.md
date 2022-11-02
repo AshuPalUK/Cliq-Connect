@@ -1,66 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center">Cliq Connect</p>
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## install composer which create vendor all packages will install related to laravel packages.
 
-## About Laravel
+#composer install
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Important Note: only time you need to call key:generate is following a clone of a pre-created project.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+If you use a version control system like git to manage your project for development, calling git push ... will push a copy of your project to wherever it is going, but will not include your .env file. Therefore, if someone clones your project using git clone ... they will have to manually enter key:generate for their app to function correctly.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+#php artisan key:generate
+## Create Database and Configure your database in .env file
 
-## Learning Laravel
+copy the .env.example and rename the name with .env
+open .env file and find the database configuration
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+For example.
+DB_CONNECTION=mysql
+DB_HOST=<Host>
+DB_PORT=<PORT>
+DB_DATABASE=<DatabaseName>
+DB_USERNAME=<Username>
+DB_PASSWORD=<Password>
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Once you have configured your database, you may run your application's database migrations, which will create your application's database tables.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+#php artisan migrate
 
-## Laravel Sponsors
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
 
-### Premium Partners
+## Once all table is created add super admin to user table using seeder command.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+execute specific seeder class which you have created.
 
-## Contributing
+#php artisan db:seed --class=SuperAdminSeeder
+#php artisan db:seed --class=QuestionSeeder
+#php artisan db:seed --class=InterestSeeder
+or 
+#php artisan db:seed ( which will be execute all seederclass)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
+## execute passport:install command. this command will create the encryption keys needed to generate secure access tokens.(allowed authenticated user's token).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+#php artisan passport:install
+## When deploying Passport to your application's servers for the first time, you will likely need to run the passport:keys command.(generates the encryption keys Passport needs in order to generate access tokens).
 
-## Security Vulnerabilities
+#php artisan passport:keys
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Configure Azure in .env file to access the azure driver (Azure Blob storage)
 
-## License
+FILESYSTEM_DISK= azure
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+AZURE_STORAGE_NAME={StorageName}
+AZURE_STORAGE_KEY="{StorageKey}"
+AZURE_STORAGE_CONTAINER={StorageContainer}
+AZURE_STORAGE_URL="{StorageUrl}"
+AZURE_SIGNING_URL_PERMISSION=rw
+
+## To verify mobile using the third party services Twilio configure details as below
+
+TWILIO_ACCOUNT_SID={AccountSID}
+TWILIO_AUTH_TOKEN={AuthToken}
+TWILIO_CALLER_ID={CallerID}
+TWILIO_VERIFY_SID={VerifyID} # which is need to be create service in twilio.com
+
+## Mail Configurattion in .env file.
+MAIL_MAILER=smtp
+MAIL_HOST={MAIL_HOST}
+MAIL_PORT={MAIL_PORT}
+MAIL_USERNAME={USERNAME}
+MAIL_PASSWORD={Password}
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="{FROM_EMAIL_ADDRESS}"
+MAIL_FROM_NAME="${APP_NAME}"
