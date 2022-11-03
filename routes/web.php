@@ -50,6 +50,6 @@ Route::group(
         Route::get('/changePassword', [AdminController::class, 'changePassword'])->name('changePassword');
         Route::post('/changePassword', [AdminController::class, 'changePasswordStore'])->name('changePasswordStore');
 
-        Route::resource('/users', UserController::class);
+        Route::resource('users', UserController::class);
     }
 );

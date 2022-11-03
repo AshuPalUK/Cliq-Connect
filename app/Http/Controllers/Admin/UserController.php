@@ -84,11 +84,11 @@ class UserController extends Controller
         try {
             $user = $this->userRepository->findUserById($id);
             $statusList = [
-                'TRAIL_STATUS' => User::TRAIL_STATUS,
-                'SUSPENDED_STATUS' => User::SUSPENDED_STATUS,
-                'BLOCKED_STATUS' => User::BLOCKED_STATUS,
-                'ON_HOLD_STATUS' => User::ON_HOLD_STATUS,
-                'ACTIVE_STATUS' => User::ACTIVE_STATUS,
+                User::TRAIL_STATUS => User::TRAIL_STATUS,
+                User::SUSPENDED_STATUS => User::SUSPENDED_STATUS,
+                User::BLOCKED_STATUS => User::BLOCKED_STATUS,
+                User::ON_HOLD_STATUS => User::ON_HOLD_STATUS,
+                User::ACTIVE_STATUS => User::ACTIVE_STATUS,
             ];
 
             return view('admin.userEdit', compact('user', 'statusList'));
@@ -114,7 +114,7 @@ class UserController extends Controller
 
             Session::flash('message', 'User updated successfully!');
             Session::flash('alert-class', 'alert-success');
-            return redirect()->back();
+            return redirect()->route('admin.users.index');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -135,7 +135,7 @@ class UserController extends Controller
 
             Session::flash('message', 'User deleted successfully!');
             Session::flash('alert-class', 'alert-success');
-            return redirect()->back();
+            return redirect()->route('admin.users.index');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');

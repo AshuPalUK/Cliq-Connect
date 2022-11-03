@@ -32,8 +32,9 @@ class AdminUpdateUserRequest extends FormRequest
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email,' . $this->route('user'),
             'birthdate' => 'required|date|before:' . $before,
-            'mobile' => 'required',
-            'ndis_number' => 'required|min:9|regex:/\b([4-5]\d{8})\b/u|unique:users,ndis_number,' . $this->route('user')
+            'mobile' => 'required|unique:users,mobile,' . $this->route('user'),
+            'ndis_number' => 'required|min:9|regex:/\b([4-5]\d{8})\b/u|unique:users,ndis_number,' . $this->route('user'),
+            'status' => 'required'
         ];
     }
 }

@@ -76,7 +76,7 @@
     <div class="col-xs-12 col-sm-12 col-md-12">
         <div class="form-group">
             {{ Form::label('Status') }}
-            {{ Form::select('status', $statusList, null, array('class'=>'form-control', 'placeholder'=>'Please select ...')) }}
+            {{ Form::select('status', $statusList, $user->status, array('class'=>'form-control', 'placeholder'=>'Please select ...')) }}
         </div>
         @error('email_verified_at')
         <div class="text-danger">{{ $message }}</div>

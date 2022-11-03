@@ -21,7 +21,7 @@
     <p><strong>Age:</strong> {{ $user->age }} </p>
     <p><strong>Is email verified:</strong> {{ $user->email_verified_at != null ? 'True' : 'False' }} </p>
     <p><strong>Is mobile verified:</strong> {{ $user->isVerifiyMobile == 1 ? 'True' : 'False' }} </p>
-    <p><strong>Status:</strong> -- </p>
+    <p><strong>Status:</strong> {{ $user->status }} </p>
 </div>
 
 @stop

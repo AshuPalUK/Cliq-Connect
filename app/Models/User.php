@@ -40,6 +40,7 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
         'age',
         'ndis_number',
         'email_verified_at',
+        'status'
     ];
 
     /**
@@ -66,12 +67,12 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
      *
      * @param $value
      */
-    public function setPasswordAttribute($value)
-    {
-        if (trim($value) != '') {
-            $this->attributes['password'] = Hash::make(trim($value));
-        }
-    }
+    // public function setPasswordAttribute($value)
+    // {
+    //     if (trim($value) != '') {
+    //         $this->attributes['password'] = Hash::make(trim($value));
+    //     }
+    // }
 
     public function preference()
     {
