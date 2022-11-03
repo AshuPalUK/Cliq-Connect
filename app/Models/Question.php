@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Question extends Model
 {
@@ -21,5 +22,10 @@ class Question extends Model
     public function options()
     {
         return $this->hasMany(QuestionOption::class)->orderBy('order', 'asc');
+    }
+
+    public function answer()
+    {
+        return $this->hasOne(Answer::class)->where('user_id', Auth::user()->id);
     }
 }

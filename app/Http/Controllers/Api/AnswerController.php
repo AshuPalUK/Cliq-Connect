@@ -5,15 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Api\ApiController;
 use Illuminate\Http\Request;
 use App\Http\Resources\AnswerResource;
-use App\Repositories\AnswerRepository;
-use Illuminate\Support\Facades\Auth;
+use App\Repositories\QuestionRepository;
 use Exception;
 
 class AnswerController extends ApiController
 {
-    public function __construct(AnswerRepository $answerRepository)
+    public function __construct(QuestionRepository $questionRepository)
     {
-        $this->answerRepository = $answerRepository;
+        $this->questionRepository = $questionRepository;
     }
 
     /**
@@ -39,7 +38,8 @@ class AnswerController extends ApiController
     public function fetchUserAnswers()
     {
         try {
-            $questions = $this->answerRepository->fetchUserAnswers();
+            $filter = [];
+            $questions = $this->questionRepository->questions($filter);
             $data = AnswerResource::collection($questions);
 
             return $this->sendResponse($data, 'User answers');

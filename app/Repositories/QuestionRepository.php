@@ -12,7 +12,7 @@ class QuestionRepository
 {
     public function questions($filter)
     {
-        $query = Question::with('options');
+        $query = Question::with('options', 'answer');
         if (!empty($filter)) {
             foreach ($filter as $key => $type) {
                 $query = $query->orWhere('type', $type);
