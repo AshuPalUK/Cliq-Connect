@@ -16,8 +16,11 @@ class AnswerResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'answer' => $this->question->type == 'text' ? $this->answer : $this->answer_id,
-            'question' => $this->question ? new QuestionResource($this->question) : null,
+            'id' => $this->id,
+            'title' => $this->title,
+            'type' => $this->type,
+            'options' => QuestionOptionResource::collection($this->options),
+            'answer' => $this->answer ? ($this->type == 'text' ? $this->answer->answer : $this->answer->answer_id) : null
         ];
     }
 }
