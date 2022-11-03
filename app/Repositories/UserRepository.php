@@ -70,4 +70,10 @@ class UserRepository
 
         return $query;
     }
+
+    public function isMobileNumberExist(array $data)
+    {
+        $user = User::where('mobile', $data['mobile'])->first();
+        return !$user ? true : false;
+    }
 }

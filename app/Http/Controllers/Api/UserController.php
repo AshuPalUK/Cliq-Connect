@@ -54,9 +54,18 @@ class UserController extends ApiController
      */
     public function create(Request $request, TwilioSMSService $twilioSMSService)
     {
-        $this->twilioSMSService = $twilioSMSService;
-        $this->response = $this->twilioSMSService->sendOTP($request->all());
-        return $this->sendResponse($this->response, "Verification Code Sent");
+        try {
+            $isExist = $this->userRepository->isMobileNumberExist($request->all());
+            if ($isExist) {
+                $this->twilioSMSService = $twilioSMSService;
+                $this->response = $this->twilioSMSService->sendOTP($request->all());
+                return $this->sendResponse($this->response, "Verification Code Sent");
+            } else {
+                return $this->sendError("Phone number is exist", $request->all());
+            }
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
     }
 
     /**
@@ -95,11 +104,12 @@ class UserController extends ApiController
             if ($this->response['valid']) {
                 $this->userRepository->updateUser(['mobile' => $request->mobile]);
                 return $this->sendResponse($this->response['user'], $this->response['message']);
+            } else {
+                return $this->sendError($this->response['message']);
             }
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }
-        return $this->sendError($this->response['message']);
     }
 
     /**
