@@ -55,6 +55,7 @@ class UserController extends ApiController
     public function create(Request $request, TwilioSMSService $twilioSMSService)
     {
         try {
+            // Check mobile is exist or not
             $isExist = $this->userRepository->isMobileNumberExist($request->all());
             if ($isExist) {
                 $this->twilioSMSService = $twilioSMSService;
