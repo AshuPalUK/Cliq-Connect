@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminChangePasswordRequest;
+use App\Http\Requests\AdminProfileRequest;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\AdminRepository;
 use Exception;
@@ -38,6 +39,26 @@ class AdminController extends Controller
             Session::flash('message', 'Password updated successfully!');
             Session::flash('alert-class', 'alert-success');
             return redirect()->back();
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
+    }
+
+    public function profileEdit()
+    {
+        return view('admin.profileEdit');
+    }
+
+    public function profileUpdate(AdminProfileRequest $request)
+    {
+        try {
+            $this->adminRepository->profileUpdate($request->all());
+
+            Session::flash('message', 'Profile updated successfully!');
+            Session::flash('alert-class', 'alert-success');
+            return redirect()->route('admin.profile');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');

@@ -46,6 +46,8 @@ Route::group(
         Route::get('/', [AdminController::class, 'index'])->name('dashboard');
 
         Route::get('/profile', [AdminController::class, 'profile'])->name('profile');
+        Route::get('/profileEdit', [AdminController::class, 'profileEdit'])->name('profileEdit');
+        Route::post('/profileUpdate', [AdminController::class, 'profileUpdate'])->name('profileUpdate');
 
         Route::get('/changePassword', [AdminController::class, 'changePassword'])->name('changePassword');
         Route::post('/changePassword', [AdminController::class, 'changePasswordStore'])->name('changePasswordStore');

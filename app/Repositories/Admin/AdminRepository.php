@@ -15,4 +15,10 @@ class AdminRepository
         User::find(Auth::user()->id)->update(['password' => Hash::make($request->new_password)]);
         return true;
     }
+
+    public function profileUpdate($request)
+    {
+        User::find(Auth::user()->id)->update($request);
+        return true;
+    }
 }

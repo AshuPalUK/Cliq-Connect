@@ -322,7 +322,7 @@ return [
             'icon' => 'fas fa-fw fa-lock',
         ],
         [
-            'text' => 'users',
+            'text' => 'User management',
             'url'  => 'admin/users',
             'icon' => 'fas fa-fw fa-user',
         ]
