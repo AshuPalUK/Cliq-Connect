@@ -19,11 +19,19 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     const ROLE_SUPER_ADMIN = 'super-admin';
     const ROLE_APP_USER = 'app-user';
 
-    const TRAIL_STATUS = 'Trial';
-    const SUSPENDED_STATUS = 'Suspended';
-    const BLOCKED_STATUS = 'Blocked';
-    const ON_HOLD_STATUS = 'On-hold';
-    const ACTIVE_STATUS = 'Active';
+    const TRAIL_STATUS = 1;
+    const SUSPENDED_STATUS = 2;
+    const BLOCKED_STATUS = 3;
+    const ON_HOLD_STATUS = 4;
+    const ACTIVE_STATUS = 5;
+
+    const USER_STATUS = [
+        self::TRAIL_STATUS => 'Trial',
+        self::SUSPENDED_STATUS => 'Suspended',
+        self::BLOCKED_STATUS => 'Blocked',
+        self::ON_HOLD_STATUS => 'On-hold',
+        self::ACTIVE_STATUS => 'Active',
+    ];
 
     /**
      * The attributes that are mass assignable.

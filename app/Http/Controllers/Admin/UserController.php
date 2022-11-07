@@ -26,7 +26,8 @@ class UserController extends Controller
     {
         try {
             $users = $this->userRepository->allUsers();
-            return view('admin.users', compact('users'));
+            $userStatus = User::USER_STATUS;
+            return view('admin.users', compact('users', 'userStatus'));
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -65,7 +66,8 @@ class UserController extends Controller
     {
         try {
             $user = $this->userRepository->findUserById($id);
-            return view('admin.userView', compact('user'));
+            $userStatus = User::USER_STATUS;
+            return view('admin.userView', compact('user', 'userStatus'));
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -84,11 +86,11 @@ class UserController extends Controller
         try {
             $user = $this->userRepository->findUserById($id);
             $statusList = [
-                User::TRAIL_STATUS => User::TRAIL_STATUS,
-                User::SUSPENDED_STATUS => User::SUSPENDED_STATUS,
-                User::BLOCKED_STATUS => User::BLOCKED_STATUS,
-                User::ON_HOLD_STATUS => User::ON_HOLD_STATUS,
-                User::ACTIVE_STATUS => User::ACTIVE_STATUS,
+                User::TRAIL_STATUS => User::USER_STATUS[User::TRAIL_STATUS],
+                User::SUSPENDED_STATUS => User::USER_STATUS[User::SUSPENDED_STATUS],
+                User::BLOCKED_STATUS => User::USER_STATUS[User::BLOCKED_STATUS],
+                User::ON_HOLD_STATUS => User::USER_STATUS[User::ON_HOLD_STATUS],
+                User::ACTIVE_STATUS => User::USER_STATUS[User::ACTIVE_STATUS],
             ];
 
             return view('admin.userEdit', compact('user', 'statusList'));

@@ -25,7 +25,7 @@
         <td>{{ $user->id }}</td>
         <td>{{ $user->first_name . " " . $user->last_name }}</td>
         <td>{{ $user->email }}</td>
-        <td>{{ $user->status }}</td>
+        <td>{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</td>
         <td>
             <a class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</a>
             <a class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</a>
