@@ -66,7 +66,7 @@ class UserRepository
     {
         $userId = Auth::user()->id;
 
-        $query = User::with('userInterest.interest', 'preference', 'answers.question')->where('id', $userId)->first();
+        $query = User::with('userInterest.interest', 'preference', 'answers.question', 'answers.question.options')->where('id', $userId)->first();
 
         return $query;
     }
