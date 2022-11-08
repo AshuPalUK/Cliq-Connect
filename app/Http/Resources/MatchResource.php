@@ -5,8 +5,8 @@ namespace App\Http\Resources;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\UserInterestResource;
 use App\Http\Resources\PreferenceResource;
-use App\Http\Resources\AnswerResource;
 use App\Http\Resources\AvatarResource;
+use App\Http\Resources\QuestionAnswerResource;
 
 class MatchResource extends JsonResource
 {
@@ -34,7 +34,7 @@ class MatchResource extends JsonResource
             // "cliQmode" => $this->cliQmode,
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
-            'questionsAnswer' => AnswerResource::collection($this->answers),
+            'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
             'avatar' => AvatarResource::collection($this->getMedia('avatar')),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
             // 'connectionStatus' => $this->connectionStatus

@@ -13,13 +13,14 @@ class TwilioSMSService
     public $twilio_sid;
     public $twilio_verify_sid;
     public $twilio_client;
-
+    public $twilio_caller_id;
     public function __construct()
     {
         $this->response = null;
         $this->token = getenv("TWILIO_AUTH_TOKEN");
         $this->twilio_sid = getenv("TWILIO_ACCOUNT_SID");
         $this->twilio_verify_sid = getenv("TWILIO_VERIFY_SID");
+        $this->twilio_caller_id = getenv("TWILIO_CALLER_ID");
         $this->twilio_client = new Client($this->twilio_sid, $this->token);
     }
     public function sendOTP(array $data)
@@ -47,5 +48,20 @@ class TwilioSMSService
         // //     $this->response['message'] = "Invalid verification code entered!";
         // // }
         // return $this->response;
+    }
+    public function sendMessage(array $data)
+    {
+        $string = "0123456789";
+        $string_shuffled = str_shuffle($string);
+        $password = substr($string_shuffled, 1, 6);
+        $options = [
+            'from' => $this->twilio_caller_id,
+            'body' => "Use Verification code $password for authentication"
+        ];
+        $message = $this->twilio_client->messages->create($data['mobile'], $options);
+        if ($message->sid) {
+            // store mobile number and code
+        }
+        return $message;
     }
 }

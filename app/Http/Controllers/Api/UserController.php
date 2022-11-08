@@ -54,6 +54,7 @@ class UserController extends ApiController
      */
     public function create(Request $request, TwilioSMSService $twilioSMSService)
     {
+        //Twilio Verify services
         try {
             // Check mobile is exist or not
             $isExist = $this->userRepository->isMobileNumberExist($request->all());
@@ -217,6 +218,17 @@ class UserController extends ApiController
         );
         if ($status == Password::RESET_LINK_SENT) {
             return $this->sendResponse($email, "Reset Link has been sent to your email");
+        }
+    }
+
+    public function sendOTP(Request $request, TwilioSMSService $twilioSMSService)
+    {
+        try {
+            $this->twilioSMSService = $twilioSMSService;
+            $this->response = $this->twilioSMSService->sendMessage($request->all());
+            return $this->sendResponse($this->response, "Verification Code Sent");
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
         }
     }
 }
