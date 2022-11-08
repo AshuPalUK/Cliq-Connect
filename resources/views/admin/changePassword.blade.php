@@ -3,7 +3,6 @@
 @section('title', 'Change password')
 
 @section('content_header')
-<h1>Change password</h1>
 @stop
 
 @section('content')
@@ -11,41 +10,50 @@
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
 @endif
 
-{!! Form::open(array('route' => 'admin.changePasswordStore','method'=>'POST')) !!}
 <div class="row">
     <div class="col-xs-12 col-sm-12 col-md-12">
-        <div class="form-group">
-            {{ Form::label('Current Password') }}
-            {!! Form::password('current_password', null, array('placeholder' => 'Current Password','class' => 'form-control')) !!}
-        </div>
-        @error('current_password')
-        <div class="text-danger">{{ $message }}</div>
-        @enderror
-    </div>
-    <div class="col-xs-12 col-sm-12 col-md-12">
-        <div class="form-group">
-            {{ Form::label('New Password') }}
-            {!! Form::password('new_password', null, array('placeholder' => 'New Password','class' => 'form-control')) !!}
-        </div>
-        @error('new_password')
-        <div class="text-danger">{{ $message }}</div>
-        @enderror
-    </div>
-    <div class="col-xs-12 col-sm-12 col-md-12">
-        <div class="form-group">
-            {{ Form::label('Confirm Password') }}
-            {!! Form::password('confirm_password', null, array('placeholder' => 'Confirm Password','class' => 'form-control')) !!}
-        </div>
-        @error('confirm_password')
-        <div class="text-danger">{{ $message }}</div>
-        @enderror
-    </div>
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title">Change password</h3>
+            </div>
 
-    <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-        <button type="submit" class="btn btn-primary">Submit</button>
+            {!! Form::open(array('route' => 'admin.changePasswordStore','method'=>'POST')) !!}
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="current_password">{{ Form::label('Current password') }}</label>
+                    {!! Form::password('current_password', null, array('placeholder' => 'Current Password','class' => 'form-control', 'id' => 'current_password')) !!}
+
+                    @error('current_password')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="new_password">{{ Form::label('New password') }}</label>
+                    {!! Form::password('new_password', null, array('placeholder' => 'New Password','class' => 'form-control')) !!}
+
+                    @error('new_password')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">{{ Form::label('Confirm password') }}</label>
+                    {!! Form::password('confirm_password', null, array('placeholder' => 'Confirm Password','class' => 'form-control')) !!}
+
+                    @error('confirm_password')
+                    <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+            {!! Form::close() !!}
+        </div>
     </div>
 </div>
-{!! Form::close() !!}
 @stop
 
 @section('css')

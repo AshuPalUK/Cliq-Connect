@@ -11,7 +11,7 @@ class UserRepository
 {
     public function allUsers()
     {
-        $users = User::doesntHave('roles')->orderBy('id', 'DESC')->paginate(5);
+        $users = User::doesntHave('roles')->orderBy('id', 'DESC')->get();
         return $users;
     }
 
