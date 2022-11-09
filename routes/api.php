@@ -64,6 +64,7 @@ Route::middleware('auth:api')->group(function () {
 
     //user connect
     Route::post('connect-request', [ConnectionController::class, 'connectRequest']);
+    Route::get('connections', [ConnectionController::class, 'connections']);
 });
 
 Route::group(
