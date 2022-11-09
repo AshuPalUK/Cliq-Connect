@@ -18,32 +18,34 @@
             </div>
 
             {!! Form::open(array('route' => 'admin.changePasswordStore','method'=>'POST')) !!}
-            <div class="card-body">
-                <div class="form-group">
-                    <label for="current_password">{{ Form::label('Current password') }}</label>
-                    {!! Form::password('current_password', null, array('placeholder' => 'Current Password','class' => 'form-control', 'id' => 'current_password')) !!}
+            <div class="card-body row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="current_password">{{ Form::label('Current password') }}</label>
+                        {!! Form::password('current_password', array('placeholder' => 'Current Password','class' => 'form-control', 'id' => 'current_password')) !!}
 
-                    @error('current_password')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
-                </div>
+                        @error('current_password')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
 
-                <div class="form-group">
-                    <label for="new_password">{{ Form::label('New password') }}</label>
-                    {!! Form::password('new_password', null, array('placeholder' => 'New Password','class' => 'form-control')) !!}
+                    <div class="form-group">
+                        <label for="new_password">{{ Form::label('New password') }}</label>
+                        {!! Form::password('new_password', array('placeholder' => 'New Password','class' => 'form-control')) !!}
 
-                    @error('new_password')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
-                </div>
+                        @error('new_password')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
 
-                <div class="form-group">
-                    <label for="confirm_password">{{ Form::label('Confirm password') }}</label>
-                    {!! Form::password('confirm_password', null, array('placeholder' => 'Confirm Password','class' => 'form-control')) !!}
+                    <div class="form-group">
+                        <label for="confirm_password">{{ Form::label('Confirm password') }}</label>
+                        {!! Form::password('confirm_password', array('placeholder' => 'Confirm Password','class' => 'form-control')) !!}
 
-                    @error('confirm_password')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
+                        @error('confirm_password')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
                 </div>
             </div>
 

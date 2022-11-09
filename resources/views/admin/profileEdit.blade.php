@@ -18,32 +18,34 @@
             </div>
 
             {!! Form::open(array('route' => ['admin.profileUpdate', Auth::user()->id],'method'=>'POST')) !!}
-            <div class="card-body">
-                <div class="form-group">
-                    <label for="first_name">{{ Form::label('First name') }}</label>
-                    {!! Form::text('first_name', old('first_name') ? old('first_name') : Auth::user()->first_name, array('placeholder' => 'First name', 'class' => 'form-control')) !!}
+            <div class="card-body row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="first_name">{{ Form::label('First name') }}</label>
+                        {!! Form::text('first_name', old('first_name') ? old('first_name') : Auth::user()->first_name, array('placeholder' => 'First name', 'class' => 'form-control')) !!}
 
-                    @error('first_name')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
-                </div>
+                        @error('first_name')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
 
-                <div class="form-group">
-                    <label for="last_name">{{ Form::label('Last name') }}</label>
-                    {!! Form::text('last_name', old('last_name') ? old('last_name') : Auth::user()->last_name, array('placeholder' => 'Last name', 'class' => 'form-control')) !!}
+                    <div class="form-group">
+                        <label for="last_name">{{ Form::label('Last name') }}</label>
+                        {!! Form::text('last_name', old('last_name') ? old('last_name') : Auth::user()->last_name, array('placeholder' => 'Last name', 'class' => 'form-control')) !!}
 
-                    @error('last_name')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
-                </div>
+                        @error('last_name')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
 
-                <div class="form-group">
-                    <label for="email">{{ Form::label('Email') }}</label>
-                    {!! Form::email('email', old('email') ? old('email') : Auth::user()->email, array('placeholder' => 'Email', 'class' => 'form-control')) !!}
+                    <div class="form-group">
+                        <label for="email">{{ Form::label('Email') }}</label>
+                        {!! Form::email('email', old('email') ? old('email') : Auth::user()->email, array('placeholder' => 'Email', 'class' => 'form-control')) !!}
 
-                    @error('email')
-                    <div class="text-danger">{{ $message }}</div>
-                    @enderror
+                        @error('email')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
                 </div>
             </div>
 
