@@ -25,6 +25,7 @@ class UserUpdateRequest extends FormRequest
     {
         return [
             'ndis_number' => 'min:9|regex:/\b([4-5]\d{8})\b/u|unique:users,ndis_number',
+            'term_conditions' => 'integer|in:1',
         ];
     }
 }

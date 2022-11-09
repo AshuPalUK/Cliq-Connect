@@ -31,14 +31,18 @@ class MatchRepository
 
         // $connectionRaw = DB::raw("(select COUNT(user_connections.id) from user_connections where from_user_id = $user_id AND to_user_id=users.id LIMIT 1)");
 
-        $query = User::selectRaw("users.*, user_connections.status as connectionStatus, {$distanceRaw} AS distance, '" . $user->preference->mode . "' as cliQmode, {$interestRaw} AS interests")
+        $query = User::selectRaw("users.*, uc1.status as ucStatus1, uc2.status as ucStatus2, {$distanceRaw} AS distance, {$interestRaw} AS interests")
             ->with('userInterest.interest', 'preference', 'answers.question')
             ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id')
             ->leftjoin('answers', 'answers.user_id', 'users.id')
             ->leftjoin('question_options', 'question_options.id', 'answers.answer_id')
-            ->leftjoin('user_connections', function ($join) use ($user_id) {
-                $join->on('user_connections.to_user_id', '=', 'users.id');
-                $join->on('user_connections.from_user_id', DB::raw($user_id));
+            ->leftjoin('user_connections as uc1', function ($join) use ($user_id) {
+                $join->on('uc1.to_user_id', '=', 'users.id');
+                $join->on('uc1.from_user_id', DB::raw($user_id));
+            })
+            ->leftjoin('user_connections as uc2', function ($join) use ($user_id) {
+                $join->on('uc2.from_user_id', '=', 'users.id');
+                $join->on('uc2.to_user_id', DB::raw($user_id));
             })
             ->where('answers.question_id', $genderQuestionId)
             ->where('question_options.title', $user->preference->interested_in)
