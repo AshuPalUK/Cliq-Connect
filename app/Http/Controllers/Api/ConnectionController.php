@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ConnectionRequest;
+use App\Http\Resources\ConnectRequestResource;
 use App\Repositories\ConnectionRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -53,8 +54,9 @@ class ConnectionController extends ApiController
             ];
 
             $connect = $this->connectionRepository->connectRequest($data);
+            $data = new ConnectRequestResource($connect);
 
-            return $this->sendResponse($connect, 'Connection request sent');
+            return $this->sendResponse($data, 'Connection request sent');
         } catch (Exception $exception) {
             $this->sendError($exception->getMessage());
         }

@@ -7,17 +7,26 @@ use App\Models\{
     UserPreference,
 };
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class ConnectionRepository
 {
     public function connectRequest($data)
     {
-        $check = UserConnection::where(['from_user_id' => $data['from_user_id'], 'to_user_id' => $data['to_user_id']])->orWhere(['from_user_id' => $data['to_user_id'], 'to_user_id' => $data['from_user_id']])->first();
+        $check = UserConnection::where(
+            function ($query) use ($data) {
+                $query->where(['from_user_id' => $data['from_user_id'], 'to_user_id' => $data['to_user_id']]);
+            }
+        )->orWhere(
+            function ($q) use ($data) {
+                $q->where(['from_user_id' => $data['to_user_id'], 'to_user_id' => $data['from_user_id']]);
+            }
+        )->first();
 
         $userPreferenceId = UserPreference::where('user_id', $data['from_user_id'])->first()->id;
 
         if (!$check) {
-            UserConnection::create([
+            $response = UserConnection::create([
                 'from_user_id' => $data['from_user_id'],
                 'to_user_id' => $data['to_user_id'],
                 'status' => "pending",
@@ -27,8 +36,10 @@ class ConnectionRepository
             $check->status = "connect";
             $check->accepted_at = Carbon::now();
             $check->save();
+
+            $response = $check;
         }
 
-        return true;
+        return $response;
     }
 }
