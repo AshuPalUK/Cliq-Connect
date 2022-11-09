@@ -20,16 +20,20 @@ class UserManager
         $responseData = $this->twilioSMSService->verify($data);
         $this->response['valid'] = $responseData->valid;
         if ($this->response['valid']) {
-            $this->response['user'] = $this->isVerifyMobile($data);
+            $updateData = array(
+                "mobile" => $data['mobile'],
+                "isVerifiyMobile" => true
+            );
+            $this->response['user'] = $this->updateVerifyMobile($updateData);
             $this->response['message'] = "Mobile number verified";
         } else {
             $this->response['message'] = "Invalid verification code entered!";
         }
         return $this->response;
     }
-    public function isVerifyMobile(array $data)
+    public function updateVerifyMobile(array $data)
     {
         $this->userRepository = new UserRepository;
-        return $this->userRepository->updateVerifyMobile($data);
+        return $this->userRepository->updateUser($data);
     }
 }

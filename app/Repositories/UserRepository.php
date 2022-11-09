@@ -48,12 +48,12 @@ class UserRepository
         return $user;
     }
 
-    public function updateVerifyMobile(array $data)
-    {
-        $user = User::where('mobile', $data['mobile'])->update(['isVerifiyMobile' => true]);
+    // public function updateVerifyMobile(array $data)
+    // {
+    //     $user = User::where('mobile', $data['mobile'])->update(['isVerifiyMobile' => true]);
 
-        return $user;
-    }
+    //     return $user;
+    // }
 
     public function updateUser(array $data)
     {
