@@ -61,7 +61,7 @@ class ConnectionRepository
         return $connections;
     }
 
-    public function disconnectRequest($request)
+    public function disconnectUser($request)
     {
         $authUserId = Auth::user()->id;
         $connectionId = $request->user_id;

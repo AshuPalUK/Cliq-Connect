@@ -95,10 +95,37 @@ class ConnectionController extends ApiController
         }
     }
 
-    public function disconnectRequest(ConnectionRequest $request)
+    /**
+     * @OA\Post(
+     *  path="/disconnect-user",
+     *  operationId="disconnectUser",
+     *  tags={"User"},
+     *  summary="Disconnect user",
+     *  description="Save user disconnect request",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function disconnectUser(ConnectionRequest $request)
     {
         try {
-            $connect = $this->connectionRepository->disconnectRequest($request);
+            $connect = $this->connectionRepository->disconnectUser($request);
             $data = new ConnectRequestResource($connect);
 
             return $this->sendResponse($data, 'Connection disconnected successfully');

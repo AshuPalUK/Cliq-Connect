@@ -68,8 +68,8 @@ Route::middleware('auth:api')->group(function () {
     // all connections
     Route::get('connections', [ConnectionController::class, 'connections']);
 
-    //user disconnect request
-    Route::post('disconnect-request', [ConnectionController::class, 'disconnectRequest']);
+    //disconnect user
+    Route::post('disconnect-user', [ConnectionController::class, 'disconnectUser']);
 });
 
 Route::group(
