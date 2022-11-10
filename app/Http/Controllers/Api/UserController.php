@@ -104,7 +104,7 @@ class UserController extends ApiController
             $this->userManager = $userManager;
             $this->response = $this->userManager->verify($request->all());
             if ($this->response['valid']) {
-                $this->userRepository->updateUser(['mobile' => $request->mobile]);
+                // $this->userRepository->updateUser(['mobile' => $request->mobile]);
                 return $this->sendResponse($this->response['user'], $this->response['message']);
             } else {
                 return $this->sendError($this->response['message']);
