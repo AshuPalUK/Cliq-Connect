@@ -48,9 +48,7 @@ class ConnectionRepository
     public function connections()
     {
         $user_id = Auth::user()->id;
-        $response = [];
-
-        $connections = UserConnection::where(
+        $connections = UserConnection::with('fromUser', 'toUser')->where(
             function ($query) use ($user_id) {
                 $query->where(['from_user_id' => $user_id, 'status' => 'connect']);
             }
@@ -60,19 +58,31 @@ class ConnectionRepository
             }
         )->get();
 
-        foreach ($connections as $connection) {
-            $connection_id = $connection->from_user_id == $user_id ? $connection->to_user_id : $connection->from_user_id;
-            $user = User::where('id', $connection_id)->first();
+        return $connections;
+    }
 
-            $data = [
-                'id' => $user->id,
-                'first_name' => $user->first_name,
-                'last_name' => $user->last_name,
-                'connection_since' => $connection->accepted_at,
-                'avatar' => AvatarResource::collection($user->getMedia('avatar')),
-            ];
+    public function disconnectRequest($request)
+    {
+        $authUserId = Auth::user()->id;
+        $connectionId = $request->user_id;
 
-            $response[] = $data;
+        $check = UserConnection::where(
+            function ($query) use ($authUserId, $connectionId) {
+                $query->where(['from_user_id' => $authUserId, 'to_user_id' => $connectionId]);
+            }
+        )->orWhere(
+            function ($q) use ($authUserId, $connectionId) {
+                $q->where(['from_user_id' => $connectionId, 'to_user_id' => $authUserId]);
+            }
+        )->first();
+
+        if ($check) {
+            $check->status = "disconnect";
+            $check->disconnected_from = $authUserId;
+            $check->disconnected_at = Carbon::now();
+            $check->save();
+
+            $response = $check;
         }
 
         return $response;
