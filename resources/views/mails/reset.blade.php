@@ -1,3 +1,5 @@
+@extends('layouts.master')
+@section('content')
 <div class="login-top ">
     <div class="login-wrapper">
         <div class="login-box mt-3">
@@ -31,10 +33,10 @@
                     <div class="form-group">
                         <label for="password">{{ "Password" }}</label>
                         <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="new-password">
-                        <div class="progress mt-2">
+                        <!-- <div class="progress mt-2">
                             <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%">
                             </div>
-                        </div>
+                        </div> -->
                         @error('password')
                         <span class="invalid-feedback" role="alert">
                             <strong>{{ $message }}</strong>
@@ -56,3 +58,4 @@
         </div>
     </div>
 </div>
+@endsection

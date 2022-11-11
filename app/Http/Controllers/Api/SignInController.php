@@ -50,18 +50,26 @@ class SignInController extends ApiController
     {
         try {
             $request->validate([
-                'email' => 'email|required',
+                'username' => 'required',
                 'password' => 'required'
             ]);
+            $user = $this->userRepository->checkUserByEmailOrPhone($request->username);
+            // $user = $this->userRepository->checkUserByEmail($request->email);
 
-            $user = $this->userRepository->checkUserByEmail($request->email);
             if (!$user) {
-                return $this->sendError('User does not exist', ['email' => $request->email], 401);
+                return $this->sendError('Invalid Username or Password', ['username' => $request->all()], 401);
             }
             if (!$user->hasVerifiedEmail()) {
                 return $this->sendError("Please verify your email address by clicking the link in the email sent.", ['email' => $user->email], 401);
             }
-            $credentials = request(['email', 'password']);
+            if (is_numeric($request->input('username'))) {
+                $field = 'mobile';
+            } elseif (filter_var($request->input('username'))) {
+                $field = 'email';
+            }
+            $request->merge([$field => $request->input('username')]);
+
+            $credentials = $request->only([$field, 'password']);
             if (!Auth::attempt($credentials)) {
                 return $this->sendError('Invalid credentials', $credentials, 401);
             }

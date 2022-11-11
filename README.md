@@ -42,6 +42,7 @@ or
 ## execute passport:install command. this command will create the encryption keys needed to generate secure access tokens.(allowed authenticated user's token).
 
 #php artisan passport:install
+#php artisan passport:install --force
 ## When deploying Passport to your application's servers for the first time, you will likely need to run the passport:keys command.(generates the encryption keys Passport needs in order to generate access tokens).
 
 #php artisan passport:keys

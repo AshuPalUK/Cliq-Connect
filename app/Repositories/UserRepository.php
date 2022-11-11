@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class UserRepository
@@ -76,5 +77,15 @@ class UserRepository
         // Check mobile is exist or not
         $user = User::where('mobile', $data['mobile'])->first();
         return !$user ? true : false;
+    }
+    public function checkUserByEmailOrPhone($email)
+    {
+        $user = User::where('email', $email)->orWhere('mobile', $email)->first();
+        // $user = User::all()->where(function ($query) use ($email) {
+        //     $query->where('email', $email)
+        //         ->orWhere('mobile', $email);
+        // })->first();
+        // $user = User::all()->where('email', $email)->orWhere('mobile', $email)->get(); // need to verify email_verify_at not null
+        return $user;
     }
 }

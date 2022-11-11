@@ -26,7 +26,7 @@ class ResetPasswordRequest extends FormRequest
         return [
             'token' => 'required',
             'email' => 'required|email|regex:/^[^@]{1,64}@[^@]{1,255}$/',
-            'password' => 'required|min:6|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/|same:password_confirmation',
+            'password' => 'required|min:6|same:password_confirmation',
             'password_confirmation' => 'required',
         ];
     }
