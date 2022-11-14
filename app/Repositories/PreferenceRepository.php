@@ -28,7 +28,7 @@ class PreferenceRepository
                 'max_age' => $request['max_age'],
                 'distance' => $request['distance'],
                 'interested_in' => $request['interested_in'],
-                'show_more' => $request['show_more']
+                'show_more_people' => $request['show_more_people']
             ]);
         } else {
             $check->mode = $request['mode'];
@@ -36,7 +36,7 @@ class PreferenceRepository
             $check->max_age = $request['max_age'];
             $check->distance = $request['distance'];
             $check->interested_in = $request['interested_in'];
-            $check->show_more = $request['show_more'];
+            $check->show_more_people = $request['show_more_people'];
             $check->save();
         }
 

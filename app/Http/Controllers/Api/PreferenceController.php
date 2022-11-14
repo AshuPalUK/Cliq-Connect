@@ -63,12 +63,12 @@ class PreferenceController extends ApiController
      *      required=true,
      *      description="User Preference",
      *      @OA\JsonContent(
-     *          required={"mode", "ageRange", "distance", "interested_in", "show_more"},
+     *          required={"mode", "ageRange", "distance", "interested_in", "show_more_people"},
      *          @OA\Property(property="mode", type="string", example="friendship"),
      *          @OA\Property(property="ageRange", type="string", example="18-30"),
      *          @OA\Property(property="distance", type="string", example="20"),
      *          @OA\Property(property="interested_in", type="string", example="Male"),
-     *          @OA\Property(property="show_more", type="boolean", example="true")
+     *          @OA\Property(property="show_more_people", type="boolean", example="true")
      *      )
      *  ),
      *  @OA\Response(
@@ -99,7 +99,7 @@ class PreferenceController extends ApiController
                 'current_lat' => $request['current_lat'],
                 'current_long' => $request['current_long'],
                 'interested_in' => $request['interested_in'],
-                'show_more' => $request['show_more']
+                'show_more_people' => $request['show_more_people']
             ];
 
             $this->preferenceRepository->saveCliqMode($data);

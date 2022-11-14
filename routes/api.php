@@ -95,5 +95,6 @@ Route::group(
         Route::get('profile/avatar', [ImageController::class, 'show'])->name('index');
         Route::post('profile/photos', [ImageController::class, 'store'])->name('store');
         Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
+        Route::post('profile/delete-photo', [ImageController::class, 'deletePhoto'])->name('deletePhoto');
     }
 );

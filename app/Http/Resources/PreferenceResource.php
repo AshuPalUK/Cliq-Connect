@@ -22,7 +22,7 @@ class PreferenceResource extends JsonResource
             'current_lat' => $this->current_lat,
             'current_long' => $this->current_long,
             'interested_in' => $this->interested_in,
-            'show_more' => $this->show_more,
+            'show_more_people' => $this->show_more_people,
         ];
     }
 }

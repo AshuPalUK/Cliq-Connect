@@ -33,7 +33,7 @@ class MatchResource extends JsonResource
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
             'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
-            'avatar' => AvatarResource::collection($this->getMedia('avatar')),
+            'avatar' => AvatarResource::collection($this->getMedia('avatar'))->first(),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
             'connectionStatus' => $this->connectionStatus
         ];

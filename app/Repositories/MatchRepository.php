@@ -17,7 +17,7 @@ class MatchRepository
         $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();
-        $showMorePeople = $user->preference->show_more;
+        $showMorePeople = $user->preference->show_more_people;
         $in = '(' . implode(',', $userInterestIds) . ')';
 
         $distanceRaw = DB::raw('( 111.045 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
