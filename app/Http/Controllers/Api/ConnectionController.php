@@ -59,7 +59,7 @@ class ConnectionController extends ApiController
 
             return $this->sendResponse($data, 'Connection request sent');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -91,7 +91,7 @@ class ConnectionController extends ApiController
 
             return $this->sendResponse($data, 'Connections');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -130,7 +130,7 @@ class ConnectionController extends ApiController
 
             return $this->sendResponse($data, 'Connection disconnected successfully');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

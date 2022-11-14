@@ -61,7 +61,7 @@ class SignUpController extends ApiController
             ];
             return $this->sendResponse($success, 'User Created');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

@@ -4,16 +4,25 @@ namespace App\Repositories;
 
 use App\Models\{
     Question,
-    User
+    User,
+    UserPreference
 };
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class MatchRepository
 {
-    public function viewMatches()
+    public function viewMatches($request)
     {
+        $user_lat = $request['user_lat'] ?? NULL;
+        $user_long = $request['user_long'] ?? NULL;
+
         $user_id = Auth::user()->id;
+
+        if ($user_lat && $user_long) {
+            UserPreference::where('user_id', $user_id)->update(['current_lat' => $user_lat, 'current_long' => $user_long]);
+        }
+
         $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();

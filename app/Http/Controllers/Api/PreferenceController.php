@@ -47,7 +47,7 @@ class PreferenceController extends ApiController
 
             return $this->sendResponse($data, 'User preferences');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -105,7 +105,7 @@ class PreferenceController extends ApiController
             $this->preferenceRepository->saveCliqMode($data);
             return $this->sendResponse(null, 'CliQ-mode added successfully.');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -137,7 +137,7 @@ class PreferenceController extends ApiController
 
             return $this->sendResponse($data, 'User location');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -182,7 +182,7 @@ class PreferenceController extends ApiController
             $this->preferenceRepository->saveLocation($data);
             return $this->sendResponse(null, 'Location added successfully.');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

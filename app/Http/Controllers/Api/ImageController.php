@@ -200,7 +200,7 @@ class ImageController extends ApiController
 
             return $this->sendResponse($data, 'Photo deleted successfully');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

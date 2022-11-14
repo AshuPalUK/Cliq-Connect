@@ -36,15 +36,15 @@ class MatchController extends ApiController
      *  )
      */
 
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $matches = $this->matchRepository->viewMatches();
+            $matches = $this->matchRepository->viewMatches($request->all());
             $data = MatchResource::collection($matches);
 
             return $this->sendResponse($data, 'View recommendations');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }
