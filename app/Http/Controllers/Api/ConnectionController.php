@@ -133,4 +133,41 @@ class ConnectionController extends ApiController
             return $this->sendError($exception->getMessage());
         }
     }
+
+    /**
+     * @OA\Post(
+     *  path="/add-favorite",
+     *  operationId="addFavorite",
+     *  tags={"User"},
+     *  summary="Add favorite user",
+     *  description="Save user favorite",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function addFavorite(ConnectionRequest $request)
+    {
+        try {
+            $favorite = $this->connectionRepository->addFavorite($request);
+            return $this->sendResponse(null, $favorite);
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
 }

@@ -21,6 +21,7 @@ class ConnectionResource extends JsonResource
             'first_name' => ($this->fromUser->id == $user_id) ? $this->toUser->first_name : $this->fromUser->first_name,
             'last_name' => ($this->fromUser->id == $user_id) ? $this->toUser->last_name : $this->fromUser->last_name,
             'connection_since' => $this->accepted_at,
+            'is_favorite' => $this->is_favorite,
             'avatar' => ($this->fromUser->id == $user_id) ? AvatarResource::collection($this->toUser->getMedia('avatar')) : AvatarResource::collection($this->fromUser->getMedia('avatar'))
         ];
     }

@@ -70,6 +70,9 @@ Route::middleware('auth:api')->group(function () {
 
     //disconnect user
     Route::post('disconnect-user', [ConnectionController::class, 'disconnectUser']);
+
+    //add-favorite connection
+    Route::post('add-favorite', [ConnectionController::class, 'addFavorite']);
 });
 
 Route::group(
