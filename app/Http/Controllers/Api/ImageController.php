@@ -9,6 +9,7 @@ use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Exception;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class ImageController extends ApiController
 {
@@ -167,8 +168,8 @@ class ImageController extends ApiController
     }
 
     /**
-     * @OA\Post(
-     *  path="/user/profile/delete-photo",
+     * @OA\Delete(
+     *  path="/user/profile/photos",
      *  operationId="deletePhoto",
      *  tags={"User"},
      *  summary="Delete photo from gallery",
@@ -193,11 +194,10 @@ class ImageController extends ApiController
      *  )
      */
 
-    public function deletePhoto(DeletePhotoRequest $request)
+    public function delete(DeletePhotoRequest $request)
     {
         try {
             $data = $this->imageRepository->deletePhoto($request);
-
             return $this->sendResponse($data, 'Photo deleted successfully');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
