@@ -57,7 +57,12 @@ class MatchRepository
             ->where('question_options.title', $user->preference->interested_in)
             ->where('user_preferences.mode', $user->preference->mode)
             ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
-            ->whereNot('user_connections.status', 'disconnect');
+            ->where(
+                function ($query) {
+                    $query->where('user_connections.status', '!=', 'disconnect');
+                    $query->orWhere('user_connections.status', null);
+                }
+            );
 
         if (!$showMorePeople) {
             $query = $query->havingRaw('distance <= ' . $user->preference->distance);

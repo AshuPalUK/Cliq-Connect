@@ -25,17 +25,14 @@ class InterestRepository
     public function saveUserInterest($interests)
     {
         $user_id = Auth::user()->id;
-        $deleteInterest = UserInterest::where('user_id', $user_id)->delete();
+        UserInterest::where('user_id', $user_id)->delete();
 
-        if ($deleteInterest) {
-            foreach ($interests as $key => $interest) {
-                UserInterest::create([
-                    'user_id' => $user_id,
-                    'interest_id' => $interest['id']
-                ]);
-            }
+        foreach ($interests as $key => $interest) {
+            UserInterest::create([
+                'user_id' => $user_id,
+                'interest_id' => $interest['id']
+            ]);
         }
-
         return true;
     }
 }
