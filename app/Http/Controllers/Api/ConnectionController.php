@@ -71,6 +71,26 @@ class ConnectionController extends ApiController
      *  summary="Get list of connections",
      *  description="Returns list of connections",
      *  security={{ "api_key_security": {} }},
+     *  @OA\Parameter(
+     *      description="page",
+     *      in="query",
+     *      name="page",
+     *      example="1",
+     *         @OA\Schema(
+     *             type="integer",
+     *             format="int64"
+     *         )
+     *  ),
+     *  @OA\Parameter(
+     *      description="Number of records show on per page",
+     *      in="query",
+     *      name="perPage",
+     *      example="10",
+     *         @OA\Schema(
+     *             type="integer",
+     *             format="int64"
+     *         )
+     *  ),
      *  @OA\Response(
      *       response=200,
      *       description="Response",
@@ -83,13 +103,17 @@ class ConnectionController extends ApiController
      *  )
      */
 
-    public function connections()
+    public function connections(Request $request)
     {
         try {
-            $connections = $this->connectionRepository->connections();
-            $data = ConnectionResource::collection($connections);
+            $connections = $this->connectionRepository->connections($request->all());
 
-            return $this->sendResponse($data, 'Connections');
+            $response['totalRecord'] = $connections['totalRecord'];
+            $response['totalPageCount'] = $connections['totalPageCount'];
+            $response['currentPage'] = $connections['currentPage'];
+            $response['items'] = ConnectionResource::collection($connections['data']);
+
+            return $this->sendResponse($response, 'Connections');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

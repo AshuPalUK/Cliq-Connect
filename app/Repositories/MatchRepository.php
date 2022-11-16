@@ -14,9 +14,8 @@ class MatchRepository
 {
     public function viewMatches($request)
     {
-        $user_lat = $request['user_lat'] ?? NULL;
-        $user_long = $request['user_long'] ?? NULL;
-
+        $user_lat = $request['user_lat'] ?? null;
+        $user_long = $request['user_long'] ?? null;
         $user_id = Auth::user()->id;
 
         if ($user_lat && $user_long) {
@@ -72,7 +71,20 @@ class MatchRepository
             $query = $query->havingRaw('interests >= 1');
         }
 
+        $request['totalRecord'] = $query->count();
+
+        $pagination = pagination($request);
+
+        $query = $query->offset($pagination['offset'])->limit($pagination['perPage']);
         $query = $query->get();
-        return $query;
+
+        $response = [
+            'data' => $query,
+            'totalPageCount' => $pagination['totalPageCount'],
+            'currentPage' => $pagination['page'],
+            'totalRecord' => $request['totalRecord']
+        ];
+
+        return $response;
     }
 }

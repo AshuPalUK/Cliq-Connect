@@ -44,7 +44,7 @@ class ConnectionRepository
         return $response;
     }
 
-    public function connections()
+    public function connections($request)
     {
         $user_id = Auth::user()->id;
 
@@ -59,10 +59,23 @@ class ConnectionRepository
                 }
             )
             ->orderBy('is_favorite', 'desc')
-            ->orderBy('accepted_at', 'desc')
-            ->get();
+            ->orderBy('accepted_at', 'desc');
 
-        return $connections;
+        $request['totalRecord'] = $connections->count();
+
+        $pagination = pagination($request);
+
+        $connections = $connections->offset($pagination['offset'])->limit($pagination['perPage']);
+        $connections = $connections->get();
+
+        $response = [
+            'data' => $connections,
+            'totalPageCount' => $pagination['totalPageCount'],
+            'currentPage' => $pagination['page'],
+            'totalRecord' => $request['totalRecord']
+        ];
+
+        return $response;
     }
 
     public function disconnectUser($request)
