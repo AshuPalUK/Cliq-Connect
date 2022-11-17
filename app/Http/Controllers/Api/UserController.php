@@ -221,7 +221,7 @@ class UserController extends ApiController
         }
     }
 
-    public function sendOTP(Request $request, TwilioSMSService $twilioSMSService)
+    public function sendCode(Request $request, TwilioSMSService $twilioSMSService)
     {
         try {
             $this->twilioSMSService = $twilioSMSService;

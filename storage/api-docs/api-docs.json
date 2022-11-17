@@ -109,6 +109,159 @@
                 ]
             }
         },
+        "/connections": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Get list of connections",
+                "description": "Returns list of connections",
+                "operationId": "connections",
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/disconnect-user": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Disconnect user",
+                "description": "Save user disconnect request",
+                "operationId": "disconnectUser",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "user_id"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
+        "/add-favorite": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Add favorite user",
+                "description": "Save user favorite",
+                "operationId": "addFavorite",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "user_id"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            }
+        },
         "/user/profile/avatar": {
             "get": {
                 "tags": [
@@ -266,6 +419,61 @@
                                             "type": "string",
                                             "format": "binary"
                                         }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "format": "true|false"
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "api_key_security": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Delete photo from gallery",
+                "description": "Delete photo",
+                "operationId": "deletePhoto",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "file_id"
+                                ],
+                                "properties": {
+                                    "file_id": {
+                                        "type": "integer"
                                     }
                                 },
                                 "type": "object"
@@ -520,7 +728,7 @@
                                     "ageRange",
                                     "distance",
                                     "interested_in",
-                                    "show_more"
+                                    "show_more_people"
                                 ],
                                 "properties": {
                                     "mode": {
@@ -539,7 +747,7 @@
                                         "type": "string",
                                         "example": "Male"
                                     },
-                                    "show_more": {
+                                    "show_more_people": {
                                         "type": "boolean",
                                         "example": "true"
                                     }
@@ -811,19 +1019,19 @@
                 "description": "User login",
                 "operationId": "SignIn",
                 "requestBody": {
-                    "description": "User login with email and password",
+                    "description": "User login with (email or mobile number) and password",
                     "required": true,
                     "content": {
                         "application/json": {
                             "schema": {
                                 "required": [
-                                    "email",
+                                    "username",
                                     "password"
                                 ],
                                 "properties": {
-                                    "email": {
+                                    "username": {
                                         "type": "string",
-                                        "example": "abc@test.com"
+                                        "example": "abc@test.com or <countrycode><mobilenumber>"
                                     },
                                     "password": {
                                         "type": "string",
