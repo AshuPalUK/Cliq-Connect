@@ -117,6 +117,28 @@
                 "summary": "Get list of connections",
                 "description": "Returns list of connections",
                 "operationId": "connections",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "page",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": "1"
+                    },
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "Number of records show on per page",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": "10"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Response",
@@ -639,6 +661,46 @@
                 "summary": "Get list of recommendations",
                 "description": "Returns list of recommendations",
                 "operationId": "viewRecommendations",
+                "parameters": [
+                    {
+                        "name": "user_lat",
+                        "in": "query",
+                        "description": "user latitude",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "user_long",
+                        "in": "query",
+                        "description": "user longitude",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": ""
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "page",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": "1"
+                    },
+                    {
+                        "name": "perPage",
+                        "in": "query",
+                        "description": "Number of records show on per page",
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "example": "10"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "Response",
