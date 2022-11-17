@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\User;
+use App\Repositories\UserMobileVerifyRepository;
 use App\Repositories\UserRepository;
+use Illuminate\Support\Facades\Auth;
 use Twilio\Rest\Client;
 
 class TwilioSMSService
@@ -58,9 +60,16 @@ class TwilioSMSService
             'from' => $this->twilio_caller_id,
             'body' => "Use Verification code $password for authentication"
         ];
+        $createData = [
+            'mobile' => $data['mobile'],
+            'otp_code' => $password,
+            'user_id' => Auth::user()->id,
+        ];
+        // dd($createData);
         $message = $this->twilio_client->messages->create($data['mobile'], $options);
+
         if ($message->sid) {
-            // store mobile number and code
+            app(UserMobileVerifyRepository::class)->create($createData);
         }
         return $message;
     }

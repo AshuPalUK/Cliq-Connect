@@ -29,11 +29,10 @@ class MatchResource extends JsonResource
             "age" => $this->age,
             "email_verified_at" => $this->email_verified_at,
             "isVerifiyMobile" => $this->isVerifiyMobile,
-            // "matchedInterest" => $this->interests ?? null,
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
             'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
-            'avatar' => AvatarResource::collection($this->getMedia('avatar')),
+            'avatar' => AvatarResource::collection($this->getMedia('avatar'))->first(),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
             'connectionStatus' => $this->connectionStatus
         ];

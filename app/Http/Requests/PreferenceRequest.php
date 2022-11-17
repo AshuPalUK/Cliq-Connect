@@ -28,7 +28,7 @@ class PreferenceRequest extends FormRequest
             'ageRange' => 'required',
             'distance' => 'required|numeric|max:100',
             'interested_in' => 'required',
-            'show_more' => 'required'
+            'show_more_people' => 'required'
         ];
     }
 }

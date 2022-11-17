@@ -60,7 +60,7 @@ class QuestionController extends ApiController
 
             return $this->sendResponse($data, 'Question list');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -105,7 +105,7 @@ class QuestionController extends ApiController
             $this->questionRepository->saveAnswers($questions);
             return $this->sendResponse(null, 'Answers added successfully.');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

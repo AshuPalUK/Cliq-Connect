@@ -4,20 +4,28 @@ namespace App\Repositories;
 
 use App\Models\{
     Question,
-    User
+    User,
+    UserPreference
 };
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class MatchRepository
 {
-    public function viewMatches()
+    public function viewMatches($request)
     {
+        $user_lat = $request['user_lat'] ?? null;
+        $user_long = $request['user_long'] ?? null;
         $user_id = Auth::user()->id;
+
+        if ($user_lat && $user_long) {
+            UserPreference::where('user_id', $user_id)->update(['current_lat' => $user_lat, 'current_long' => $user_long]);
+        }
+
         $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();
-        $showMorePeople = $user->preference->show_more;
+        $showMorePeople = $user->preference->show_more_people;
         $in = '(' . implode(',', $userInterestIds) . ')';
 
         $distanceRaw = DB::raw('( 111.045 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
@@ -48,7 +56,12 @@ class MatchRepository
             ->where('question_options.title', $user->preference->interested_in)
             ->where('user_preferences.mode', $user->preference->mode)
             ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
-            ->whereNot('user_connections.status', 'disconnect');
+            ->where(
+                function ($query) {
+                    $query->where('user_connections.status', '!=', 'disconnect');
+                    $query->orWhere('user_connections.status', null);
+                }
+            );
 
         if (!$showMorePeople) {
             $query = $query->havingRaw('distance <= ' . $user->preference->distance);
@@ -58,7 +71,20 @@ class MatchRepository
             $query = $query->havingRaw('interests >= 1');
         }
 
+        $request['totalRecord'] = $query->count();
+
+        $pagination = pagination($request);
+
+        $query = $query->offset($pagination['offset'])->limit($pagination['perPage']);
         $query = $query->get();
-        return $query;
+
+        $response = [
+            'data' => $query,
+            'totalPageCount' => $pagination['totalPageCount'],
+            'currentPage' => $pagination['page'],
+            'totalRecord' => $request['totalRecord']
+        ];
+
+        return $response;
     }
 }

@@ -24,6 +24,44 @@ class MatchController extends ApiController
      *  summary="Get list of recommendations",
      *  description="Returns list of recommendations",
      *  security={{ "api_key_security": {} }},
+     *  @OA\Parameter(
+     *      description="user latitude",
+     *      in="query",
+     *      name="user_lat",
+     *      example="",
+     *         @OA\Schema(
+     *             type="string"
+     *         )
+     *  ),
+     *  @OA\Parameter(
+     *      description="user longitude",
+     *      in="query",
+     *      name="user_long",
+     *      example="",
+     *         @OA\Schema(
+     *             type="string"
+     *         )
+     *  ),
+     *  @OA\Parameter(
+     *      description="page",
+     *      in="query",
+     *      name="page",
+     *      example="1",
+     *         @OA\Schema(
+     *             type="integer",
+     *             format="int64"
+     *         )
+     *  ),
+     *  @OA\Parameter(
+     *      description="Number of records show on per page",
+     *      in="query",
+     *      name="perPage",
+     *      example="10",
+     *         @OA\Schema(
+     *             type="integer",
+     *             format="int64"
+     *         )
+     *  ),
      *  @OA\Response(
      *       response=200,
      *       description="Response",
@@ -36,15 +74,19 @@ class MatchController extends ApiController
      *  )
      */
 
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $matches = $this->matchRepository->viewMatches();
-            $data = MatchResource::collection($matches);
+            $matches = $this->matchRepository->viewMatches($request->all());
 
-            return $this->sendResponse($data, 'View recommendations');
+            $response['totalRecord'] = $matches['totalRecord'];
+            $response['totalPageCount'] = $matches['totalPageCount'];
+            $response['currentPage'] = $matches['currentPage'];
+            $response['items'] = MatchResource::collection($matches['data']);
+
+            return $this->sendResponse($response, 'View recommendations');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

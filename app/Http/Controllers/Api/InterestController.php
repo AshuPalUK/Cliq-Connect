@@ -60,7 +60,7 @@ class InterestController extends ApiController
 
             return $this->sendResponse($data, 'Interest list');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -105,7 +105,7 @@ class InterestController extends ApiController
             $this->interestRepository->saveUserInterest($interests);
             return $this->sendResponse(null, 'Interest added successfully.');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

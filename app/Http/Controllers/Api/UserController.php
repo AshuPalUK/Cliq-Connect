@@ -110,7 +110,7 @@ class UserController extends ApiController
                 return $this->sendError($this->response['message']);
             }
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -141,7 +141,7 @@ class UserController extends ApiController
 
             return $this->sendResponse($data, 'User details');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -178,7 +178,7 @@ class UserController extends ApiController
             $response = $this->userRepository->updateUser($data);
             return $this->sendResponse($response, 'User updated successfully.');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 
@@ -221,7 +221,7 @@ class UserController extends ApiController
         }
     }
 
-    public function sendOTP(Request $request, TwilioSMSService $twilioSMSService)
+    public function sendCode(Request $request, TwilioSMSService $twilioSMSService)
     {
         try {
             $this->twilioSMSService = $twilioSMSService;

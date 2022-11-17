@@ -3,12 +3,20 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\DeletePhotoRequest;
 use App\Models\User;
+use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Exception;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class ImageController extends ApiController
 {
+    public function __construct(ImageRepository $imageRepository)
+    {
+        $this->imageRepository = $imageRepository;
+    }
 
     /**
      * @OA\Post(
@@ -129,7 +137,7 @@ class ImageController extends ApiController
     public function show()
     {
         $user = Auth::user();
-        $avatar = $user->getMedia('avatar');
+        $avatar = $user->getMedia('avatar')->first();
         return $this->sendResponse($avatar, "Success");
     }
 
@@ -155,7 +163,44 @@ class ImageController extends ApiController
     public function index()
     {
         $user = Auth::user();
-        $photos = $user->getMedia('photos');
+        $photos = $user->getMedia('photos')->toArray();
         return $this->sendResponse($photos, "Success");
+    }
+
+    /**
+     * @OA\Delete(
+     *  path="/user/profile/photos",
+     *  operationId="deletePhoto",
+     *  tags={"User"},
+     *  summary="Delete photo from gallery",
+     *  description="Delete photo",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      @OA\JsonContent(
+     *          required={"file_id"},
+     *          @OA\Property(property="file_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function delete(DeletePhotoRequest $request)
+    {
+        try {
+            $data = $this->imageRepository->deletePhoto($request);
+            return $this->sendResponse($data, 'Photo deleted successfully');
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
     }
 }

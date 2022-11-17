@@ -20,6 +20,6 @@ class UserPreference extends Model
         'current_lat',
         'current_long',
         'interested_in',
-        'show_more'
+        'show_more_people'
     ];
 }

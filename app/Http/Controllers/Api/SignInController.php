@@ -27,10 +27,10 @@ class SignInController extends ApiController
      *  description="User login",
      *  @OA\RequestBody(
      *      required=true,
-     *      description="User login with email and password",
+     *      description="User login with (email or mobile number) and password",
      *      @OA\JsonContent(
-     *          required={"email","password"},
-     *          @OA\Property(property="email", type="string", example="abc@test.com"),
+     *          required={"username","password"},
+     *          @OA\Property(property="username", type="string", example="abc@test.com or <countrycode><mobilenumber>"),
      *          @OA\Property(property="password", type="string", example="password"),
      *      )
      *  ),

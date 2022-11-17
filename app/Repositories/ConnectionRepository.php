@@ -2,10 +2,9 @@
 
 namespace App\Repositories;
 
-use App\Http\Resources\AvatarResource;
 use App\Models\{
-    User,
     UserConnection,
+    UserFavorite,
     UserPreference,
 };
 use Carbon\Carbon;
@@ -45,20 +44,38 @@ class ConnectionRepository
         return $response;
     }
 
-    public function connections()
+    public function connections($request)
     {
         $user_id = Auth::user()->id;
-        $connections = UserConnection::with('fromUser', 'toUser')->where(
-            function ($query) use ($user_id) {
-                $query->where(['from_user_id' => $user_id, 'status' => 'connect']);
-            }
-        )->orWhere(
-            function ($q) use ($user_id) {
-                $q->where(['to_user_id' => $user_id, 'status' => 'connect']);
-            }
-        )->get();
 
-        return $connections;
+        $connections = UserConnection::selectRaw("user_connections.*, (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END) AS connection_id, (select COUNT(user_favorites.id) from user_favorites where user_favorites.user_id=$user_id AND user_favorites.favorite_user_id=connection_id) AS is_favorite")
+            ->with(['fromUser', 'toUser'])->where(
+                function ($query) use ($user_id) {
+                    $query->where(['from_user_id' => $user_id, 'status' => 'connect']);
+                }
+            )->orWhere(
+                function ($q) use ($user_id) {
+                    $q->where(['to_user_id' => $user_id, 'status' => 'connect']);
+                }
+            )
+            ->orderBy('is_favorite', 'desc')
+            ->orderBy('accepted_at', 'desc');
+
+        $request['totalRecord'] = $connections->count();
+
+        $pagination = pagination($request);
+
+        $connections = $connections->offset($pagination['offset'])->limit($pagination['perPage']);
+        $connections = $connections->get();
+
+        $response = [
+            'data' => $connections,
+            'totalPageCount' => $pagination['totalPageCount'],
+            'currentPage' => $pagination['page'],
+            'totalRecord' => $request['totalRecord']
+        ];
+
+        return $response;
     }
 
     public function disconnectUser($request)
@@ -86,5 +103,27 @@ class ConnectionRepository
         }
 
         return $response;
+    }
+
+    public function addFavorite($request)
+    {
+        $user_id = Auth::user()->id;
+        $favorite_user_id = $request->user_id;
+
+        $check = UserFavorite::where(['user_id' => $user_id, 'favorite_user_id' => $favorite_user_id])->first();
+
+        if (!$check) {
+            UserFavorite::create([
+                'user_id' => $user_id,
+                'favorite_user_id' => $favorite_user_id
+            ]);
+
+            $message = "Favorite connection added successfully";
+        } else {
+            $check->delete();
+            $message = "Favorite connection deleted successfully";
+        }
+
+        return $message;
     }
 }

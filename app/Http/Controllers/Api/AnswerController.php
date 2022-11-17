@@ -44,7 +44,7 @@ class AnswerController extends ApiController
 
             return $this->sendResponse($data, 'User answers');
         } catch (Exception $exception) {
-            $this->sendError($exception->getMessage());
+            return $this->sendError($exception->getMessage());
         }
     }
 }

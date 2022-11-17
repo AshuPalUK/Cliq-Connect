@@ -70,6 +70,9 @@ Route::middleware('auth:api')->group(function () {
 
     //disconnect user
     Route::post('disconnect-user', [ConnectionController::class, 'disconnectUser']);
+
+    //add-favorite connection
+    Route::post('add-favorite', [ConnectionController::class, 'addFavorite']);
 });
 
 Route::group(
@@ -81,6 +84,7 @@ Route::group(
     function () {
         Route::post('/sendOTP', [UserController::class, 'create']);
         Route::post('/verify', [UserController::class, 'verify']);
+        Route::post('/sendCode', [UserController::class, 'sendCode']);
     }
 );
 Route::group(
@@ -95,5 +99,7 @@ Route::group(
         Route::get('profile/avatar', [ImageController::class, 'show'])->name('index');
         Route::post('profile/photos', [ImageController::class, 'store'])->name('store');
         Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
+        // Route::post('profile/delete-photo', [ImageController::class, 'deletePhoto'])->name('deletePhoto');
+        Route::delete('profile/photos', [ImageController::class, 'delete'])->name('delete');
     }
 );
