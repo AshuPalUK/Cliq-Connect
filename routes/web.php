@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ResetPasswordController;
 use Illuminate\Support\Facades\Auth;
@@ -19,8 +21,9 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
+
 // Auth::routes(['verify' => true]);
 // Route::middleware('auth')->group(function () {
 Route::get('email/verify/{id}', [VerificationController::class, 'verifyEmail'])->name('verification.verify');
@@ -28,3 +31,27 @@ Route::get('email/resend', [VerificationController::class, 'resend'])->name('ver
 // });
 Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
 Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+
+Auth::routes(['register' => false]);
+
+// Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+Route::group(
+    [
+        'prefix' => 'admin',
+        'as' => 'admin.',
+        'middleware' => ['auth', 'role:super-admin']
+    ],
+    function () {
+        Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+
+        Route::get('/profile', [AdminController::class, 'profile'])->name('profile');
+        Route::get('/profileEdit', [AdminController::class, 'profileEdit'])->name('profileEdit');
+        Route::post('/profileUpdate', [AdminController::class, 'profileUpdate'])->name('profileUpdate');
+
+        Route::get('/changePassword', [AdminController::class, 'changePassword'])->name('changePassword');
+        Route::post('/changePassword', [AdminController::class, 'changePasswordStore'])->name('changePasswordStore');
+
+        Route::resource('users', UserController::class);
+    }
+);

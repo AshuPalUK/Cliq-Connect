@@ -17,8 +17,21 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     use HasApiTokens, HasFactory, Notifiable, HasRoles, InteractsWithMedia;
 
     const ROLE_SUPER_ADMIN = 'super-admin';
-
     const ROLE_APP_USER = 'app-user';
+
+    const TRAIL_STATUS = 1;
+    const SUSPENDED_STATUS = 2;
+    const BLOCKED_STATUS = 3;
+    const ON_HOLD_STATUS = 4;
+    const ACTIVE_STATUS = 5;
+
+    const USER_STATUS = [
+        self::TRAIL_STATUS => 'Trial',
+        self::SUSPENDED_STATUS => 'Suspended',
+        self::BLOCKED_STATUS => 'Blocked',
+        self::ON_HOLD_STATUS => 'On-hold',
+        self::ACTIVE_STATUS => 'Active',
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -35,6 +48,7 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
         'age',
         'ndis_number',
         'email_verified_at',
+        'status'
     ];
 
     /**
@@ -61,12 +75,12 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
      *
      * @param $value
      */
-    public function setPasswordAttribute($value)
-    {
-        if (trim($value) != '') {
-            $this->attributes['password'] = Hash::make(trim($value));
-        }
-    }
+    // public function setPasswordAttribute($value)
+    // {
+    //     if (trim($value) != '') {
+    //         $this->attributes['password'] = Hash::make(trim($value));
+    //     }
+    // }
 
     public function preference()
     {
@@ -81,5 +95,10 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     public function answers()
     {
         return $this->hasMany(Answer::class);
+    }
+
+    public function getNameAttribute()
+    {
+        return ucfirst($this->first_name) . ' ' . ucfirst($this->last_name);
     }
 }
