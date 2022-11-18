@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UserRepository
 {
@@ -25,12 +26,9 @@ class UserRepository
     public function requestUser(array $data)
     {
         $years = isset($data['birthdate']) ? Carbon::parse($data['birthdate'])->age : null; // get age from the birthdate
-        // $years =  Carbon::parse($data['birthdate'])->age; // get age from the birthdate
-
         $data['age'] = $years;
+        $data['password'] = Hash::make($data['password']);
         $user = User::create($data);
-        // event(new Registered($user));
-        // Auth::login($user);
         $user->sendEmailVerificationNotification();
         return $user;
     }
