@@ -2,6 +2,10 @@
 
 @section('title', 'Users')
 
+@section('css')
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+@stop
+
 @section('content_header')
 @stop
 
@@ -40,36 +44,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="email">{{ Form::label('Email') }}</label>
-                        {!! Form::email('email', old('email') ? old('email') : $user->email, array('placeholder' => 'Email', 'class' => 'form-control')) !!}
-
-                        @error('email')
-                        <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="mobile">{{ Form::label('Mobile') }}</label>
-                        {!! Form::text('mobile', old('mobile') ? old('mobile') : $user->mobile, array('placeholder' => 'Mobile', 'class' => 'form-control')) !!}
-                        @error('mobile')
-                        <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
                         <label for="birthdate">{{ Form::label('Date of birth') }}</label>
-                        {!! Form::text('birthdate', date('Y-m-d', strtotime(old('birthdate') ? old('birthdate') : $user->birthdate)), array('placeholder' => 'Date of birth', 'class' => 'form-control')) !!}
+                        {!! Form::text('birthdate', date('m/d/Y', strtotime(old('birthdate') ? old('birthdate') : $user->birthdate)), array('placeholder' => 'Date of birth', 'class' => 'form-control')) !!}
 
                         @error('birthdate')
-                        <div class="text-danger">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    <div class="form-group">
-                        <label for="ndis_number">{{ Form::label('NDIS number') }}</label>
-                        {!! Form::text('ndis_number', old('ndis_number') ? old('ndis_number') : $user->ndis_number, array('placeholder' => 'NDIS number', 'class' => 'form-control')) !!}
-
-                        @error('ndis_number')
                         <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>
@@ -94,9 +72,19 @@
 </div>
 @stop
 
-@section('css')
-<link rel="stylesheet" href="/css/admin_custom.css">
-@stop
-
 @section('js')
+<script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+<script>
+    $(function() {
+        $('input[name="birthdate"]').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 1901,
+            maxYear: parseInt(moment().format('YYYY'), 10) - 18
+        });
+    });
+</script>
 @stop

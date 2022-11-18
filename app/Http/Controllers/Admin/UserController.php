@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\UserRepository;
 use Exception;
 use App\Models\User;
+use Carbon\Carbon;
 
 class UserController extends Controller
 {
@@ -112,6 +113,8 @@ class UserController extends Controller
     {
         try {
             $input = $request->all();
+            $input['birthdate'] = Carbon::createFromFormat('m/d/Y', $input['birthdate'])->format('Y-m-d');
+
             $this->userRepository->updateUser($input, $id);
 
             Session::flash('message', 'User updated successfully!');
