@@ -231,4 +231,19 @@ class UserController extends ApiController
             return $this->sendError($exception->getMessage());
         }
     }
+
+    public function verifyCode(Request $request, UserManager $userManager)
+    {
+        try {
+            $this->userManager = $userManager;
+            $this->response = $this->userManager->verifySMSCode($request->all());
+            if ($this->response['valid']) {
+                return $this->sendResponse($this->response['user'], $this->response['message']);
+            } else {
+                return $this->sendError($this->response['message']);
+            }
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
 }

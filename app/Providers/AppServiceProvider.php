@@ -17,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
         //
         if (config('app.env') === 'dev' || config('app.env') === 'prod') {
             URL::forceScheme('https');
-            $this->app['request']->server->set('HTTPS', true);
+            // $this->app['request']->server->set('HTTPS', true);
         }
     }
 
