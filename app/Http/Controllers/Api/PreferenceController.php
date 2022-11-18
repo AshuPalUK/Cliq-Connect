@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CliQModeRequest;
 use App\Http\Requests\LocationRequest;
 use Illuminate\Http\Request;
 use App\Repositories\PreferenceRepository;
@@ -63,8 +64,7 @@ class PreferenceController extends ApiController
      *      required=true,
      *      description="User Preference",
      *      @OA\JsonContent(
-     *          required={"mode", "ageRange", "distance", "interested_in", "show_more_people"},
-     *          @OA\Property(property="mode", type="string", example="friendship"),
+     *          required={"ageRange", "distance", "interested_in", "show_more_people"},
      *          @OA\Property(property="ageRange", type="string", example="18-30"),
      *          @OA\Property(property="distance", type="string", example="20"),
      *          @OA\Property(property="interested_in", type="string", example="Male"),
@@ -87,20 +87,10 @@ class PreferenceController extends ApiController
     {
         try {
             $explodeAgeRange = explode('-', $request['ageRange']);
-            $minAge = $explodeAgeRange[0];
-            $maxAge = $explodeAgeRange[1];
 
-            $data = [
-                'user_id' => Auth::user()->id,
-                'mode' => $request['mode'],
-                'min_age' => $minAge,
-                'max_age' => $maxAge,
-                'distance' => $request['distance'],
-                'current_lat' => $request['current_lat'],
-                'current_long' => $request['current_long'],
-                'interested_in' => $request['interested_in'],
-                'show_more_people' => $request['show_more_people']
-            ];
+            $data = $request->all();
+            $data['min_age'] = $explodeAgeRange[0];
+            $data['max_age'] = $explodeAgeRange[1];
 
             $this->preferenceRepository->saveCliqMode($data);
             return $this->sendResponse(null, 'CliQ-mode added successfully.');
@@ -181,6 +171,44 @@ class PreferenceController extends ApiController
 
             $this->preferenceRepository->saveLocation($data);
             return $this->sendResponse(null, 'Location added successfully.');
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
+
+    /**
+     * @OA\Post(
+     *  path="/save-cliQ-mode",
+     *  operationId="saveCliQMode",
+     *  tags={"CliQ mode"},
+     *  summary="Save user cliQ mode",
+     *  description="Save user cliQ mode",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="User cliQ mode",
+     *      @OA\JsonContent(
+     *          required={"mode"},
+     *          @OA\Property(property="mode", type="string", example="friendship")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function saveCliQMode(CliQModeRequest $request)
+    {
+        try {
+            $this->preferenceRepository->saveCliqMode($request->all());
+            return $this->sendResponse(null, 'CliQ-mode added successfully.');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

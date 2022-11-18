@@ -50,6 +50,7 @@ Route::middleware('auth:api')->group(function () {
 
     //User preference
     Route::get('user-preference', [PreferenceController::class, 'index']);
+    Route::post('save-cliQ-mode', [PreferenceController::class, 'saveCliQMode']);
     Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
 
     //recommendations

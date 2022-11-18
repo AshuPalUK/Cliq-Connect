@@ -24,7 +24,6 @@ class PreferenceRequest extends FormRequest
     public function rules()
     {
         return [
-            'mode' => 'required',
             'ageRange' => 'required',
             'distance' => 'required|numeric|max:100',
             'interested_in' => 'required',
