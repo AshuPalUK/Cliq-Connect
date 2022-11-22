@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\{
+    User,
     UserConnection,
     UserFavorite,
     UserPreference,
@@ -47,9 +48,12 @@ class ConnectionRepository
     public function connections($request)
     {
         $user_id = Auth::user()->id;
+        $blokedStatus = User::BLOCKED_STATUS;
 
         $connections = UserConnection::selectRaw("user_connections.*, (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END) AS connection_id, (select COUNT(user_favorites.id) from user_favorites where user_favorites.user_id=$user_id AND user_favorites.favorite_user_id=connection_id) AS is_favorite")
-            ->with(['fromUser', 'toUser'])->where(
+            ->with(['fromUser', 'toUser'])
+            ->whereRAW("(select status from users where users.id = (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END)) != $blokedStatus")
+            ->where(
                 function ($query) use ($user_id) {
                     $query->where(['from_user_id' => $user_id, 'status' => 'connect']);
                 }

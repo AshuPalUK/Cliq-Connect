@@ -54,7 +54,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('save-user-preference', [PreferenceController::class, 'saveUserPreference']);
 
     //recommendations
-    Route::get('view-recommendations', [MatchController::class, 'index']);
+    Route::get('view-recommendations', [MatchController::class, 'index'])->middleware('check_lat_long');
 
     //location
     Route::get('location', [PreferenceController::class, 'location']);

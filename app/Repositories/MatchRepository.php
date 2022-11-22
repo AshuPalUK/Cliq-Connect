@@ -58,8 +58,14 @@ class MatchRepository
             ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
             ->where(
                 function ($query) {
-                    $query->where('user_connections.status', '!=', 'disconnect');
+                    $query->whereNot('user_connections.status', 'disconnect');
                     $query->orWhere('user_connections.status', null);
+                }
+            )
+            ->where(
+                function ($query) {
+                    $query->whereNot('users.status', User::BLOCKED_STATUS);
+                    $query->orWhere('users.status', null);
                 }
             );
 

@@ -49,7 +49,7 @@ class LoginController extends Controller
             'password' => 'required',
         ]);
 
-        $remember_me = $request->has('remember') ? true : false;
+        $remember_me = $request->has('remember');
 
         $credentials = $request->only('email', 'password');
         $user = User::with('roles')->where('email', $request->email)->first();

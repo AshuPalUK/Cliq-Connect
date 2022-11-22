@@ -9,6 +9,7 @@
 If you use a version control system like git to manage your project for development, calling git push ... will push a copy of your project to wherever it is going, but will not include your .env file. Therefore, if someone clones your project using git clone ... they will have to manually enter key:generate for their app to function correctly.
 
 #php artisan key:generate
+
 ## Create Database and Configure your database in .env file
 
 copy the .env.example and rename the name with .env
@@ -26,8 +27,6 @@ DB_PASSWORD=<Password>
 
 #php artisan migrate
 
-
-
 ## Once all table is created add super admin to user table using seeder command.
 
 execute specific seeder class which you have created.
@@ -35,14 +34,14 @@ execute specific seeder class which you have created.
 #php artisan db:seed --class=SuperAdminSeeder
 #php artisan db:seed --class=QuestionSeeder
 #php artisan db:seed --class=InterestSeeder
-or 
+or
 #php artisan db:seed ( which will be execute all seederclass)
-
 
 ## execute passport:install command. this command will create the encryption keys needed to generate secure access tokens.(allowed authenticated user's token).
 
 #php artisan passport:install
 #php artisan passport:install --force
+
 ## When deploying Passport to your application's servers for the first time, you will likely need to run the passport:keys command.(generates the encryption keys Passport needs in order to generate access tokens).
 
 #php artisan passport:keys
@@ -65,6 +64,7 @@ TWILIO_CALLER_ID={CallerID}
 TWILIO_VERIFY_SID={VerifyID} # which is need to be create service in twilio.com
 
 ## Mail Configurattion in .env file.
+
 MAIL_MAILER=smtp
 MAIL_HOST={MAIL_HOST}
 MAIL_PORT={MAIL_PORT}
@@ -73,3 +73,11 @@ MAIL_PASSWORD={Password}
 MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS="{FROM_EMAIL_ADDRESS}"
 MAIL_FROM_NAME="${APP_NAME}"
+
+## Cliq-connect admin
+
+## Install NPM & Node for AdminLTE theme packages
+
+1. Install NPM & Node
+2. Execute npm install
+3. Execute npm run dev/prod based on the environment

@@ -7,6 +7,7 @@ use App\Http\Resources\UserInterestResource;
 use App\Http\Resources\PreferenceResource;
 use App\Http\Resources\AvatarResource;
 use App\Http\Resources\QuestionAnswerResource;
+use App\Models\User;
 
 class MatchResource extends JsonResource
 {
@@ -29,6 +30,7 @@ class MatchResource extends JsonResource
             "age" => $this->age,
             "email_verified_at" => $this->email_verified_at,
             "isVerifiyMobile" => $this->isVerifiyMobile,
+            "status" => $this->status != null ? User::USER_STATUS[$this->status] : $this->status,
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
             'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
