@@ -41,6 +41,12 @@ class UserManager
     public function verifySMSCode(array $data)
     {
         $this->userMobileVerifyRepository = new UserMobileVerifyRepository;
+        $isOTPExpired = $this->userMobileVerifyRepository->isOTPCodeExpired($data);
+        if ($isOTPExpired) {
+            $this->response['valid'] = false;
+            $this->response['message'] = "OTP Code is expired";
+            return $this->response;
+        }
         $userMobileVerify = $this->userMobileVerifyRepository->verifySMSCode($data);
         if (!$userMobileVerify) {
             $this->response['valid'] = false;

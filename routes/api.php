@@ -86,6 +86,7 @@ Route::group(
         Route::post('/sendOTP', [UserController::class, 'create']);
         Route::post('/verify', [UserController::class, 'verify']);
         Route::post('/sendCode', [UserController::class, 'sendCode']);
+        Route::post('/verifyCode', [UserController::class, 'verifyCode']);
     }
 );
 Route::group(

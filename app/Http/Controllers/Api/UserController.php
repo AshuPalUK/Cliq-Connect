@@ -223,10 +223,16 @@ class UserController extends ApiController
 
     public function sendCode(Request $request, TwilioSMSService $twilioSMSService)
     {
+
         try {
-            $this->twilioSMSService = $twilioSMSService;
-            $this->response = $this->twilioSMSService->sendMessage($request->all());
-            return $this->sendResponse($this->response, "Verification Code Sent");
+            $isNotExist = $this->userRepository->isMobileNumberExist($request->all());
+            if ($isNotExist) {
+                $this->twilioSMSService = $twilioSMSService;
+                $this->response = $this->twilioSMSService->sendMessage($request->all());
+                return $this->sendResponse($this->response, "Verification Code Sent");
+            } else {
+                return $this->sendError("Phone number is exist", $request->all());
+            }
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }
