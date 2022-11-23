@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Session;
+use App\Models\User;
 
 class ResetPasswordController extends Controller
 {
@@ -27,4 +30,19 @@ class ResetPasswordController extends Controller
      * @var string
      */
     protected $redirectTo = RouteServiceProvider::HOME;
+
+    public function redirectPath()
+    {
+        $token = request()->token;
+        $email = request()->email;
+        $roles = Auth::user()->roles->pluck('name')->toArray();
+
+        if (Auth::user() && !empty($roles) && in_array(User::ROLE_SUPER_ADMIN, $roles)) {
+            return $this->redirectTo;
+        }
+
+        Auth::logout();
+        Session::flash('success', 'Password reset successfully!');
+        return 'password/reset/' . $token . '?email=' . $email;
+    }
 }

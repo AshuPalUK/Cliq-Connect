@@ -59,7 +59,7 @@ class LoginController extends Controller
             return redirect()->back()->withErrors(['email' => ['Opps! You have entered invalid credentials']]);
         }
 
-        if ($user && !empty($user->roles) && !in_array('super-admin', $roles_array)) {
+        if ($user && !empty($user->roles) && !in_array(User::ROLE_SUPER_ADMIN, $roles_array)) {
             return redirect()->back()->withErrors(['email' => ['Invalid user']]);
         }
 
