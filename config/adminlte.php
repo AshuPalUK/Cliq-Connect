@@ -64,12 +64,11 @@ return [
     */
 
     'logo' => '.',
-    'logo_img' => asset('images/logo1.png'),
+    'logo_img' => '/images/logo1.png',
     'logo_img_class' => 'elevation-3 brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
     'logo_img_alt' => 'Logo',
-    // 'width'
 
     /*
     |--------------------------------------------------------------------------
@@ -87,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => true,
         'img' => [
-            'path' => asset('images/logo.png'),
+            'path' => 'images/logo.png',
             'alt' => 'Logo',
             'class' => '',
             // 'width' => 50,
