@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use Illuminate\Support\Carbon;
 use App\Models\UserMobileVerify;
 
 class UserMobileVerifyRepository
@@ -15,5 +16,10 @@ class UserMobileVerifyRepository
     {
         $userMobileVerify = UserMobileVerify::where('otp_code', $data['otp_code'])->where('mobile', $data['mobile'])->first();
         return $userMobileVerify;
+    }
+    public function isOTPCodeExpired(array $data)
+    {
+        $userVerify = UserMobileVerify::where('mobile', $data['mobile'])->first();
+        return $userVerify->created_at->diffInSeconds(Carbon::now()) > 300 ? true : false;
     }
 }

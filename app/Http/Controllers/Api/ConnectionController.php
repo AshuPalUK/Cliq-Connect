@@ -48,6 +48,7 @@ class ConnectionController extends ApiController
 
     public function connectRequest(ConnectionRequest $request)
     {
+        // User Connect Request
         try {
             $data = [
                 "from_user_id" => Auth::user()->id,
@@ -105,6 +106,7 @@ class ConnectionController extends ApiController
 
     public function connections(Request $request)
     {
+        // get user connections
         try {
             $connections = $this->connectionRepository->connections($request->all());
 

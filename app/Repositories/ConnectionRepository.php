@@ -15,6 +15,7 @@ class ConnectionRepository
 {
     public function connectRequest($data)
     {
+        // User Connection request
         $check = UserConnection::where(
             function ($query) use ($data) {
                 $query->where(['from_user_id' => $data['from_user_id'], 'to_user_id' => $data['to_user_id']]);
@@ -35,10 +36,14 @@ class ConnectionRepository
                 'user_prefercne_id' => $userPreferenceId
             ]);
         } else {
-            $check->status = "connect";
-            $check->accepted_at = Carbon::now();
-            $check->save();
+            if ($data['from_user_id'] != $check->from_user_id) {
 
+                $check->status = "connect";
+
+                $check->accepted_at = Carbon::now();
+
+                $check->save();
+            }
             $response = $check;
         }
 
@@ -47,6 +52,7 @@ class ConnectionRepository
 
     public function connections($request)
     {
+        // get user connections
         $user_id = Auth::user()->id;
         $blokedStatus = User::BLOCKED_STATUS;
 
