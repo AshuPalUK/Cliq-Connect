@@ -2,7 +2,7 @@
 #nginx public folder
 echo "Copying custom default.conf over to /etc/nginx/sites-available/default.conf"
 
-NGINX_CONF=/home/site/wwwroot/default.conf
+NGINX_CONF=/home/site/wwwroot/build/default.conf
 
 if [ -f "$NGINX_CONF" ]; then
     cp /home/site/wwwroot/build/default.conf /etc/nginx/sites-available/default
