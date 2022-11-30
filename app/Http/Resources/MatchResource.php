@@ -36,7 +36,8 @@ class MatchResource extends JsonResource
             'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
             'avatar' => AvatarResource::collection($this->getMedia('avatar'))->first(),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
-            'connectionStatus' => $this->connectionStatus
+            'connectionStatus' => $this->connectionStatus,
+            'term_conditions' => $this->term_conditions
         ];
     }
 }

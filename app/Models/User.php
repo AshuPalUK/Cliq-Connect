@@ -50,7 +50,8 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
         'age',
         'ndis_number',
         'email_verified_at',
-        'status'
+        'status',
+        'term_conditions',
     ];
 
     protected $dates = ['deleted_at'];

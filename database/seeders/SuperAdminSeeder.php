@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
 class SuperAdminSeeder extends Seeder
@@ -34,8 +36,9 @@ class SuperAdminSeeder extends Seeder
                     'first_name' => 'Cliq',
                     'last_name' => 'Admin',
                     'email' => 'admin@cliq.com',
-                    'password' => 'Rspl123#',
+                    'password' => Hash::make('Rspl123#'),
                     'remember_token' => Str::random(60),
+                    'email_verified_at' => Carbon::now(),
                 ]
             );
         }
