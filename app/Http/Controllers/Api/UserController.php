@@ -156,7 +156,7 @@ class UserController extends ApiController
      *  @OA\RequestBody(
      *      @OA\JsonContent(
      *          required={"mobile"},
-     *          @OA\Property(property="ndis_number", type="number")
+     *          @OA\Property(property="ndis_number", type="number"),
      *          @OA\Property(property="term_conditions", type="boolean")
      *      )
      *  ),
