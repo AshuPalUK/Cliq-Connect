@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'logo' => '.',
+    'logo' => '',
     'logo_img' => '/images/logo1.png',
     'logo_img_class' => 'elevation-3 brand-image',
     'logo_img_xl' => null,
@@ -86,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => true,
         'img' => [
-            'path' => 'images/logo.png',
+            'path' => 'images/logo1.png',
             'alt' => 'Logo',
             'class' => '',
             // 'width' => 50,
