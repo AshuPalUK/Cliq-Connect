@@ -8,6 +8,7 @@ use App\Http\Requests\AdminProfileRequest;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\AdminRepository;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -55,6 +56,11 @@ class AdminController extends Controller
     {
         try {
             $this->adminRepository->profileUpdate($request->all());
+
+            if ($request->email != Auth::user()->email) {
+                $msg = 'Email verification link has been sent to your email address. Please verify!';
+                return redirect('login')->with([Auth::logout(), 'success' => $msg]);
+            }
 
             Session::flash('message', 'Profile updated successfully!');
             Session::flash('alert-class', 'alert-success');

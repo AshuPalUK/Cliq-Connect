@@ -25,8 +25,6 @@ class AdminRepository
 
             $user = User::find(Auth::user()->id);
             $user->sendEmailVerificationNotification();
-
-            Auth::logout();
         }
         return true;
     }

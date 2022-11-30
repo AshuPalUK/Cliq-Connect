@@ -16,21 +16,25 @@ class VerificationController extends Controller
         // $this->middleware('throttle:6,1')->only('verify', 'resend');
     }
 
-    public function verifyEmail($user_id, Request $request)
+    public function verifyEmail(Request $request)
     {
         $hasValidSig = $request->hasValidSignature();
-        $user = User::findOrFail($user_id);
+        $user = User::findOrFail($request->id);
 
         if ($hasValidSig && !$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
             event(new Verified($request->user()));
         }
         $verified = $user->hasVerifiedEmail();
-
         $roles = $user->roles->pluck('name')->toArray();
 
         if ($user && !empty($roles) && in_array(User::ROLE_SUPER_ADMIN, $roles)) {
-            return redirect()->route('login')->with('message', "Email is verified, try to login");
+            if ($verified) {
+                $msg = 'Email is verified, try to login';
+                return redirect('login')->with('success', $msg);
+            } else {
+                return view("mails.verifyEmail", compact(['user', 'verified', 'hasValidSig']));
+            }
         }
 
         return view("mails.verifyEmail", compact(['user', 'verified', 'hasValidSig']));
