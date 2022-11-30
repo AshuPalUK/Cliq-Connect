@@ -1,0 +1,65 @@
+# PHP as Linux Web App on Azure
+# Build, package and deploy your PHP project to Azure Linux Web App.
+# Add steps that run tests and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/php
+
+trigger:
+  branches:
+    include:
+    - Code/Mobile_Development
+
+variables:
+  # Azure Resource Manager connection created during pipeline creation
+  azureSubscription: 'fe5b6e08-3e87-4a6f-a6a1-8819707d7307'
+
+  # Web app name
+  webAppName: 'devcliq'
+
+  # Agent VM image name
+  vmImageName: 'ubuntu-latest'
+
+  # Environment name
+  environmentName: 'devcliq'
+
+  # Root folder under which your composer.json file is available.
+  rootFolder: $(System.DefaultWorkingDirectory)
+
+resources:
+  repositories:
+  - repository: self
+    type: git
+    ref: refs/heads/Code/Backend_Development
+jobs:
+- job: build
+  displayName: Agent job 1
+  pool:
+    vmImage: ubuntu-latest
+  steps:
+  - checkout: self
+    fetchDepth: 1
+  - task: Bash@3
+    displayName: Bash Script
+    inputs:
+      targetType: inline
+      script: >
+        # Write your commands here
+
+
+        echo 'Hello world'
+
+        ls $(Build.BinariesDirectory)
+  - task: ArchiveFiles@2
+    displayName: Archive $(System.DefaultWorkingDirectory)
+    inputs:
+      rootFolderOrFile: $(System.DefaultWorkingDirectory)
+      includeRootFolder: false
+      archiveFile: $(Build.ArtifactStagingDirectory)/build/$(Build.BuildId).zip
+  - task: AzureWebApp@1
+    displayName: 'Azure Web App Deploy: devcliq'
+    inputs:
+      azureSubscription: ac374e55-342f-4145-a44a-b737c2f97291
+      appType: webAppLinux
+      appName: devcliq
+      package: $(Build.ArtifactStagingDirectory)/build/*.zip
+      runtimeStack: PHP|8.1
+      startUpCommand: /home/startup.sh
