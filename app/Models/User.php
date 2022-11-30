@@ -11,10 +11,12 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Spatie\MediaLibrary\HasMedia;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable implements MustVerifyEmail, HasMedia
 {
     use HasApiTokens, HasFactory, Notifiable, HasRoles, InteractsWithMedia;
+    use SoftDeletes;
 
     const ROLE_SUPER_ADMIN = 'super-admin';
     const ROLE_APP_USER = 'app-user';
@@ -50,6 +52,8 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
         'email_verified_at',
         'status'
     ];
+
+    protected $dates = ['deleted_at'];
 
     /**
      * The attributes that should be hidden for serialization.

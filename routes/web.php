@@ -28,7 +28,7 @@ Route::get('/', function () {
 // Auth::routes(['verify' => true]);
 // Route::middleware('auth')->group(function () {
 Route::get('email/verify/{id}', [VerificationController::class, 'verifyEmail'])->name('verification.verify');
-Route::get('email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
+Route::post('email/resend', [VerificationController::class, 'resend'])->name('verification.resend');
 // });
 // Route::post('password/reset', [ResetPasswordController::class, 'resetPassword'])->name('password.update');
 // Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetPasswordForm'])->name('password.reset');

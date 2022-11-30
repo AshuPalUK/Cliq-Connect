@@ -7,6 +7,9 @@
 @section('auth_header', __('adminlte::adminlte.login_message'))
 
 @section('auth_body')
+@if(Session::has('adminEmailVerifyMsg'))
+<p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('adminEmailVerifyMsg') }}</p>
+@endif
 <form method="POST" action="{{ route('login') }}">
     @csrf
 

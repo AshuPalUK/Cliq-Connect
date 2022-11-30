@@ -63,6 +63,10 @@ class LoginController extends Controller
             return redirect()->back()->withErrors(['email' => ['Invalid user']]);
         }
 
+        if ($user && !$user->hasVerifiedEmail()) {
+            return redirect()->back()->withErrors(['email' => ['Please verify your email address by clicking the link in the email sent.']]);
+        }
+
         if (!Hash::check($request->password, $user->password)) {
             return redirect()->back()->withErrors(['email' => ['Opps! You have entered invalid credentials']]);
         }

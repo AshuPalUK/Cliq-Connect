@@ -19,6 +19,15 @@ class AdminRepository
     public function profileUpdate($request)
     {
         User::find(Auth::user()->id)->update($request);
+
+        if ($request['email'] != Auth::user()->email) {
+            User::find(Auth::user()->id)->update(['email_verified_at' => null]);
+
+            $user = User::find(Auth::user()->id);
+            $user->sendEmailVerificationNotification();
+
+            Auth::logout();
+        }
         return true;
     }
 }

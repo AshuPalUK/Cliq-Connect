@@ -7,6 +7,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Auth\Events\Registered;
 
 class UserRepository
 {
@@ -29,7 +30,7 @@ class UserRepository
         $data['age'] = $years;
         $data['password'] = Hash::make($data['password']);
         $user = User::create($data);
-        $user->sendEmailVerificationNotification();
+        event(new Registered($user));
         return $user;
     }
 

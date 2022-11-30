@@ -18,6 +18,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Status</th>
+            <th>Created At</th>
             <th>Action</th>
         </tr>
     </thead>
@@ -28,9 +29,15 @@
             <td>{{ $user->first_name . " " . $user->last_name }}</td>
             <td>{{ $user->email }}</td>
             <td>{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</td>
+            <td>{{ $user->created_at->format('d-m-Y') }}</td>
             <td>
-                <a class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</a>
-                <a class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</a>
+                <button class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</button>
+                <button class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</button>
+
+                {!! Form::open(array('route' => ['admin.users.destroy', $user->id],'method'=>'DELETE')) !!}
+                @csrf
+                <button type="submit" class="btn btn-danger">Delete</button>
+                {!! Form::close() !!}
             </td>
         </tr>
         @endforeach

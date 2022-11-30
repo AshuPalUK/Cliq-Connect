@@ -15,36 +15,40 @@ class VerificationController extends Controller
         // $this->middleware('signed')->only('verify');
         // $this->middleware('throttle:6,1')->only('verify', 'resend');
     }
+
     public function verifyEmail($user_id, Request $request)
     {
-
-        $linkexpired = $request->hasValidSignature();
-        // if (!$linkexpired) {
-        //     return view("mails.verifyEmail", compact('linkexpired'));
-        //     // return response()->json(["msg" => "Invalid/Expired url provided."], 401);
-        // }
-
+        $hasValidSig = $request->hasValidSignature();
         $user = User::findOrFail($user_id);
 
-        if (!$user->hasVerifiedEmail()) {
+        if ($hasValidSig && !$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
             event(new Verified($request->user()));
         }
         $verified = $user->hasVerifiedEmail();
-        return view("mails.verifyEmail", compact(['user', 'verified', 'linkexpired']));
+
+        $roles = $user->roles->pluck('name')->toArray();
+
+        if ($user && !empty($roles) && in_array(User::ROLE_SUPER_ADMIN, $roles)) {
+            return redirect()->route('login')->with('message', "Email is verified, try to login");
+        }
+
+        return view("mails.verifyEmail", compact(['user', 'verified', 'hasValidSig']));
 
         // return redirect($this->redirectPath())->with('verified', true);
         // return redirect()->away('app://open'); // The deep link
         // return $this->sendResponse($user->email, "User email is verified.Please open mobile app and login");
     }
-    public function resend()
+    public function resend(Request $request)
     {
-        if (auth()->user()->hasVerifiedEmail()) {
-            return response()->json(["msg" => "Email already verified."], 400);
+        $user = User::findOrFail($request->id);
+
+        if ($user->hasVerifiedEmail()) {
+            return redirect()->back()->with('verifyMessage', "Email already verified.");
         }
 
-        auth()->user()->sendEmailVerificationNotification();
+        $user->sendEmailVerificationNotification();
 
-        return response()->json(["msg" => "Email verification link sent on your email id"]);
+        return redirect()->back()->with('verifyMessage', "A fresh verification link has been sent to your email address.");
     }
 }
