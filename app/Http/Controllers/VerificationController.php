@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -18,7 +19,9 @@ class VerificationController extends Controller
 
     public function verifyEmail(Request $request)
     {
-        $hasValidSig = $request->hasValidSignature();
+        $current_time = strtotime(date("Y-m-d H:i:s"));
+        $hasValidSig = $request->expires >= $current_time ? true : false;
+
         $user = User::findOrFail($request->id);
 
         if ($hasValidSig && !$user->hasVerifiedEmail()) {
