@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Resources\LoginResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Repositories\UserRepository;
@@ -77,7 +78,7 @@ class SignInController extends ApiController
                 throw new \Exception('Error in Login');
             }
             $success['token'] = $user->createToken('authToken')->accessToken;
-            $success['user_detail'] = $user;
+            $success['user_detail'] = new LoginResource($user);
             return $this->sendResponse($success, 'Successfully Login');
         } catch (ValidationException $error) {
             return $this->sendError($error->getMessage(), $error, 500);
