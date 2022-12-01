@@ -20,8 +20,7 @@ class VerificationController extends Controller
     {
         $hasValidSig = $request->hasValidSignature();
         $user = User::findOrFail($request->id);
-        echo "Expire=" . $hasValidSig;
-        exit;
+
         if ($hasValidSig && !$user->hasVerifiedEmail()) {
             $user->markEmailAsVerified();
             event(new Verified($request->user()));
