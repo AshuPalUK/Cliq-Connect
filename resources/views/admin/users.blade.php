@@ -31,8 +31,8 @@
             <td>{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</td>
             <td>{{ $user->created_at->format('d-m-Y') }}</td>
             <td>
-                <button class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</button>
-                <button class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</button>
+                <a class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</a>
+                <a class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</a>
 
                 {!! Form::open(array('route' => ['admin.users.destroy', $user->id],'method'=>'DELETE')) !!}
                 @csrf
