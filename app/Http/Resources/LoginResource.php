@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use App\Models\User;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Carbon\Carbon;
 
 class LoginResource extends JsonResource
 {
@@ -15,6 +16,9 @@ class LoginResource extends JsonResource
      */
     public function toArray($request)
     {
+        $expire_trail_date = $this->created_at->addDays(10);
+        $is_trail_valid = $expire_trail_date >= Carbon::now() ? true : false;
+
         return [
             "id" => $this->id,
             "first_name" => $this->first_name,
@@ -26,11 +30,12 @@ class LoginResource extends JsonResource
             "age" => $this->age,
             "email_verified_at" => $this->email_verified_at,
             "isVerifiyMobile" => $this->isVerifiyMobile,
-            "status" => $this->status != null ? User::USER_STATUS[$this->status] : $this->status,
+            "status" => User::USER_STATUS[$this->status],
             'term_conditions' => $this->term_conditions,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
             'deleted_at' => $this->deleted_at,
+            'is_trail_valid' => $is_trail_valid,
         ];
     }
 }

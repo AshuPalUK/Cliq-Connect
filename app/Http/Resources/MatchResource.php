@@ -8,6 +8,7 @@ use App\Http\Resources\PreferenceResource;
 use App\Http\Resources\AvatarResource;
 use App\Http\Resources\QuestionAnswerResource;
 use App\Models\User;
+use Carbon\Carbon;
 
 class MatchResource extends JsonResource
 {
@@ -19,6 +20,9 @@ class MatchResource extends JsonResource
      */
     public function toArray($request)
     {
+        $expire_trail_date = $this->created_at->addDays(10);
+        $is_trail_valid = $expire_trail_date >= Carbon::now() ? true : false;
+
         return [
             "id" => $this->id,
             "first_name" => $this->first_name,
@@ -30,14 +34,15 @@ class MatchResource extends JsonResource
             "age" => $this->age,
             "email_verified_at" => $this->email_verified_at,
             "isVerifiyMobile" => $this->isVerifiyMobile,
-            "status" => $this->status != null ? User::USER_STATUS[$this->status] : $this->status,
+            "status" => User::USER_STATUS[$this->status],
             'userInterest' => UserInterestResource::collection($this->userInterest),
             'preference' => new PreferenceResource($this->preference),
             'questionsAnswer' => QuestionAnswerResource::collection($this->answers),
             'avatar' => AvatarResource::collection($this->getMedia('avatar'))->first(),
             'photos' => AvatarResource::collection($this->getMedia('photos')),
             'connectionStatus' => $this->connectionStatus,
-            'term_conditions' => $this->term_conditions
+            'term_conditions' => $this->term_conditions,
+            'is_trail_valid' => $is_trail_valid,
         ];
     }
 }

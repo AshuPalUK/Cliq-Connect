@@ -39,23 +39,32 @@ class MatchRepository
 
         $query = User::selectRaw("users.*, user_connections.status as connectionStatus, {$distanceRaw} AS distance, {$interestRaw} AS interests")
             ->with('userInterest.interest', 'preference', 'answers.question')
-            ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id')
-            ->leftjoin('answers', 'answers.user_id', 'users.id')
-            ->leftjoin('question_options', 'question_options.id', 'answers.answer_id')
-            ->leftjoin('user_connections', function ($join) use ($user_id) {
-                $join->on(function ($query) use ($user_id) {
-                    $query->on('user_connections.to_user_id', '=', 'users.id');
-                    $query->on('user_connections.from_user_id', DB::raw($user_id));
-                });
-                $join->orOn(function ($q) use ($user_id) {
-                    $q->on('user_connections.from_user_id', '=', 'users.id');
-                    $q->on('user_connections.to_user_id', DB::raw($user_id));
-                });
-            })
-            ->where('answers.question_id', $genderQuestionId)
-            ->where('question_options.title', $user->preference->interested_in)
-            ->where('user_preferences.mode', $user->preference->mode)
+            ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id');
+
+        if ($user->preference->interested_in != 'Everyone') {
+            $query = $query->leftjoin('answers', 'answers.user_id', 'users.id')
+                ->leftjoin('question_options', 'question_options.id', 'answers.answer_id');
+        }
+
+        $query = $query->leftjoin('user_connections', function ($join) use ($user_id) {
+            $join->on(function ($query) use ($user_id) {
+                $query->on('user_connections.to_user_id', '=', 'users.id');
+                $query->on('user_connections.from_user_id', DB::raw($user_id));
+            });
+            $join->orOn(function ($q) use ($user_id) {
+                $q->on('user_connections.from_user_id', '=', 'users.id');
+                $q->on('user_connections.to_user_id', DB::raw($user_id));
+            });
+        });
+
+        if ($user->preference->interested_in != 'Everyone') {
+            $query = $query->where('answers.question_id', $genderQuestionId)
+                ->where('question_options.title', $user->preference->interested_in);
+        }
+
+        $query = $query->where('user_preferences.mode', $user->preference->mode)
             ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
+            ->whereNot('users.id', $user_id)
             ->where(
                 function ($query) {
                     $query->whereNot('user_connections.status', 'disconnect');

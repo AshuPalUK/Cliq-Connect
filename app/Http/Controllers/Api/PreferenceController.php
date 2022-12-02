@@ -92,6 +92,10 @@ class PreferenceController extends ApiController
             $data['min_age'] = $explodeAgeRange[0];
             $data['max_age'] = $explodeAgeRange[1];
 
+            if ($data['min_age'] < 18 || $data['max_age'] > 70) {
+                return $this->sendError("Age should be between 18 to 70");
+            }
+
             $this->preferenceRepository->saveCliqMode($data);
             return $this->sendResponse(null, 'CliQ-mode added successfully.');
         } catch (Exception $exception) {
