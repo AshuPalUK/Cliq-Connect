@@ -51,10 +51,8 @@ class ImageController extends ApiController
 
     public function create(Request $request)
     {
-
         $user = Auth::user();
         if ($request->hasFile('avatar')) {
-
             if ($user->getFirstMedia('avatar')) {
                 $user->clearMediaCollection('avatar');
             }
@@ -163,7 +161,11 @@ class ImageController extends ApiController
     public function index()
     {
         $user = Auth::user();
+
+        // $avatar = $user->getMedia('avatar')->toArray();
         $photos = $user->getMedia('photos')->toArray();
+        // $gallery = array_merge($avatar, $photos);
+        // dd(array_values($gallery));
         return $this->sendResponse($photos, "Success");
     }
 
@@ -199,6 +201,43 @@ class ImageController extends ApiController
         try {
             $data = $this->imageRepository->deletePhoto($request);
             return $this->sendResponse($data, 'Photo deleted successfully');
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
+
+    /**
+     * @OA\Post(
+     *  path="/user/profile/set-profile-picture",
+     *  operationId="setUserProfile",
+     *  tags={"User"},
+     *  summary="Set user profile picture from gallery",
+     *  description="Set user profile picture from gallery",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      @OA\JsonContent(
+     *          required={"file_id"},
+     *          @OA\Property(property="file_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function setProfilePicture(Request $request)
+    {
+        try {
+            $media = $this->imageRepository->setProfilePicture($request->all());
+            return $this->sendResponse($media, 'success');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }
