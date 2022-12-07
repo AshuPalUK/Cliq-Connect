@@ -51,10 +51,8 @@ class ImageController extends ApiController
 
     public function create(Request $request)
     {
-
         $user = Auth::user();
         if ($request->hasFile('avatar')) {
-
             if ($user->getFirstMedia('avatar')) {
                 $user->clearMediaCollection('avatar');
             }
@@ -163,7 +161,11 @@ class ImageController extends ApiController
     public function index()
     {
         $user = Auth::user();
+
+        // $avatar = $user->getMedia('avatar')->toArray();
         $photos = $user->getMedia('photos')->toArray();
+        // $gallery = array_merge($avatar, $photos);
+        // dd(array_values($gallery));
         return $this->sendResponse($photos, "Success");
     }
 
@@ -199,6 +201,24 @@ class ImageController extends ApiController
         try {
             $data = $this->imageRepository->deletePhoto($request);
             return $this->sendResponse($data, 'Photo deleted successfully');
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
+    public function setProfilePicture(Request $request)
+    {
+        try {
+            $media = Media::find($request->input('file_id'));
+            $user = Auth::user();
+            $userMedia = $user->getFirstMedia('avatar');
+            if ($userMedia) {
+                $userMedia->collection_name = "photos";
+                $userMedia->save();
+            }
+            $media->collection_name = "avatar";
+            $model = User::find($media->model_id);
+            $media->save();
+            return $this->sendResponse($media, 'success');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }
