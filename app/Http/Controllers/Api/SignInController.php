@@ -6,6 +6,7 @@ use App\Http\Resources\LoginResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Repositories\UserRepository;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -57,9 +58,17 @@ class SignInController extends ApiController
             $user = $this->userRepository->checkUserByEmailOrPhone($request->username);
             // $user = $this->userRepository->checkUserByEmail($request->email);
 
+            $expire_trail_date = $user->created_at->addDays(10);
+            $is_trail_valid = $expire_trail_date >= Carbon::now() ? true : false;
+
             if (!$user) {
                 return $this->sendError('Invalid Username or Password', ['username' => $request->all()], 401);
             }
+
+            if (!$is_trail_valid) {
+                return $this->sendError('Your trail period is over.', ['username' => $request->all()], 401);
+            }
+
             if (!$user->hasVerifiedEmail()) {
                 return $this->sendError("Please verify your email address by clicking the link in the email sent.", ['email' => $user->email], 401);
             }

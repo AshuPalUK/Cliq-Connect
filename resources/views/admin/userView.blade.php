@@ -50,6 +50,9 @@
                 <li class="list-group-item">
                     <b>Status</b> <span class="float-right">{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</span>
                 </li>
+                <li class="list-group-item">
+                    <b>Created at</b> <span class="float-right">{{ $user->created_at->format('d-m-Y') }}</span>
+                </li>
             </ul>
         </div>
     </div>

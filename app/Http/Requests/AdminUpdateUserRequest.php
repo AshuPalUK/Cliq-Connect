@@ -28,8 +28,8 @@ class AdminUpdateUserRequest extends FormRequest
         $before = $date->subYears(18)->format('Y-m-d');
 
         return [
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => 'required|max:50',
+            'last_name' => 'required|max:50',
             'birthdate' => 'required|date|before:' . $before,
             'status' => 'required'
         ];
