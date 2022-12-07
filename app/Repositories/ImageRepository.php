@@ -21,4 +21,18 @@ class ImageRepository
         // $media = Media::where(['model_id' => $user_id, 'id' => $request->file_id])->delete();
         // return $media;
     }
+    public function setProfilePicture(array $data)
+    {
+        $media = Media::find($data['file_id']);
+        $user = Auth::user();
+        $userMedia = $user->getFirstMedia('avatar');
+        if ($userMedia) {
+            $userMedia->collection_name = "photos";
+            $userMedia->save();
+        }
+        $media->collection_name = "avatar";
+        $model = User::find($media->model_id);
+        $media->save();
+        return $media;
+    }
 }

@@ -205,19 +205,38 @@ class ImageController extends ApiController
             return $this->sendError($exception->getMessage());
         }
     }
+
+    /**
+     * @OA\Post(
+     *  path="/user/profile/set-profile-picture",
+     *  operationId="UploadProfilePhotos",
+     *  tags={"User"},
+     *  summary="Set user profile picture from gallery",
+     *  description="Set user profile picture from gallery",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      @OA\JsonContent(
+     *          required={"file_id"},
+     *          @OA\Property(property="file_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
     public function setProfilePicture(Request $request)
     {
         try {
-            $media = Media::find($request->input('file_id'));
-            $user = Auth::user();
-            $userMedia = $user->getFirstMedia('avatar');
-            if ($userMedia) {
-                $userMedia->collection_name = "photos";
-                $userMedia->save();
-            }
-            $media->collection_name = "avatar";
-            $model = User::find($media->model_id);
-            $media->save();
+            $media = $this->imageRepository->setProfilePicture($request->all());
             return $this->sendResponse($media, 'success');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
