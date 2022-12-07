@@ -26,9 +26,7 @@ class UserController extends Controller
     public function index()
     {
         try {
-            $users = $this->userRepository->allUsers();
-            $userStatus = User::USER_STATUS;
-            return view('admin.users', compact('users', 'userStatus'));
+            return view('admin.users');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -137,14 +135,82 @@ class UserController extends Controller
     {
         try {
             $this->userRepository->deleteUser($id);
-
-            Session::flash('message', 'User deleted successfully!');
-            Session::flash('alert-class', 'alert-success');
-            return redirect()->route('admin.users.index');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
             return redirect()->back();
         }
+    }
+
+    public function getAllUsers(Request $request)
+    {
+        $userStatus = User::USER_STATUS;
+
+        $columns = array(
+            0 => 'id',
+            1 => 'name',
+            2 => 'email',
+            3 => 'status',
+            4 => 'created_at',
+            5 => 'id',
+        );
+
+        $totalData = User::doesntHave('roles')->orderBy('id', 'DESC')->count();
+        $totalFiltered = $totalData;
+
+        $limit = $request->input('length');
+        $start = $request->input('start');
+        $order = $columns[$request->input('order.0.column')];
+        $dir = $request->input('order.0.dir');
+
+        if (empty($request->input('search.value'))) {
+            $users = User::doesntHave('roles')->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+        } else {
+            $search = $request->input('search.value');
+
+            $users =  User::doesntHave('roles')
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('first_name', 'LIKE', "%{$search}%")
+                ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+
+            $totalFiltered = User::doesntHave('roles')
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('first_name', 'LIKE', "%{$search}%")
+                ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->count();
+        }
+
+        $data = array();
+        if (!empty($users)) {
+            foreach ($users as $user) {
+                $show =  route('admin.users.show', $user->id);
+                $edit =  route('admin.users.edit', $user->id);
+
+                $nestedData['id'] = $user->id;
+                $nestedData['name'] = $user->first_name . " " . $user->last_name;
+                $nestedData['email'] = $user->email;
+                $nestedData['status'] = $user->status != null ? $userStatus[$user->status] : "--";
+                $nestedData['created_at'] = $user->created_at->format('d-m-Y');
+                $nestedData['options'] = "&emsp;<a class='btn btn-info' href='{$show}'>View</a>
+                          &emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a> &emsp;<button type='button' class='btn btn-danger' onclick='deleteUser({$user->id})'>Delete</button>";
+                $data[] = $nestedData;
+            }
+        }
+
+        $json_data = array(
+            "draw"            => intval($request->input('draw')),
+            "recordsTotal"    => intval($totalData),
+            "recordsFiltered" => intval($totalFiltered),
+            "data"            => $data
+        );
+
+        echo json_encode($json_data);
     }
 }

@@ -54,5 +54,6 @@ Route::group(
         Route::post('/changePassword', [AdminController::class, 'changePasswordStore'])->name('changePasswordStore');
 
         Route::resource('users', UserController::class);
+        Route::post('users/getAllUsers', [UserController::class, 'getAllUsers'])->name('users.getAllUsers');
     }
 );
