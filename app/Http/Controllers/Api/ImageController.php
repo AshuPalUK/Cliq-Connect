@@ -209,7 +209,7 @@ class ImageController extends ApiController
     /**
      * @OA\Post(
      *  path="/user/profile/set-profile-picture",
-     *  operationId="UploadProfilePhotos",
+     *  operationId="setUserProfile",
      *  tags={"User"},
      *  summary="Set user profile picture from gallery",
      *  description="Set user profile picture from gallery",
