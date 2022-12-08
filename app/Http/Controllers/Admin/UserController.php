@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUpdateUserRequest;
+use App\Models\QuestionOption;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\UserRepository;
@@ -66,7 +67,10 @@ class UserController extends Controller
         try {
             $user = $this->userRepository->findUserById($id);
             $userStatus = User::USER_STATUS;
-            return view('admin.userView', compact('user', 'userStatus'));
+            $answer_id = count($user->answers) > 0 ? $user->answers[0]->answer_id : null;
+            $userGender = $answer_id ? QuestionOption::where('id', $answer_id)->first()->title : null;
+
+            return view('admin.userView', compact('user', 'userStatus', 'userGender'));
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');

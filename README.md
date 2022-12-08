@@ -81,3 +81,23 @@ MAIL_FROM_NAME="${APP_NAME}"
 1. Install NPM & Node
 2. Execute npm install
 3. Execute npm run dev/prod based on the environment
+
+## Algorithm points for friendship:
+
+1. Age should between age range.
+2. Interest match is not mandatory.
+3. If show more people is true then distance will be discarded else distance range should match.
+4. Interested-in should match (Everyone will show all the profiles).
+5. CliQ-mode should be match.
+6. User should not be disconnected by loggedIn user.
+7. User should not be blocked by admin.
+
+## Algorithm points for dating:
+
+1. Age should between age range.
+2. Atleast one interest should match.
+3. If show more people is true then distance will be discarded else distance range should match.
+4. Interested-in should match (Everyone will show all the profiles).
+5. CliQ-mode should be match.
+6. User should not be disconnected by loggedIn user.
+7. User should not be blocked by admin.
