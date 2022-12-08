@@ -170,11 +170,15 @@ class UserController extends Controller
                 ->get();
         } else {
             $search = $request->input('search.value');
-
+            $status_search = preg_grep("/^$search/i", User::USER_STATUS);
+            $user_status_key = array_key_first($status_search);
             $users =  User::doesntHave('roles')
                 ->where('id', 'LIKE', "%{$search}%")
                 ->orWhere('first_name', 'LIKE', "%{$search}%")
                 ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->orWhere('email', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('status', $user_status_key)
                 ->offset($start)
                 ->limit($limit)
                 ->orderBy($order, $dir)
@@ -184,6 +188,9 @@ class UserController extends Controller
                 ->where('id', 'LIKE', "%{$search}%")
                 ->orWhere('first_name', 'LIKE', "%{$search}%")
                 ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->orWhere('email', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('status', $user_status_key)
                 ->count();
         }
 
