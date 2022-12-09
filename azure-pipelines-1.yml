@@ -6,7 +6,7 @@
 trigger:
   branches:
     include:
-    - Code/Mobile_Development
+    - Code/Backend_Production
 
 variables:
   # Azure Resource Manager connection created during pipeline creation
@@ -28,7 +28,7 @@ resources:
   repositories:
   - repository: self
     type: git
-    ref: refs/heads/Code/Backend_Development
+    ref: refs/heads/Code/Backend_Production
 jobs:
 - job: build
   displayName: Agent job 1
