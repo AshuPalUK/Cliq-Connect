@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-    - Code/Mobile_Development
+    - Code/Backend_Development
 variables:
 - name: azureSubscription
   value: 'fe5b6e08-3e87-4a6f-a6a1-8819707d7307'
