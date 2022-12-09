@@ -92,7 +92,7 @@ class MatchRepository
         $pagination = pagination($request);
 
         $query = $query->offset($pagination['offset'])->limit($pagination['perPage']);
-        $query = $query->groupBy('users.id');
+        // $query = $query->groupBy('users.id');
         $query = $query->get();
 
         $response = [
