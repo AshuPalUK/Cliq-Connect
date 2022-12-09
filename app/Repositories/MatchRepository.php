@@ -68,6 +68,7 @@ class MatchRepository
             ->where(
                 function ($query) {
                     $query->whereNot('user_connections.status', 'disconnect');
+                    $query->whereNot('user_connections.status', 'connect');
                     $query->orWhere('user_connections.status', null);
                 }
             )
@@ -91,6 +92,7 @@ class MatchRepository
         $pagination = pagination($request);
 
         $query = $query->offset($pagination['offset'])->limit($pagination['perPage']);
+        $query = $query->groupBy('users.id');
         $query = $query->get();
 
         $response = [

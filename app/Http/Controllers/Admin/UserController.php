@@ -68,7 +68,7 @@ class UserController extends Controller
             $user = $this->userRepository->findUserById($id);
             $userStatus = User::USER_STATUS;
             $answer_id = count($user->answers) > 0 ? $user->answers[0]->answer_id : null;
-            $userGender = $answer_id ? QuestionOption::where('id', $answer_id)->first()->title : null;
+            $userGender = $answer_id != null ? QuestionOption::where('id', $answer_id)->first()->title : null;
 
             return view('admin.userView', compact('user', 'userStatus', 'userGender'));
         } catch (Exception $exception) {
@@ -152,7 +152,7 @@ class UserController extends Controller
 
         $columns = array(
             0 => 'id',
-            1 => 'name',
+            1 => 'first_name',
             2 => 'email',
             3 => 'status',
             4 => 'created_at',
@@ -176,6 +176,7 @@ class UserController extends Controller
             $search = $request->input('search.value');
             $status_search = preg_grep("/^$search/i", User::USER_STATUS);
             $user_status_key = array_key_first($status_search);
+
             $users =  User::doesntHave('roles')
                 ->where('id', 'LIKE', "%{$search}%")
                 ->orWhere('first_name', 'LIKE', "%{$search}%")

@@ -27,8 +27,8 @@ class UserRequest extends FormRequest
             'first_name' => 'required|max:50',
             'last_name' => 'required|max:50',
             'email' => request()->route('user')
-                ? 'required|email|max:255|unique:users,email,' . request()->route('user')
-                : 'required|email|max:255|unique:users,email',
+                ? 'required|email|max:255|unique:users,email,NULL,' . request()->route('user') . ',deleted_at,NULL'
+                : 'required|email|max:255|unique:users,email,NULL,id,deleted_at,NULL',
             'password' => 'required|min:6',
             'confirm_password' => 'required|same:password',
         ];
