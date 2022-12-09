@@ -6,11 +6,11 @@ variables:
 - name: azureSubscription
   value: 'fe5b6e08-3e87-4a6f-a6a1-8819707d7307'
 - name: webAppName
-  value: 'devcliq'
+  value: 'dev-cliq'
 - name: vmImageName
   value: 'ubuntu-latest'
 - name: environmentName
-  value: 'devcliq'
+  value: 'dev-cliq'
 - name: rootFolder
   value: $(System.DefaultWorkingDirectory)
 resources:
@@ -56,3 +56,4 @@ stages:
         package: $(Build.ArtifactStagingDirectory)/build/*.zip
         runtimeStack: PHP|8.1
         startUpCommand: /home/startup.sh
+
