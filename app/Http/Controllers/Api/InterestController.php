@@ -100,6 +100,11 @@ class InterestController extends ApiController
     {
         try {
             $input = $request->all();
+
+            if (count($input['interests']) < 2) {
+                return $this->sendError('You have to select atleast 2 interest.');
+            }
+
             $interests = $input ? $input['interests'] : [];
 
             $this->interestRepository->saveUserInterest($interests);

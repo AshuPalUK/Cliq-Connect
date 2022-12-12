@@ -206,7 +206,7 @@ class UserController extends Controller
                 $edit =  route('admin.users.edit', $user->id);
 
                 $nestedData['id'] = $user->id;
-                $nestedData['name'] = $user->first_name . " " . $user->last_name;
+                $nestedData['name'] = "<span class='userNameTd'> {$user->first_name} {$user->last_name} </span>";
                 $nestedData['email'] = $user->email;
                 $nestedData['status'] = $user->status != null ? $userStatus[$user->status] : "--";
                 $nestedData['created_at'] = $user->created_at->format('d-m-Y');
