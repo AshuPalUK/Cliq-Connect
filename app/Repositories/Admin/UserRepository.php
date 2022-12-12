@@ -3,6 +3,7 @@
 namespace App\Repositories\Admin;
 
 use App\Models\{
+    Question,
     User
 };
 use Carbon\Carbon;
@@ -17,7 +18,10 @@ class UserRepository
 
     public function findUserById($id)
     {
-        $user = User::find($id);
+        $genderQuestionId = Question::where('title', 'Gender')->first()->id;
+        $user = User::with(['answers' => function ($q) use ($genderQuestionId) {
+            $q->where('question_id', $genderQuestionId);
+        }])->find($id);
         return $user;
     }
 

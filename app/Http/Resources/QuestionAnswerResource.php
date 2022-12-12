@@ -15,7 +15,7 @@ class QuestionAnswerResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
+            'id' => $this->question->id,
             'title' => $this->question->title,
             'type' => $this->question->type,
             'options' => QuestionOptionResource::collection($this->question->options),

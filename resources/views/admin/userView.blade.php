@@ -42,13 +42,19 @@
                     <b>Age</b> <span class="float-right">{{ $user->age }}</span>
                 </li>
                 <li class="list-group-item">
-                    <b>Is email verified</b> <span class="float-right">{{ $user->email_verified_at != null ? 'True' : 'False' }}</span>
+                    <b>Gender</b> <span class="float-right">{{ $userGender }}</span>
                 </li>
                 <li class="list-group-item">
-                    <b>Is mobile verified</b> <span class="float-right">{{ $user->isVerifiyMobile == 1 ? 'True' : 'False' }}</span>
+                    <b>Email verified</b> <span class="float-right">{{ $user->email_verified_at != null ? 'True' : 'False' }}</span>
+                </li>
+                <li class="list-group-item">
+                    <b>Mobile verified</b> <span class="float-right">{{ $user->isVerifiyMobile == 1 ? 'True' : 'False' }}</span>
                 </li>
                 <li class="list-group-item">
                     <b>Status</b> <span class="float-right">{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</span>
+                </li>
+                <li class="list-group-item">
+                    <b>Created at</b> <span class="float-right">{{ $user->created_at->format('d-m-Y') }}</span>
                 </li>
             </ul>
         </div>

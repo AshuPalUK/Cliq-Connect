@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUpdateUserRequest;
+use App\Models\QuestionOption;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\UserRepository;
@@ -26,9 +27,7 @@ class UserController extends Controller
     public function index()
     {
         try {
-            $users = $this->userRepository->allUsers();
-            $userStatus = User::USER_STATUS;
-            return view('admin.users', compact('users', 'userStatus'));
+            return view('admin.users');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -68,7 +67,10 @@ class UserController extends Controller
         try {
             $user = $this->userRepository->findUserById($id);
             $userStatus = User::USER_STATUS;
-            return view('admin.userView', compact('user', 'userStatus'));
+            $answer_id = count($user->answers) > 0 ? $user->answers[0]->answer_id : null;
+            $userGender = $answer_id != null ? QuestionOption::where('id', $answer_id)->first()->title : null;
+
+            return view('admin.userView', compact('user', 'userStatus', 'userGender'));
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
@@ -137,14 +139,90 @@ class UserController extends Controller
     {
         try {
             $this->userRepository->deleteUser($id);
-
-            Session::flash('message', 'User deleted successfully!');
-            Session::flash('alert-class', 'alert-success');
-            return redirect()->route('admin.users.index');
         } catch (Exception $exception) {
             Session::flash('message', $exception->getMessage());
             Session::flash('alert-class', 'alert-danger');
             return redirect()->back();
         }
+    }
+
+    public function getAllUsers(Request $request)
+    {
+        $userStatus = User::USER_STATUS;
+
+        $columns = array(
+            0 => 'id',
+            1 => 'first_name',
+            2 => 'email',
+            3 => 'status',
+            4 => 'created_at',
+            5 => 'id',
+        );
+
+        $totalData = User::doesntHave('roles')->orderBy('id', 'DESC')->count();
+        $totalFiltered = $totalData;
+
+        $limit = $request->input('length');
+        $start = $request->input('start');
+        $order = $columns[$request->input('order.0.column')];
+        $dir = $request->input('order.0.dir');
+
+        if (empty($request->input('search.value'))) {
+            $users = User::doesntHave('roles')->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+        } else {
+            $search = $request->input('search.value');
+            $status_search = preg_grep("/^$search/i", User::USER_STATUS);
+            $user_status_key = array_key_first($status_search);
+
+            $users =  User::doesntHave('roles')
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('first_name', 'LIKE', "%{$search}%")
+                ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->orWhere('email', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('status', $user_status_key)
+                ->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+
+            $totalFiltered = User::doesntHave('roles')
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('first_name', 'LIKE', "%{$search}%")
+                ->orWhere('last_name', 'LIKE', "%{$search}%")
+                ->orWhere('email', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('status', $user_status_key)
+                ->count();
+        }
+
+        $data = array();
+        if (!empty($users)) {
+            foreach ($users as $user) {
+                $show =  route('admin.users.show', $user->id);
+                $edit =  route('admin.users.edit', $user->id);
+
+                $nestedData['id'] = $user->id;
+                $nestedData['name'] = "<span class='userNameTd'> {$user->first_name} {$user->last_name} </span>";
+                $nestedData['email'] = $user->email;
+                $nestedData['status'] = $user->status != null ? $userStatus[$user->status] : "--";
+                $nestedData['created_at'] = $user->created_at->format('d-m-Y');
+                $nestedData['options'] = "&emsp;<a class='btn btn-info' href='{$show}'>View</a>
+                          &emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a> &emsp;<button type='button' class='btn btn-danger' onclick='deleteUser({$user->id})'>Delete</button>";
+                $data[] = $nestedData;
+            }
+        }
+
+        $json_data = array(
+            "draw"            => intval($request->input('draw')),
+            "recordsTotal"    => intval($totalData),
+            "recordsFiltered" => intval($totalFiltered),
+            "data"            => $data
+        );
+
+        echo json_encode($json_data);
     }
 }

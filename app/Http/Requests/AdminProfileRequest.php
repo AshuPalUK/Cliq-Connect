@@ -25,8 +25,8 @@ class AdminProfileRequest extends FormRequest
     public function rules()
     {
         return [
-            'first_name' => 'required',
-            'last_name' => 'required',
+            'first_name' => 'required|max:50',
+            'last_name' => 'required|max:50',
             'email' => 'required|email|unique:users,email,' . Auth::user()->id,
         ];
     }

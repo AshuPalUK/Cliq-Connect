@@ -74,7 +74,7 @@ class UserRepository
     public function isMobileNumberExist(array $data)
     {
         // Check mobile is exist or not
-        $user = User::where('mobile', $data['mobile'])->first();
+        $user = User::where('mobile', $data['mobile'])->whereNull('deleted_at')->first();
         return !$user ? true : false;
     }
     public function checkUserByEmailOrPhone($email)

@@ -103,5 +103,6 @@ Route::group(
         Route::get('profile/photos', [ImageController::class, 'index'])->name('index');
         // Route::post('profile/delete-photo', [ImageController::class, 'deletePhoto'])->name('deletePhoto');
         Route::delete('profile/photos', [ImageController::class, 'delete'])->name('delete');
+        Route::post('profile/set-profile-picture', [ImageController::class, 'setProfilePicture'])->name('setprofilepicture');
     }
 );

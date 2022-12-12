@@ -6,6 +6,18 @@
 <h1>Users</h1>
 @stop
 
+@section('css')
+<!-- <style>
+    .userNameTd {
+        word-break: break-all !important;
+    }
+
+    .actionBtns {
+        width: 295px !important;
+    }
+</style> -->
+@stop
+
 @section('content')
 @if(Session::has('message'))
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
@@ -19,40 +31,71 @@
             <th>Email</th>
             <th>Status</th>
             <th>Created At</th>
-            <th>Action</th>
+            <th class='actionBtns'>Action</th>
         </tr>
     </thead>
     <tbody>
-        @foreach ($users as $key => $user)
-        <tr>
-            <td>{{ $user->id }}</td>
-            <td>{{ $user->first_name . " " . $user->last_name }}</td>
-            <td>{{ $user->email }}</td>
-            <td>{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</td>
-            <td>{{ $user->created_at->format('d-m-Y') }}</td>
-            <td>
-                <button class="btn btn-info" href="{{ route('admin.users.show',$user->id) }}">View</button>
-                <button class="btn btn-primary" href="{{ route('admin.users.edit',$user->id) }}">Edit</button>
-
-                {!! Form::open(array('route' => ['admin.users.destroy', $user->id],'method'=>'DELETE')) !!}
-                @csrf
-                <button type="submit" class="btn btn-danger">Delete</button>
-                {!! Form::close() !!}
-            </td>
-        </tr>
-        @endforeach
     </tbody>
+
 </table>
 @stop
 
 @section('js')
 <script>
-    $(document).ready(function() {
+    $(function() {
         $('#usersTable').DataTable({
+            "processing": true,
+            "serverSide": true,
+            "ajax": {
+                "url": "{{route('admin.users.getAllUsers')}}",
+                "dataType": "json",
+                "type": "POST",
+                "data": {
+                    _token: "{{csrf_token()}}"
+                }
+            },
+            "columns": [{
+                    "data": "id",
+                },
+                {
+                    "data": "name"
+                },
+                {
+                    "data": "email"
+                },
+                {
+                    "data": "status",
+                    "orderable": false,
+                    "searchable": false
+                },
+                {
+                    "data": "created_at",
+                    "searchable": false
+                },
+                {
+                    "data": "options",
+                    "orderable": false,
+                    "searchable": false
+                }
+            ],
             order: [
                 [0, 'desc']
             ],
         });
     });
+
+    function deleteUser(id) {
+        $.ajax({
+            url: 'users/' + id,
+            type: 'DELETE',
+            dataType: 'json',
+            data: {
+                method: '_DELETE',
+                _token: "{{csrf_token()}}"
+            }
+        }).always(function(data) {
+            $('#usersTable').DataTable().draw(true);
+        });
+    }
 </script>
 @stop
