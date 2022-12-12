@@ -6,6 +6,18 @@
 <h1>Users</h1>
 @stop
 
+@section('css')
+<!-- <style>
+    .userNameTd {
+        word-break: break-all !important;
+    }
+
+    .actionBtns {
+        width: 295px !important;
+    }
+</style> -->
+@stop
+
 @section('content')
 @if(Session::has('message'))
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
@@ -19,7 +31,7 @@
             <th>Email</th>
             <th>Status</th>
             <th>Created At</th>
-            <th>Action</th>
+            <th class='actionBtns'>Action</th>
         </tr>
     </thead>
     <tbody>
