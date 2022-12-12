@@ -104,6 +104,10 @@ class ImageController extends ApiController
     {
         $user = Auth::user();
         if ($request->hasFile('photos')) {
+            if (count($request->photos) > 10) {
+                return $this->sendError("Can't upload more than 10 images.");
+            }
+
             $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
                 ->each(function ($fileAdder) {
                     $fileAdder->toMediaCollection('photos', 'azure');
