@@ -10,3 +10,7 @@
 .main-sidebar .brand-link span {
     display: inline-block !important;
 }
+
+.content-wrapper {
+    width: fit-content;
+}
