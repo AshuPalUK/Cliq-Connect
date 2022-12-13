@@ -68,14 +68,12 @@ class MatchRepository
             ->where(
                 function ($query) {
                     $query->whereNot('user_connections.status', 'disconnect');
-                    $query->whereNot('user_connections.status', 'connect');
-                    $query->orWhere('user_connections.status', null);
+                    $query->whereNot('user_connections.status', 'connect')
                 }
             )
             ->where(
                 function ($query) {
                     $query->whereNot('users.status', User::BLOCKED_STATUS);
-                    $query->orWhere('users.status', null);
                 }
             );
 
