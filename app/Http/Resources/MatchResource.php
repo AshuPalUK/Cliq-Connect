@@ -43,6 +43,7 @@ class MatchResource extends JsonResource
             'connectionStatus' => $this->connectionStatus,
             'term_conditions' => $this->term_conditions,
             'is_trail_valid' => $is_trail_valid,
+            'distance' => $this->distance ? $this->distance : null,
         ];
     }
 }
