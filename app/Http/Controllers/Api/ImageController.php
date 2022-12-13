@@ -108,15 +108,21 @@ class ImageController extends ApiController
             $user = Auth::user();
 
             if ($request->hasFile('photos')) {
-                if (count($request->photos) > 12) {
-                    return $this->sendError("Can't upload more than 12 images.");
-                }
+                $photos = $user->getMedia('photos')->toArray();
+                $galleryCount = count($photos);
+                $canUpload = 12 - $galleryCount;
 
-                $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
-                    ->each(function ($fileAdder) {
-                        $fileAdder->toMediaCollection('photos', 'azure');
-                    });
-                return $this->sendResponse($fileAdders, "Images upload successfully");
+                if ($galleryCount >= 12) {
+                    return $this->sendError("Can't upload images, there is already 12 images in the gallery.");
+                } else if (count($request->photos) > $canUpload) {
+                    return $this->sendError("Can't upload more than " . $canUpload . " images, there is already " . $galleryCount . " images in the gallery.");
+                } else {
+                    $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
+                        ->each(function ($fileAdder) {
+                            $fileAdder->toMediaCollection('photos', 'azure');
+                        });
+                    return $this->sendResponse($fileAdders, "Images upload successfully");
+                }
             }
 
             return $this->sendError("Images not found");
