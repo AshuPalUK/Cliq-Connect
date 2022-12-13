@@ -8,7 +8,6 @@ use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Exception;
-use Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig;
 
 class ImageController extends ApiController
 {
@@ -127,9 +126,8 @@ class ImageController extends ApiController
             }
 
             return $this->sendError("Images not found");
-        } catch (FileIsTooBig $exception) {
-
-            return $this->sendError($exception->getMessage());
+        } catch (Exception $exception) {
+            return $this->sendError("File has a size is greater than the maximum allowed 5 MB");
         }
     }
     /**
