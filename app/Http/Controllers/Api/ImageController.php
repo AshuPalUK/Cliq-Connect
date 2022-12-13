@@ -4,12 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\DeletePhotoRequest;
-use App\Models\User;
 use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Exception;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class ImageController extends ApiController
 {
@@ -51,15 +49,19 @@ class ImageController extends ApiController
 
     public function create(Request $request)
     {
-        $user = Auth::user();
-        if ($request->hasFile('avatar')) {
-            if ($user->getFirstMedia('avatar')) {
-                $user->clearMediaCollection('avatar');
+        try {
+            $user = Auth::user();
+            if ($request->hasFile('avatar')) {
+                if ($user->getFirstMedia('avatar')) {
+                    $user->clearMediaCollection('avatar');
+                }
+                $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar', 'azure');
+                return $this->sendResponse($photoInstance, "Profile Image Uploaded successfully");
             }
-            $photoInstance = $user->addMediaFromRequest('avatar')->toMediaCollection('avatar', 'azure');
-            return $this->sendResponse($photoInstance, "Profile Image Uploaded successfully");
+            return $this->sendError("file not found");
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
         }
-        return $this->sendError("file not found");
     }
 
     /**
@@ -102,19 +104,25 @@ class ImageController extends ApiController
 
     public function store(Request $request)
     {
-        $user = Auth::user();
-        if ($request->hasFile('photos')) {
-            if (count($request->photos) > 10) {
-                return $this->sendError("Can't upload more than 10 images.");
+        try {
+            $user = Auth::user();
+
+            if ($request->hasFile('photos')) {
+                if (count($request->photos) > 12) {
+                    return $this->sendError("Can't upload more than 12 images.");
+                }
+
+                $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
+                    ->each(function ($fileAdder) {
+                        $fileAdder->toMediaCollection('photos', 'azure');
+                    });
+                return $this->sendResponse($fileAdders, "Images upload successfully");
             }
 
-            $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
-                ->each(function ($fileAdder) {
-                    $fileAdder->toMediaCollection('photos', 'azure');
-                });
-            return $this->sendResponse($fileAdders, "Images upload successfully");
+            return $this->sendError("Images not found");
+        } catch (Exception $exception) {
+            return $this->sendError("File has a size is greater than the maximum allowed 5 MB");
         }
-        return $this->sendError("images not found");
     }
     /**
      * @OA\GET(
@@ -138,9 +146,13 @@ class ImageController extends ApiController
 
     public function show()
     {
-        $user = Auth::user();
-        $avatar = $user->getMedia('avatar')->first();
-        return $this->sendResponse($avatar, "Success");
+        try {
+            $user = Auth::user();
+            $avatar = $user->getMedia('avatar')->first();
+            return $this->sendResponse($avatar, "Success");
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
     }
 
     /**
@@ -164,13 +176,17 @@ class ImageController extends ApiController
      */
     public function index()
     {
-        $user = Auth::user();
+        try {
+            $user = Auth::user();
 
-        // $avatar = $user->getMedia('avatar')->toArray();
-        $photos = $user->getMedia('photos')->toArray();
-        // $gallery = array_merge($avatar, $photos);
-        // dd(array_values($gallery));
-        return $this->sendResponse($photos, "Success");
+            // $avatar = $user->getMedia('avatar')->toArray();
+            $photos = $user->getMedia('photos')->toArray();
+            // $gallery = array_merge($avatar, $photos);
+            // dd(array_values($gallery));
+            return $this->sendResponse($photos, "Success");
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
     }
 
     /**
