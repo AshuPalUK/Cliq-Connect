@@ -8,7 +8,7 @@ use App\Repositories\ImageRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Exception;
-use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig;
 
 class ImageController extends ApiController
 {
@@ -127,7 +127,8 @@ class ImageController extends ApiController
             }
 
             return $this->sendError("Images not found");
-        } catch (FileException $exception) {
+        } catch (FileIsTooBig $exception) {
+
             return $this->sendError($exception->getMessage());
         }
     }
