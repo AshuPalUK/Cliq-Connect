@@ -127,7 +127,7 @@ class ImageController extends ApiController
 
             return $this->sendError("Images not found");
         } catch (Exception $exception) {
-            return $this->sendError("File has a size is greater than the maximum allowed 5 MB");
+            return $this->sendError($exception->getMessage());
         }
     }
     /**
