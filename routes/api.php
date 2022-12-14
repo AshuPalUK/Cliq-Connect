@@ -83,8 +83,8 @@ Route::group(
         'middleware' => ['auth:api']
     ],
     function () {
-        Route::post('/sendOTP', [UserController::class, 'create']);
-        Route::post('/verify', [UserController::class, 'verify']);
+        Route::post('/sendOTP', [UserController::class, 'sendCode']);
+        Route::post('/verify', [UserController::class, 'verifyCode']);
         Route::post('/sendCode', [UserController::class, 'sendCode']);
         Route::post('/verifyCode', [UserController::class, 'verifyCode']);
     }
