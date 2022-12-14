@@ -79,14 +79,7 @@ class ImageController extends ApiController
      *          mediaType="multipart/form-data",
      *          @OA\Schema(
      *              required={"photos"},
-     *              @OA\Property(
-     *                  property="photos",
-     *                  type="array",
-     *                  @OA\Items(
-     *                      type="string",
-     *                      format="binary"
-     *                  )
-     *              ),
+     *              @OA\Property(property="photos", type="string", format="binary"),
      *          )
      *      )
      *  ),
@@ -110,18 +103,12 @@ class ImageController extends ApiController
             if ($request->hasFile('photos')) {
                 $photos = $user->getMedia('photos')->toArray();
                 $galleryCount = count($photos);
-                $canUpload = 12 - $galleryCount;
 
                 if ($galleryCount >= 12) {
-                    return $this->sendError("Can't upload images, there is already 12 images in the gallery.");
-                } else if (count($request->photos) > $canUpload) {
-                    return $this->sendError("Can't upload more than " . $canUpload . " images, there is already " . $galleryCount . " images in the gallery.");
+                    return $this->sendError("Can't upload image, there is already 12 images in the gallery.");
                 } else {
-                    $fileAdders = $user->addMultipleMediaFromRequest(['photos'])
-                        ->each(function ($fileAdder) {
-                            $fileAdder->toMediaCollection('photos', 'azure');
-                        });
-                    return $this->sendResponse($fileAdders, "Images upload successfully");
+                    $photoInstance = $user->addMediaFromRequest('photos')->toMediaCollection('photos', 'azure');
+                    return $this->sendResponse($photoInstance, "Images upload successfully");
                 }
             }
 
