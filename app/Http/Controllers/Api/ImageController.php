@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\DeletePhotoRequest;
-use App\Repositories\ImageRepository;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Exception;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Repositories\ImageRepository;
+use App\Http\Requests\DeletePhotoRequest;
+use Illuminate\Support\Facades\Validator;
 
 class ImageController extends ApiController
 {
@@ -97,6 +98,14 @@ class ImageController extends ApiController
 
     public function store(Request $request)
     {
+        $request->validate([
+            'photos' => 'required|max:5000',
+        ]);
+        // $photo_size = $request->file('photos')->getSize();
+        // $photo_size = (float)(number_format($photo_size / 1048576, 2));
+        // if ($photo_size > 10) {
+        //     return $this->sendError("File is too large max allowed size is 5mb");
+        // }
         try {
             $user = Auth::user();
 
@@ -114,6 +123,7 @@ class ImageController extends ApiController
 
             return $this->sendError("Images not found");
         } catch (Exception $exception) {
+            // dd($exception->getMessage());
             return $this->sendError("File has a size is greater than the maximum allowed 5 MB");
         }
     }
