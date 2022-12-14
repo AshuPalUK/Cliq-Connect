@@ -27,4 +27,11 @@ class InterestRequest extends FormRequest
             'interests' => 'required|array',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'interests.required' => 'You have to select atleast 2 interest.'
+        ];
+    }
 }
