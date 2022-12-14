@@ -28,7 +28,7 @@ class MatchRepository
         $showMorePeople = $user->preference->show_more_people;
         $in = '(' . implode(',', $userInterestIds) . ')';
 
-        $distanceRaw = DB::raw('( 111.045 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
+        $distanceRaw = DB::raw('( 6371 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
                 * cos( radians( user_preferences.current_lat ) ) 
                 * cos( radians( user_preferences.current_long ) 
                 - radians(' . $user->preference->current_long  . ') ) 
