@@ -69,6 +69,7 @@ class MatchRepository
                 function ($query) {
                     $query->whereNot('user_connections.status', 'disconnect');
                     $query->whereNot('user_connections.status', 'connect');
+                    $query->orWhere('user_connections.status', null);
                 }
             )
             ->where(
