@@ -18,8 +18,8 @@ class CheckUserLatLong
     public function handle(Request $request, Closure $next)
     {
         $preference = Auth::user()->preference;
-        $user_lat = $preference->current_lat;
-        $user_long = $preference->current_long;
+        $user_lat = $preference ? $preference->current_lat : null;
+        $user_long = $preference ? $preference->current_long : null;
 
         if ($user_lat == null || $user_long == null) {
             $response = [
