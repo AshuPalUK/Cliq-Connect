@@ -132,7 +132,7 @@ class QuestionSeeder extends Seeder
                 ]
             ],
             [
-                'title' => 'Do you take drugs',
+                'title' => 'Do you take illicit drugs',
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
