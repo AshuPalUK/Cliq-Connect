@@ -44,7 +44,8 @@ class UserManager
         $isOTPExpired = $this->userMobileVerifyRepository->isOTPCodeExpired($data);
         if ($isOTPExpired) {
             $this->response['valid'] = false;
-            $this->response['message'] = "OTP Code is expired";
+            $this->response['message'] = "OTP code is expired";
+            $removeExpireOtp = $this->userMobileVerifyRepository->removeExpireOTP($data);
             return $this->response;
         }
         $userMobileVerify = $this->userMobileVerifyRepository->verifySMSCode($data);

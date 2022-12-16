@@ -52,7 +52,7 @@ class QuestionSeeder extends Seeder
                 ]
             ],
             [
-                'title' => 'Relationship Status',
+                'title' => 'Relationship status',
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
@@ -110,7 +110,7 @@ class QuestionSeeder extends Seeder
                 ]
             ],
             [
-                'title' => 'Do you Smoke',
+                'title' => 'Do you smoke',
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [

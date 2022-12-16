@@ -14,12 +14,17 @@ class UserMobileVerifyRepository
     }
     public function verifySMSCode(array $data)
     {
-        $userMobileVerify = UserMobileVerify::where('otp_code', $data['otp_code'])->where('mobile', $data['mobile'])->first();
-        return $userMobileVerify;
+        $userMobileVerify = UserMobileVerify::where('mobile', $data['mobile'])->orderBy('id', 'desc')->first();
+        return $userMobileVerify->otp_code == $data['otp_code'] ? true : false;
     }
     public function isOTPCodeExpired(array $data)
     {
-        $userVerify = UserMobileVerify::where('mobile', $data['mobile'])->first();
+        $userVerify = UserMobileVerify::where('mobile', $data['mobile'])->orderBy('id', 'desc')->first();
         return $userVerify->created_at->diffInSeconds(Carbon::now()) > 300 ? true : false;
+    }
+    public function removeExpireOTP(array $data)
+    {
+        $usermobile = UserMobileVerify::where('mobile', $data['mobile'])->orderBy('id', 'desc')->first()->delete();
+        return $usermobile;
     }
 }
