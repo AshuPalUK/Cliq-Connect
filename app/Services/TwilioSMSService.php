@@ -66,12 +66,12 @@ class TwilioSMSService
             'otp_code' => $password,
             'user_id' => Auth::user()->id,
         ];
-        // dd($createData);
         $message = $this->twilio_client->messages->create($data['mobile'], $options);
 
         if ($message->sid) {
             app(UserMobileVerifyRepository::class)->create($createData);
+            return true;
         }
-        return true; //$message;
+        return false; //$message;
     }
 }
