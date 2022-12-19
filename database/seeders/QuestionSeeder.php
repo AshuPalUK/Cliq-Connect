@@ -88,7 +88,7 @@ class QuestionSeeder extends Seeder
                 ]
             ],
             [
-                'title' => 'Do you drink',
+                'title' => 'Do you drink alcohol',
                 'type' => Question::QUESTION_SINGLE_SELECT_TYPE,
                 'options' => [
                     [
