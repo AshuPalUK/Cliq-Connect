@@ -37,7 +37,7 @@ class MatchRepository
 
         $interestRaw = DB::raw("(select COUNT(user_interests.interest_id) from user_interests where interest_id IN $in AND user_interests.user_id=users.id GROUP BY users.id)");
 
-        $query = User::selectRaw("users.*, user_connections.status as connectionStatus, {$distanceRaw} AS distance, {$interestRaw} AS interests")
+        $query = User::selectRaw("users.*, {$distanceRaw} AS distance, {$interestRaw} AS interests, (CASE WHEN user_connections.from_user_id = $user_id AND user_connections.status = 'pending' THEN 'requested' ELSE user_connections.status END) as connectionStatus")
             ->with('userInterest.interest', 'preference', 'answers.question')
             ->leftjoin('user_preferences', 'user_preferences.user_id', 'users.id');
 
