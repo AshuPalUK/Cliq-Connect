@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUpdateUserRequest;
 use App\Models\QuestionOption;
+use App\Models\ReportUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Repositories\Admin\UserRepository;
@@ -139,10 +140,9 @@ class UserController extends Controller
     {
         try {
             $this->userRepository->deleteUser($id);
+            return true;
         } catch (Exception $exception) {
-            Session::flash('message', $exception->getMessage());
-            Session::flash('alert-class', 'alert-danger');
-            return redirect()->back();
+            return $exception->getMessage();
         }
     }
 
@@ -212,6 +212,116 @@ class UserController extends Controller
                 $nestedData['created_at'] = $user->created_at->format('d-m-Y');
                 $nestedData['options'] = "&emsp;<a class='btn btn-info' href='{$show}'>View</a>
                           &emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a> &emsp;<button type='button' class='btn btn-danger' onclick='deleteUser({$user->id})'>Delete</button>";
+                $data[] = $nestedData;
+            }
+        }
+
+        $json_data = array(
+            "draw"            => intval($request->input('draw')),
+            "recordsTotal"    => intval($totalData),
+            "recordsFiltered" => intval($totalFiltered),
+            "data"            => $data
+        );
+
+        echo json_encode($json_data);
+    }
+
+    public function reportUsers()
+    {
+        try {
+            return view('admin.reportUsers');
+        } catch (Exception $exception) {
+            Session::flash('message', $exception->getMessage());
+            Session::flash('alert-class', 'alert-danger');
+            return redirect()->back();
+        }
+    }
+
+    public function getReportUsers(Request $request)
+    {
+        $columns = array(
+            0 => 'id',
+            1 => 'user_id',
+            2 => 'to_user_id',
+            3 => 'file',
+            4 => 'type',
+            5 => 'reason',
+            6 => 'channel_url',
+            7 => 'objectional_type',
+            8 => 'created_at',
+            9 => 'id',
+        );
+
+        $totalData = ReportUser::orderBy('id', 'DESC')->count();
+        $totalFiltered = $totalData;
+
+        $limit = $request->input('length');
+        $start = $request->input('start');
+        $order = $columns[$request->input('order.0.column')];
+        $dir = $request->input('order.0.dir');
+
+        if (empty($request->input('search.value'))) {
+            $users = ReportUser::offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+        } else {
+            $search = $request->input('search.value');
+            $objectional_search = preg_grep("/^$search/i", ReportUser::REPORT_TYPE);
+            $objectional_search_id = array_key_first($objectional_search);
+
+            $users =  ReportUser::with(['fromUser', 'toUser'])
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('type', 'LIKE', "%{$search}%")
+                ->orWhere('reason', 'LIKE', "%{$search}%")
+                ->orWhere('channel_url', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('objectional_type', $objectional_search_id)
+                ->orWhereHas('fromUser', function ($query) use ($search) {
+                    $query->where('first_name', 'LIKE', "%{$search}%");
+                    $query->orWhere('last_name', 'LIKE', "%{$search}%");
+                })
+                ->orWhereHas('toUser', function ($query) use ($search) {
+                    $query->where('first_name', 'LIKE', "%{$search}%");
+                    $query->orWhere('last_name', 'LIKE', "%{$search}%");
+                })
+                ->offset($start)
+                ->limit($limit)
+                ->orderBy($order, $dir)
+                ->get();
+
+            $totalFiltered = ReportUser::with(['fromUser', 'toUser'])
+                ->where('id', 'LIKE', "%{$search}%")
+                ->orWhere('type', 'LIKE', "%{$search}%")
+                ->orWhere('reason', 'LIKE', "%{$search}%")
+                ->orWhere('channel_url', 'LIKE', "%{$search}%")
+                ->orWhere('created_at', 'LIKE', "%{$search}%")
+                ->orWhere('objectional_type', $objectional_search_id)
+                ->orWhereHas('fromUser', function ($query) use ($search) {
+                    $query->where('first_name', 'LIKE', "%{$search}%");
+                })
+                ->orWhereHas('toUser', function ($query) use ($search) {
+                    $query->where('first_name', 'LIKE', "%{$search}%");
+                    $query->orWhere('last_name', 'LIKE', "%{$search}%");
+                })
+                ->count();
+        }
+
+        $data = array();
+        if (!empty($users)) {
+            foreach ($users as $user) {
+                $edit =  route('admin.users.edit', $user->to_user_id);
+
+                $nestedData['id'] = $user->id;
+                $nestedData['fromUser'] = $user->fromUser->first_name . " " . $user->fromUser->last_name;
+                $nestedData['toUser'] = $user->toUser->first_name . " " . $user->toUser->last_name;
+                $nestedData['file'] = "<img src='{$user->file}' height='100' width='100' />";
+                $nestedData['type'] = $user->type;
+                $nestedData['reason'] = $user->reason;
+                $nestedData['channelUrl'] = $user->channel_url;
+                $nestedData['objectionalType'] = ReportUser::REPORT_TYPE[$user->objectional_type];
+                $nestedData['created_at'] = $user->created_at->format('d-m-Y');
+                $nestedData['options'] = "&emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a>";
                 $data[] = $nestedData;
             }
         }

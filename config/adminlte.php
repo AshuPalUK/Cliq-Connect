@@ -325,6 +325,11 @@ return [
             'text' => 'User management',
             'url'  => 'admin/users',
             'icon' => 'fas fa-fw fa-user',
+        ],
+        [
+            'text' => 'Reported user',
+            'url'  => 'admin/reportUsers',
+            'icon' => 'fas fa-fw fa-user',
         ]
     ],
 

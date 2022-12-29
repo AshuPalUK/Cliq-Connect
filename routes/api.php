@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\TwilioController;
 use App\Http\Controllers\Api\InterestController;
 use App\Http\Controllers\Api\QuestionController;
 use App\Http\Controllers\Api\PreferenceController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\VerificationController;
 use Twilio\Rest\Verify\V2\Service\VerificationContext;
 
@@ -74,6 +75,12 @@ Route::middleware('auth:api')->group(function () {
 
     //add-favorite connection
     Route::post('add-favorite', [ConnectionController::class, 'addFavorite']);
+
+    //not interested user
+    Route::post('not-interested-user', [MatchController::class, 'notInterested']);
+
+    //report user
+    Route::post('report-user', [ReportController::class, 'reportUser']);
 });
 
 Route::group(

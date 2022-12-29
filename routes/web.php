@@ -55,5 +55,7 @@ Route::group(
 
         Route::resource('users', UserController::class);
         Route::post('users/getAllUsers', [UserController::class, 'getAllUsers'])->name('users.getAllUsers');
+        Route::get('reportUsers', [UserController::class, 'reportUsers'])->name('reportUsers');
+        Route::post('getReportUsers', [UserController::class, 'getReportUsers'])->name('getReportUsers');
     }
 );

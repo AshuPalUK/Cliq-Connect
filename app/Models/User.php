@@ -106,4 +106,9 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     {
         return ucfirst($this->first_name) . ' ' . ucfirst($this->last_name);
     }
+
+    public function notInterestedUser()
+    {
+        return $this->hasMany(NotInterestedUser::class);
+    }
 }

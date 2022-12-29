@@ -37,7 +37,9 @@ class UserRepository
 
     public function deleteUser($id)
     {
-        User::where('id', $id)->delete();
+        $user = User::find($id);
+        $user->delete();
+
         return true;
     }
 }
