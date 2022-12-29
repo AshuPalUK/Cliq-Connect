@@ -23,27 +23,29 @@
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
 @endif
 
-<table id="usersTable" class="display table table-bordered">
-    <thead>
-        <tr>
-            <th>#ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Status</th>
-            <th>Created At</th>
-            <th class='actionBtns'>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-    </tbody>
-
-</table>
+<div class="table-responsive">
+    <table id="usersTable" class="display table table-bordered">
+        <thead>
+            <tr>
+                <th>#ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th class='actionBtns'>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</div>
 @stop
 
 @section('js')
 <script>
     $(function() {
         $('#usersTable').DataTable({
+            "responsive": true,
             "processing": true,
             "serverSide": true,
             "ajax": {

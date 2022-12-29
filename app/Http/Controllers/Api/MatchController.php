@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\NotInterestedUserRequest;
 use Illuminate\Http\Request;
 use App\Repositories\MatchRepository;
 use Illuminate\Support\Facades\Auth;
@@ -85,6 +86,44 @@ class MatchController extends ApiController
             $response['items'] = MatchResource::collection($matches['data']);
 
             return $this->sendResponse($response, 'View recommendations');
+        } catch (Exception $exception) {
+            return $this->sendError($exception->getMessage());
+        }
+    }
+
+    /**
+     * @OA\Post(
+     *  path="/not-interested-user",
+     *  operationId="notInterested",
+     *  tags={"CliQ mode"},
+     *  summary="Not interested user request",
+     *  description="Save not interested user request",
+     *  security={{ "api_key_security": {} }},
+     *  @OA\RequestBody(
+     *      required=true,
+     *      description="Not interested user request",
+     *      @OA\JsonContent(
+     *          required={"user_id"},
+     *          @OA\Property(property="user_id", type="integer")
+     *      )
+     *  ),
+     *  @OA\Response(
+     *       response=200,
+     *       description="Response",
+     *       @OA\JsonContent(
+     *          @OA\Property(property="success", type="boolean",format="true|false"),
+     *          @OA\Property(property="data", type="object"),
+     *          @OA\Property(property="message", type="string"),
+     *       )
+     *  )
+     *  )
+     */
+
+    public function notInterested(NotInterestedUserRequest $request)
+    {
+        try {
+            $this->matchRepository->notInterested($request);
+            return $this->sendResponse(null, 'User added successfully');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\{
+    NotInterestedUser,
     Question,
     User,
     UserPreference
@@ -22,11 +23,12 @@ class MatchRepository
             UserPreference::where('user_id', $user_id)->update(['current_lat' => $user_lat, 'current_long' => $user_long]);
         }
 
-        $user = User::where('id', $user_id)->with('userInterest', 'preference')->first();
+        $user = User::where('id', $user_id)->with('userInterest', 'preference', 'notInterestedUser')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();
         $showMorePeople = $user->preference->show_more_people;
         $in = '(' . implode(',', $userInterestIds) . ')';
+        $notInterestedUserIds = $user->notInterestedUser->pluck('recommendation_user_id')->toArray();
 
         $distanceRaw = DB::raw('( 6371 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
                 * cos( radians( user_preferences.current_lat ) ) 
@@ -63,7 +65,7 @@ class MatchRepository
         }
 
         $query = $query->where('user_preferences.mode', $user->preference->mode)
-            ->whereBetween('age', [$user->preference->min_age, $user->preference->max_age])
+            ->whereBetween('users.age', [$user->preference->min_age, $user->preference->max_age])
             ->whereNot('users.id', $user_id)
             ->where(
                 function ($query) {
@@ -86,6 +88,8 @@ class MatchRepository
             $query = $query->havingRaw('interests >= 1');
         }
 
+        $query->whereNotIn('users.id', $notInterestedUserIds);
+
         $request['totalRecord'] = $query->count();
 
         $pagination = pagination($request);
@@ -102,5 +106,22 @@ class MatchRepository
         ];
 
         return $response;
+    }
+
+    public function notInterested($request)
+    {
+        $user_id = Auth::user()->id;
+        $recommendation_user_id = $request->user_id;
+
+        $check = NotInterestedUser::where(['user_id' => $user_id, 'recommendation_user_id' => $recommendation_user_id])->first();
+
+        if (!$check) {
+            NotInterestedUser::create([
+                'user_id' => $user_id,
+                'recommendation_user_id' => $recommendation_user_id
+            ]);
+        }
+
+        return true;
     }
 }
