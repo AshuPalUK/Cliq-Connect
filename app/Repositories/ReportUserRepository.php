@@ -21,7 +21,7 @@ class ReportUserRepository
             $path = $data['file']->storeAs('reportUser/user-' . $data['user_id'], $fileName, 'azure');
         }
 
-        $data['file'] = $data['objectional_type'] == ReportUser::USER_REPORT_TYPE ? env('AZURE_STORAGE_URL') . "webdata/" . $path : $data['fileUrl'];
+        $data['file'] = $data['objectional_type'] == ReportUser::USER_REPORT_TYPE ? env('AZURE_STORAGE_URL') . "webdata/" . $path : $data['file_url'];
 
         ReportUser::create($data);
 
