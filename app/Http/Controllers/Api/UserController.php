@@ -235,7 +235,7 @@ class UserController extends ApiController
                 return $this->sendError("Phone number is exist", $request->all());
             }
         } catch (Exception $exception) {
-            return $this->sendError($exception->getMessage());
+            return $this->sendError("Unable to create record: The number is unverified. Purchase a Twilio number to send messages to unverified numbers.");
         }
     }
 

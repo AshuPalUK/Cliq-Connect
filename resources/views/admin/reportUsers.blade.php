@@ -23,34 +23,33 @@
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
 @endif
 
-<div class="table-responsive">
-    <table id="reportUsersTable" class="display table table-bordered">
-        <thead>
-            <tr>
-                <th>#ID</th>
-                <th>From user</th>
-                <th>To user</th>
-                <th>File</th>
-                <th>Type</th>
-                <th>Reason</th>
-                <th>Channel url</th>
-                <th>Objectional type</th>
-                <th>Created At</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-
-    </table>
-</div>
+<table id="reportUsersTable" class="display table table-bordered">
+    <thead>
+        <tr>
+            <th>#ID</th>
+            <th>From user</th>
+            <th>To user</th>
+            <th>File</th>
+            <th>Type</th>
+            <th>Reason</th>
+            <th>Channel url</th>
+            <th>Objectional type</th>
+            <th>Created At</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
 @stop
 
 @section('js')
+
 <script>
     $(function() {
         $('#reportUsersTable').DataTable({
             "responsive": true,
+            "scrollX": true,
             "processing": true,
             "serverSide": true,
             "ajax": {
