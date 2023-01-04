@@ -123,7 +123,7 @@ class MatchController extends ApiController
     {
         try {
             $this->matchRepository->notInterested($request);
-            return $this->sendResponse(null, 'User added successfully');
+            return $this->sendResponse(null, 'Removed from your recommendation');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

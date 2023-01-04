@@ -56,7 +56,7 @@ class ReportController extends ApiController
     {
         try {
             $this->reportUserRepository->reportUser($request);
-            return $this->sendResponse(null, 'User reported successfully');
+            return $this->sendResponse(null, 'Report submitted, Thank you!');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

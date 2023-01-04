@@ -39,8 +39,13 @@ class UserRepository
     {
         $user = User::find($id);
         $user->delete();
-        // $user->forcedelete();
+        return true;
+    }
 
+    public function deleteReportUser($id)
+    {
+        $user = User::find($id);
+        $user->forcedelete();
         return true;
     }
 }

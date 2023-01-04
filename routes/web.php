@@ -57,5 +57,6 @@ Route::group(
         Route::post('users/getAllUsers', [UserController::class, 'getAllUsers'])->name('users.getAllUsers');
         Route::get('reportUsers', [UserController::class, 'reportUsers'])->name('reportUsers');
         Route::post('getReportUsers', [UserController::class, 'getReportUsers'])->name('getReportUsers');
+        Route::post('deleteReportUser', [UserController::class, 'deleteReportUser'])->name('deleteReportUser');
     }
 );

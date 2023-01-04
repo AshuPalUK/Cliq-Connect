@@ -154,7 +154,7 @@ class ConnectionController extends ApiController
             $connect = $this->connectionRepository->disconnectUser($request);
             $data = new ConnectRequestResource($connect);
 
-            return $this->sendResponse($data, 'Connection disconnected successfully');
+            return $this->sendResponse($data, 'Connection blocked successfully');
         } catch (Exception $exception) {
             return $this->sendError($exception->getMessage());
         }

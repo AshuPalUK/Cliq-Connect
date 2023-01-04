@@ -7,15 +7,26 @@
 @stop
 
 @section('css')
-<!-- <style>
-    .userNameTd {
+<style>
+    /* .userNameTd {
         word-break: break-all !important;
     }
 
     .actionBtns {
         width: 295px !important;
+    } */
+
+    .table img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
     }
-</style> -->
+
+    .file {
+        width: 200px;
+        word-break: break-all;
+    }
+</style>
 @stop
 
 @section('content')
@@ -107,5 +118,20 @@
             ],
         });
     });
+
+    function deleteUser(user_id) {
+        $.ajax({
+            url: 'deleteReportUser',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                method: 'POST',
+                _token: "{{csrf_token()}}",
+                id: user_id
+            }
+        }).always(function(data) {
+            $('#reportUsersTable').DataTable().draw(true);
+        });
+    }
 </script>
 @stop

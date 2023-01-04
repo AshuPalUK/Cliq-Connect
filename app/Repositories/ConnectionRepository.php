@@ -56,16 +56,22 @@ class ConnectionRepository
         $user_id = Auth::user()->id;
         $blokedStatus = User::BLOCKED_STATUS;
 
+        $reportToUserIds = Auth::user()->reportToUsers->pluck('to_user_id')->toArray();
+        $reportFromUserIds = Auth::user()->reportFromUsers->pluck('user_id')->toArray();
+        $reportUserIds = array_unique(array_merge($reportFromUserIds, $reportToUserIds));
+
         $connections = UserConnection::selectRaw("user_connections.*, (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END) AS connection_id, (select COUNT(user_favorites.id) from user_favorites where user_favorites.user_id=$user_id AND user_favorites.favorite_user_id=connection_id) AS is_favorite")
             ->with(['fromUser', 'toUser'])
             ->whereRAW("(select status from users where users.id = (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END)) != $blokedStatus AND deleted_at IS NULL")
             ->where(
-                function ($query) use ($user_id) {
+                function ($query) use ($user_id, $reportUserIds) {
                     $query->where(['from_user_id' => $user_id, 'status' => 'connect']);
+                    $query->whereNotIn('to_user_id', $reportUserIds); //remove reported users from list
                 }
             )->orWhere(
-                function ($q) use ($user_id) {
+                function ($q) use ($user_id, $reportUserIds) {
                     $q->where(['to_user_id' => $user_id, 'status' => 'connect']);
+                    $q->whereNotIn('from_user_id', $reportUserIds); //remove reported users from list
                 }
             )
             ->whereHas('fromUser')

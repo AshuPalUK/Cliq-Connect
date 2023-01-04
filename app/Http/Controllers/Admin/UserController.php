@@ -315,13 +315,13 @@ class UserController extends Controller
                 $nestedData['id'] = $user->id;
                 $nestedData['fromUser'] = $user->fromUser->first_name . " " . $user->fromUser->last_name;
                 $nestedData['toUser'] = $user->toUser->first_name . " " . $user->toUser->last_name;
-                $nestedData['file'] = "<img src='{$user->file}' height='100' width='100' />";
+                $nestedData['file'] = $user->file_type == 'audio' ? "<div class='file'> " . $user->file . "</div>" : "<img src='{$user->file}' />";
                 $nestedData['type'] = $user->type;
                 $nestedData['reason'] = $user->reason;
                 $nestedData['channelUrl'] = $user->channel_url;
                 $nestedData['objectionalType'] = ReportUser::REPORT_TYPE[$user->objectional_type];
                 $nestedData['created_at'] = $user->created_at->format('d-m-Y');
-                $nestedData['options'] = "&emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a>";
+                $nestedData['options'] = "&emsp;<a class='btn btn-primary' href='{$edit}'>Edit</a> &emsp;<button type='button' class='btn btn-danger' onclick='deleteUser({$user->to_user_id})'>Delete</button>";
                 $data[] = $nestedData;
             }
         }
@@ -334,5 +334,15 @@ class UserController extends Controller
         );
 
         echo json_encode($json_data);
+    }
+
+    public function deleteReportUser(Request $request)
+    {
+        try {
+            $this->userRepository->deleteReportUser($request->id);
+            return true;
+        } catch (Exception $exception) {
+            return $exception->getMessage();
+        }
     }
 }

@@ -27,7 +27,7 @@ class ReportUserRepository
 
         $to_user = User::findOrFail($data['to_user_id']);
 
-        $details['email'] = 'admin@gmail.com'; //replace with cliQ-connect email address
+        $details['email'] = env('MAIL_FROM_ADDRESS');
         $details['from_user_name'] = Auth::user()->first_name . ' ' . Auth::user()->last_name;
         $details['to_user_name'] = $to_user->first_name . ' ' . $to_user->last_name;
 

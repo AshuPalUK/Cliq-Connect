@@ -27,7 +27,7 @@ class SendReportEmail extends Mailable
 
     public function build()
     {
-        return $this->subject('Report mail')
+        return $this->subject('User Report Objectionable or Abuse Content')
             ->view('mails.reportMail')->with('data', $this->data);
     }
 }

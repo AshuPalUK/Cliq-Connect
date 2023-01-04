@@ -111,4 +111,14 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     {
         return $this->hasMany(NotInterestedUser::class);
     }
+
+    public function reportToUsers()
+    {
+        return $this->hasMany(ReportUser::class);
+    }
+
+    public function reportFromUsers()
+    {
+        return $this->hasMany(ReportUser::class, 'to_user_id');
+    }
 }

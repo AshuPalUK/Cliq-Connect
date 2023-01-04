@@ -24,7 +24,8 @@ class ReportUser extends Model
         'type',
         'reason',
         'channel_url',
-        'objectional_type'
+        'objectional_type',
+        'file_type'
     ];
 
     public function fromUser()

@@ -23,12 +23,16 @@ class MatchRepository
             UserPreference::where('user_id', $user_id)->update(['current_lat' => $user_lat, 'current_long' => $user_long]);
         }
 
-        $user = User::where('id', $user_id)->with('userInterest', 'preference', 'notInterestedUser')->first();
+        $user = User::where('id', $user_id)->with('userInterest', 'preference', 'notInterestedUser', 'reportToUsers', 'reportFromUsers')->first();
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $userInterestIds = $user->userInterest->pluck('interest_id')->toArray();
         $showMorePeople = $user->preference->show_more_people;
         $in = '(' . implode(',', $userInterestIds) . ')';
         $notInterestedUserIds = $user->notInterestedUser->pluck('recommendation_user_id')->toArray();
+
+        $reportToUserIds = $user->reportToUsers->pluck('to_user_id')->toArray();
+        $reportFromUserIds = $user->reportFromUsers->pluck('user_id')->toArray();
+        $reportUserIds = array_unique(array_merge($reportFromUserIds, $reportToUserIds));
 
         $distanceRaw = DB::raw('( 6371 * acos( cos( radians(' . $user->preference->current_lat . ') ) 
                 * cos( radians( user_preferences.current_lat ) ) 
@@ -88,7 +92,9 @@ class MatchRepository
             $query = $query->havingRaw('interests >= 1');
         }
 
-        $query->whereNotIn('users.id', $notInterestedUserIds);
+        $query->whereNotIn('users.id', $notInterestedUserIds);  //remove not interested users from list
+
+        $query->whereNotIn('users.id', $reportUserIds);  //remove reported users from list
 
         $request['totalRecord'] = $query->count();
 
