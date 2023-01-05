@@ -44,7 +44,7 @@ class UserRepository
 
     public function deleteReportUser($id)
     {
-        $user = User::find($id);
+        $user = User::withTrashed()->find($id);
         $user->forcedelete();
         return true;
     }

@@ -313,8 +313,8 @@ class UserController extends Controller
                 $edit =  route('admin.users.edit', $user->to_user_id);
 
                 $nestedData['id'] = $user->id;
-                $nestedData['fromUser'] = $user->fromUser->first_name . " " . $user->fromUser->last_name;
-                $nestedData['toUser'] = $user->toUser->first_name . " " . $user->toUser->last_name;
+                $nestedData['fromUser'] = $user->fromUser ? $user->fromUser->first_name . " " . $user->fromUser->last_name : "--";
+                $nestedData['toUser'] = $user->toUser ? $user->toUser->first_name . " " . $user->toUser->last_name : "--";
                 $nestedData['file'] = $user->file_type == 'audio' ? "<div class='file'> " . $user->file . "</div>" : "<img src='{$user->file}' />";
                 $nestedData['type'] = $user->type;
                 $nestedData['reason'] = $user->reason;
