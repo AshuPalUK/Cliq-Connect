@@ -38,13 +38,13 @@
     <thead>
         <tr>
             <th>#ID</th>
-            <th>From user</th>
-            <th>To user</th>
+            <th>Reported By</th>
+            <th>Reported To</th>
             <th>File</th>
             <th>Type</th>
             <th>Reason</th>
-            <th>Channel url</th>
-            <th>Objectional type</th>
+            <th>Channel URL</th>
+            <th>Objectional Type</th>
             <th>Created At</th>
             <th>Action</th>
         </tr>
