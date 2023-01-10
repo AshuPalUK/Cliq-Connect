@@ -62,6 +62,8 @@ class ConnectionRepository
 
         $connections = UserConnection::selectRaw("user_connections.*, (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END) AS connection_id, (select COUNT(user_favorites.id) from user_favorites where user_favorites.user_id=$user_id AND user_favorites.favorite_user_id=connection_id) AS is_favorite")
             ->with(['fromUser', 'toUser'])
+            ->whereHas('fromUser')
+            ->whereHas('toUser')
             ->whereRAW("(select status from users where users.id = (CASE WHEN user_connections.from_user_id = $user_id THEN user_connections.to_user_id ELSE user_connections.from_user_id END)) != $blokedStatus AND deleted_at IS NULL")
             ->where(
                 function ($query) use ($user_id, $reportUserIds) {
@@ -74,8 +76,6 @@ class ConnectionRepository
                     $q->whereNotIn('from_user_id', $reportUserIds); //remove reported users from list
                 }
             )
-            ->whereHas('fromUser')
-            ->whereHas('toUser')
             ->orderBy('is_favorite', 'desc')
             ->orderBy('accepted_at', 'desc');
 
