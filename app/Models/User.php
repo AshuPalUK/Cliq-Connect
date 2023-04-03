@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable implements MustVerifyEmail, HasMedia
 {
@@ -120,5 +121,10 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
     public function reportFromUsers()
     {
         return $this->hasMany(ReportUser::class, 'to_user_id');
+    }
+
+    public function userSubscription()
+    {
+        return $this->hasMany(UserSubscription::class);
     }
 }

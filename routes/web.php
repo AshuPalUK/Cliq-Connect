@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ResetPasswordController;
@@ -58,5 +59,9 @@ Route::group(
         Route::get('reportUsers', [UserController::class, 'reportUsers'])->name('reportUsers');
         Route::post('getReportUsers', [UserController::class, 'getReportUsers'])->name('getReportUsers');
         Route::post('deleteReportUser', [UserController::class, 'deleteReportUser'])->name('deleteReportUser');
+
+        Route::resource('subscriptionPlans', SubscriptionPlanController::class);
+        Route::post('subscriptionPlans/getAllSubscriptionPlans', [SubscriptionPlanController::class, 'getAllSubscriptionPlans'])->name('subscriptionPlans.getAllSubscriptionPlans');
+        Route::get('/exportUsers', [UserController::class, 'exportUsers'])->name('exportUsers');
     }
 );

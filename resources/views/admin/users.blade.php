@@ -20,6 +20,11 @@
     div.dataTables_scrollBody table {
         min-width: 100%;
     }
+
+    .exportCSV {
+        margin-left: 884px;
+        ;
+    }
 </style>
 @stop
 
@@ -28,6 +33,12 @@
 <p class="alert {{ Session::get('alert-class', 'alert-info') }}">{{ Session::get('message') }}</p>
 @endif
 
+<div class="form-group">
+    <a href="{{ route('admin.exportUsers') }}" class="btn btn-info btn-icon-sm exportCSV">
+        <i class="la la-download"></i> Export CSV
+    </a>
+</div>
+
 <table id="usersTable" class="display table table-bordered">
     <thead>
         <tr>
@@ -35,6 +46,9 @@
             <th>Name</th>
             <th>Email</th>
             <th>Status</th>
+            <th>Subscription Status</th>
+            <th>Remaining Days</th>
+            <th>Payment Status</th>
             <th>Created At</th>
             <th class='actionBtns'>Action</th>
         </tr>
@@ -71,6 +85,21 @@
                 },
                 {
                     "data": "status",
+                    "orderable": false,
+                    "searchable": false
+                },
+                {
+                    "data": "subscription_status",
+                    "orderable": false,
+                    "searchable": false
+                },
+                {
+                    "data": "remaning_days",
+                    "orderable": false,
+                    "searchable": false
+                },
+                {
+                    "data": "payment_status",
                     "orderable": false,
                     "searchable": false
                 },

@@ -330,6 +330,11 @@ return [
             'text' => 'Reported user',
             'url'  => 'admin/reportUsers',
             'icon' => 'fas fa-fw fa-user',
+        ],
+        [
+            'text' => 'Subscription Management',
+            'url'  => 'admin/subscriptionPlans',
+            'icon' => 'fas far fa-bell',
         ]
     ],
 

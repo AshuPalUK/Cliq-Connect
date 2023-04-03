@@ -60,6 +60,26 @@
                         <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>
+
+                    @if(count($user->userSubscription) > 0 )
+                    <div class="form-group">
+                        <label for="subscription_status">{{ Form::label('Subscription Status') }}</label>
+                        {{ Form::select('subscription_status', $subscriptionStatusList, count($user->userSubscription) > 0  ? $user->userSubscription[0]['subscription_status'] : '', array('class'=>'form-control', 'placeholder'=>'Please select ...')) }}
+
+                        @error('subscription_status')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment_status">{{ Form::label('Payment Status') }}</label>
+                        {{ Form::select('payment_status', $paymentStatus, count($user->userSubscription) > 0  ? $user->userSubscription[0]['payment_status'] : '', array('class'=>'form-control', 'placeholder'=>'Please select ...')) }}
+
+                        @error('subscription_status')
+                        <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    @endif()
                 </div>
             </div>
 

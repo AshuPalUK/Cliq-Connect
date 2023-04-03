@@ -4,7 +4,8 @@ namespace App\Repositories\Admin;
 
 use App\Models\{
     Question,
-    User
+    User,
+    UserSubscription
 };
 use Carbon\Carbon;
 
@@ -21,7 +22,7 @@ class UserRepository
         $genderQuestionId = Question::where('title', 'Gender')->first()->id;
         $user = User::with(['answers' => function ($q) use ($genderQuestionId) {
             $q->where('question_id', $genderQuestionId);
-        }])->find($id);
+        }, 'userSubscription'])->find($id);
         return $user;
     }
 
@@ -32,6 +33,10 @@ class UserRepository
 
         $user = User::find($id);
         $user->update($input);
+        $userSubscription = UserSubscription::whereUserId($id)->first();
+        if (!empty($userSubscription)) {
+            $userSubscription->update($input);
+        }
         return $user;
     }
 
