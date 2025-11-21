@@ -7,6 +7,7 @@
 @stop
 
 @section('css')
+
 <style>
     /* .userNameTd {
         word-break: break-all !important;
@@ -121,16 +122,28 @@
     });
 
     function deleteUser(id) {
-        $.ajax({
-            url: 'users/' + id,
-            type: 'DELETE',
-            dataType: 'json',
-            data: {
-                method: '_DELETE',
-                _token: "{{csrf_token()}}"
+
+        Swal.fire({
+            title: "Are you sure, want to delete this user!",
+            type: "error",
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "Yes!",
+            showCancelButton: true,
+        }).then((confirmed) => {
+            if (confirmed.isConfirmed) {
+                $.ajax({
+                    url: 'users/' + id,
+                    type: 'DELETE',
+                    dataType: 'json',
+                    data: {
+                        method: '_DELETE',
+                        _token: "{{csrf_token()}}"
+                    }
+                }).always(function(data) {
+                    $('#usersTable').DataTable().draw(true);
+                });
+
             }
-        }).always(function(data) {
-            $('#usersTable').DataTable().draw(true);
         });
     }
 </script>

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
+    public $adminRepository;
     public function __construct(AdminRepository $adminRepository)
     {
         $this->adminRepository = $adminRepository;

@@ -217,4 +217,27 @@ return [
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
     ])->toArray(),
 
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Space project realted variables
+    |--------------------------------------------------------------------------
+    */
+
+    'db' => [
+        'date' => [
+            'format' => 'Y-m-d', //DB Date format
+            'format_view_search' => '%d-%b-%Y' //Mysql DATE_FORMAT function format
+        ],
+        'datetime' => [
+            'format' => 'Y-m-d H:i:s', // DB DateTime Format
+        ],
+    ],
+    'date' => [
+        'format' => 'd/m/Y',
+        'format_view' => 'd-m-Y', //Current format to display Date in views ex. 10-01-2023
+
+    ],
+
 ];

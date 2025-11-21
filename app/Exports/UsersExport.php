@@ -20,7 +20,7 @@ class UsersExport implements FromCollection, WithHeadings, WithStyles, ShouldAut
     public function collection()
     {
 
-        $users = User::with('userSubscription')->orderBy('id', 'asc')->get();
+        $users = User::with(['userSubscription', 'userSubscription.subscriptionPlan'])->orderBy('id', 'asc')->get();
         $userStatus = User::USER_STATUS;
         $userSubscriptionStatus = UserSubscription::USER_SUBSCRIPTION_STATUS;
         $userPaymentStatus = UserSubscription::USER_PAYMENT_STATUS;
@@ -33,6 +33,7 @@ class UsersExport implements FromCollection, WithHeadings, WithStyles, ShouldAut
                 $nestedData['email'] = $user->email;
                 $nestedData['status'] = $user->status != null ? $userStatus[$user->status] : "--";
                 $nestedData['created_at'] = $user->created_at->format('d-m-Y');
+                $nestedData['subscription_plan'] = count($user->userSubscription) > 0 ? $user->userSubscription[0]->subscriptionPlan->plan_name : " ";
                 $nestedData['subscription_status'] = count($user->userSubscription) > 0 ? $userSubscriptionStatus[$user->userSubscription[0]['subscription_status']] : " ";
                 $nestedData['subscription_date'] = count($user->userSubscription) > 0  ? ($user->userSubscription[0]['created_at'])->format('d-m-Y') : " ";
                 $nestedData['plan_manager_name'] = count($user->userSubscription) > 0  ? ($user->userSubscription[0]['plan_manager_name']) : " ";
@@ -54,6 +55,7 @@ class UsersExport implements FromCollection, WithHeadings, WithStyles, ShouldAut
             'Email',
             'Status',
             'Created At',
+            'Subscription Plan',
             'Subscription Status',
             'Subscription Date',
             'Plan Manger Name',

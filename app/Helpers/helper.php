@@ -1,5 +1,9 @@
 <?php
 
+use App\Models\User;
+use App\Models\UserSubscription;
+use Carbon\carbon;
+
 if (!function_exists('pagination')) {
     function pagination($request)
     {
@@ -16,5 +20,39 @@ if (!function_exists('pagination')) {
         ];
 
         return $response;
+    }
+}
+
+
+if (!function_exists('userStatus')) {
+    function userStatus($status)
+    {
+        $userStatus = User::USER_STATUS;
+        return $userStatus[$status];
+    }
+}
+
+if (!function_exists('getUserSubscriptionStatus')) {
+    function getUserSubscriptionStatus($status)
+    {
+        $userSubscriptionStatus = UserSubscription::USER_SUBSCRIPTION_STATUS;
+        return $userSubscriptionStatus[$status];
+    }
+}
+
+
+if (!function_exists('userPaymentStatus')) {
+    function userPaymentStatus($status)
+    {
+        $userPaymentStatus = UserSubscription::USER_PAYMENT_STATUS;
+        return $userPaymentStatus[$status];
+    }
+}
+
+if (!function_exists('convertToViewDateOnly')) {
+    function convertToViewDateOnly($date)
+    {
+        return Carbon::createFromFormat(config('app.db.datetime.format'), $date)
+            ->format(config('app.date.format_view'));
     }
 }

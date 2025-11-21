@@ -87,4 +87,10 @@ class UserRepository
         // $user = User::all()->where('email', $email)->orWhere('mobile', $email)->get(); // need to verify email_verify_at not null
         return $user;
     }
+
+    public function getUserSubscriptionDetails($id)
+    {
+        $user = User::with('userSubscription', 'userSubscription.subscriptionPlan')->find($id);
+        return $user;
+    }
 }

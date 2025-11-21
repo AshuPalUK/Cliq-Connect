@@ -52,48 +52,89 @@
                         <b>Mobile verified</b> <span class="float-right">{{ $user->isVerifiyMobile == 1 ? 'True' : 'False' }}</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Status</b> <span class="float-right">{{ $user->status != NULL ? $userStatus[$user->status] : "--" }}</span>
+                        <b>Status</b> <span class="float-right">{{ $user->status != NULL ? userStatus($user->status) : "N/A" }}</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Created at</b> <span class="float-right">{{ $user->created_at->format('d-m-Y') }}</span>
+                        <b>Created at</b> <span class="float-right">{{ convertToViewDateOnly($user->created_at) }}</span>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
 
-    @if(count($user->userSubscription) > 0 )
 
+    @if(count($user->userSubscription) > 0)
+
+    <div class="col-md-6  mt-4">
+        <h3>Subscription Detail</h3>
+
+        @foreach($user->userSubscription as $userSubscription)
+        <div class="card card-primary card-outline">
+            <div class="card-body box-profile">
+                <div class="text-center">
+                </div>
+                <ul class="list-group list-group-unbordered mb-3">
+                    <li class="list-group-item">
+                        <b>Subscription Plan</b> <span class="float-right">{{ $userSubscription->subscriptionPlan->plan_name ?? "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Subscription Status</b> <span class="float-right">{{ getUserSubscriptionStatus($userSubscription->subscription_status) ??  "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Subscription Date</b> <span class="float-right">{{ convertToViewDateOnly($userSubscription->subscription_date) ?? "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Amount ($)</b> <span class="float-right">{{ $userSubscription->subscriptionPlan->amount ??  "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Payment Status</b> <span class="float-right">{{ userPaymentStatus($userSubscription->payment_status) ?? "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Plan Manager Name</b> <span class="float-right">{{ $userSubscription->plan_manager_name ?? "N/A" }}</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Plan Manager Email</b> <span class="float-right">{{ $userSubscription->plan_manager_email ?? "N/A" }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        @endforeach()
+    </div>
+    @else
     <div class="col-md-6  mt-4">
         <h3>Subscription Detail</h3>
         <div class="card card-primary card-outline">
             <div class="card-body box-profile">
                 <div class="text-center">
-                    <!-- <img class="profile-user-img img-fluid img-circle" src="" alt="Profile picture"> -->
                 </div>
-                <!-- <h3 class="profile-username text-center">Nina Mcintire</h3>
-            <p class="text-muted text-center">Software Engineer</p> -->
                 <ul class="list-group list-group-unbordered mb-3">
                     <li class="list-group-item">
-                        <b>Subscription Status</b> <span class="float-right">{{ count($user->userSubscription) > 0 ? $userSubscriptionStatus[$user->userSubscription[0]->subscription_status] : "N/A" }}</span>
+                        <b>Subscription Plan</b> <span class="float-right">N/A</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Subscription Date</b> <span class="float-right">{{ count($user->userSubscription) > 0 ? ($user->userSubscription[0]->subscription_date) : "N/A" }}</span>
+                        <b>Subscription Status</b> <span class="float-right">N/A</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Payment Status</b> <span class="float-right">{{ count($user->userSubscription) > 0 ? $userPaymentStatus[$user->userSubscription[0]->payment_status] : "N/A" }}</span>
+                        <b>Subscription Date</b> <span class="float-right">N/A</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Plan Manager Name</b> <span class="float-right">{{ count($user->userSubscription) > 0 ? $user->userSubscription[0]->plan_manager_name : "N/A" }}</span>
+                        <b>Amount ($)</b> <span class="float-right">N/A</span>
                     </li>
                     <li class="list-group-item">
-                        <b>Plan Manager Email</b> <span class="float-right">{{ count($user->userSubscription) > 0 ? $user->userSubscription[0]->plan_manager_email : "N/A" }}</span>
+                        <b>Payment Status</b> <span class="float-right">N/A</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Plan Manager Name</b> <span class="float-right">N/A</span>
+                    </li>
+                    <li class="list-group-item">
+                        <b>Plan Manager Email</b> <span class="float-right">N/A</span>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
+
+    @endif()
 </div>
-@endif()
 
 @stop

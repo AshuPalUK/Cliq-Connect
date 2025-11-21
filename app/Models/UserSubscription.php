@@ -41,4 +41,9 @@ class UserSubscription extends Model
         'payment_status',
         'payment_date',
     ];
+
+    public function subscriptionPlan()
+    {
+        return $this->belongsTo(SubscriptionPlan::class);
+    }
 }

@@ -31,7 +31,7 @@
                     <b>Description</b> <span class="float-right">{{ $subscriptionPlan->description }}</span>
                 </li>
                 <li class="list-group-item">
-                    <b>Created At</b> <span class="float-right">{{ $subscriptionPlan->created_at->format('d-m-Y') }}</span>
+                    <b>Created At</b> <span class="float-right">{{ convertToViewDateOnly($subscriptionPlan->created_at) }}</span>
                 </li>
             </ul>
         </div>

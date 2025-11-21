@@ -125,6 +125,6 @@ class User extends Authenticatable implements MustVerifyEmail, HasMedia
 
     public function userSubscription()
     {
-        return $this->hasMany(UserSubscription::class);
+        return $this->hasMany(UserSubscription::class)->latest();
     }
 }

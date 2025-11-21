@@ -25,13 +25,14 @@ class SubscriptionAddUpdatePlanRequest extends FormRequest
      */
     public function rules()
     {
+        $planId = $this->request->get('plan_type');
         return [
             'plan_name' => $this->route('subscriptionPlan')
                 ? [
                     'required',
-                    Rule::unique('subscription_plans')->ignore($this->route('subscriptionPlan'))->whereNull('deleted_at')
+                    Rule::unique('subscription_plans')->ignore($this->route('subscriptionPlan'))->whereNull('deleted_at')->where('plan_type', $planId)
                 ]
-                : 'required|max:80|unique:subscription_plans,plan_name,NULL,null,deleted_at,NULL',
+                : 'required|max:80|unique:subscription_plans,plan_name,NULL,null,deleted_at,NULL', 'plan_type' . $planId,
             'plan_type' => 'required',
             'amount' => 'required|numeric|gt:0',
         ];

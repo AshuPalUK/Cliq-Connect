@@ -94,16 +94,26 @@
     });
 
     function deleteSubscriptionPlan(id) {
-        $.ajax({
-            url: 'subscriptionPlans/' + id,
-            type: 'DELETE',
-            dataType: 'json',
-            data: {
-                method: '_DELETE',
-                _token: "{{csrf_token()}}"
+        Swal.fire({
+            title: "Are you sure, want to delete this plan!",
+            type: "error",
+            confirmButtonClass: "btn-danger",
+            confirmButtonText: "Yes!",
+            showCancelButton: true,
+        }).then((confirmed) => {
+            if (confirmed.isConfirmed) {
+                $.ajax({
+                    url: 'subscriptionPlans/' + id,
+                    type: 'DELETE',
+                    dataType: 'json',
+                    data: {
+                        method: '_DELETE',
+                        _token: "{{csrf_token()}}"
+                    }
+                }).always(function(data) {
+                    $('#subscriptionPlansTable').DataTable().draw(true);
+                });
             }
-        }).always(function(data) {
-            $('#subscriptionPlansTable').DataTable().draw(true);
         });
     }
 </script>
