@@ -15,3 +15,5 @@ yarn-error.log
 /.idea
 /.vscode
 /storage/api-docs/*.json
+.env*
+build/.env
